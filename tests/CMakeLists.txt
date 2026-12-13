@@ -1,0 +1,31 @@
+find_package(Qt6 REQUIRED COMPONENTS Test)
+
+function(nexus_add_test name)
+    add_executable(${name} ${name}.cpp)
+    target_link_libraries(${name} PRIVATE nexus_core Qt6::Test)
+    add_test(NAME ${name} COMMAND ${name})
+    set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endfunction()
+
+nexus_add_test(tst_viewtransform)
+nexus_add_test(tst_document)
+nexus_add_test(tst_drawing)
+nexus_add_test(tst_project)
+nexus_add_test(tst_export)
+nexus_add_test(tst_filters)
+
+# ---- тесты интерфейса (нужен Qt Widgets, работают в offscreen) ----
+add_executable(tst_ui tst_ui.cpp)
+target_link_libraries(tst_ui PRIVATE nexus_ui Qt6::Test)
+target_compile_definitions(tst_ui PRIVATE NEXUS_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
+add_test(NAME tst_ui COMMAND tst_ui)
+set_tests_properties(tst_ui PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+
+if(NEXUS_BUILD_EXAMPLE_PLUGIN)
+    add_executable(tst_plugin tst_plugin.cpp)
+    target_link_libraries(tst_plugin PRIVATE nexus_core Qt6::Test)
+    target_compile_definitions(tst_plugin PRIVATE NEXUS_TEST_PLUGIN="$<TARGET_FILE:nexus_example_star>")
+    add_dependencies(tst_plugin nexus_example_star)
+    add_test(NAME tst_plugin COMMAND tst_plugin)
+    set_tests_properties(tst_plugin PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
+endif()

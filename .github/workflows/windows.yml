@@ -1,0 +1,26 @@
+name: Windows build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ilammy/msvc-dev-cmd@v1
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.7.3'
+          arch: win64_msvc2022_64
+          cache: true
+      - name: Ninja
+        run: choco install ninja -y
+      - name: Build, test, package
+        shell: cmd
+        run: |
+          set NEXUS_QT_DIR=%QT_ROOT_DIR%
+          call packaging\windows\build_release.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexusStudio-Windows
+          path: dist/NexusStudio-portable.zip

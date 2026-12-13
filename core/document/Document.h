@@ -1,0 +1,86 @@
+#pragma once
+#include <QObject>
+#include <QPainterPath>
+#include <QRect>
+#include <QSize>
+#include <QUndoStack>
+
+#include "core/document/Layer.h"
+
+namespace nexus {
+
+struct DocData {
+    int width = 0;
+    int height = 0;
+    int fps = 12;
+    QVector<LayerInfo> layers;  // індекс 0 — нижній шар
+    QVector<Frame> frames;
+    int nextLayerId = 1;
+    int currentFrame = 0;
+    int currentLayerId = 0;
+};
+
+class Document : public QObject {
+    Q_OBJECT
+public:
+    static constexpr int kMaxSide = 16384;
+
+    Document(int width, int height, QObject* parent = nullptr);
+    explicit Document(const DocData& data, QObject* parent = nullptr);
+
+    const DocData& data() const { return d_; }
+    DocData snapshot() const { return d_; }
+
+    int width() const { return d_.width; }
+    int height() const { return d_.height; }
+    QSize size() const { return {d_.width, d_.height}; }
+    QRect rect() const { return {0, 0, d_.width, d_.height}; }
+    int fps() const { return d_.fps; }
+
+    int layerCount() const { return d_.layers.size(); }
+    const LayerInfo& layer(int index) const { return d_.layers.at(index); }
+    int layerIndexById(int id) const;
+    const LayerInfo* layerById(int id) const;
+    int frameCount() const { return d_.frames.size(); }
+    const Frame& frame(int index) const { return d_.frames.at(index); }
+
+    QImage cel(int frame, int layerId) const;
+    QImage& celRef(int frame, int layerId);
+    void setCel(int frame, int layerId, const QImage& img);
+    void notifyCelChanged(int frame, int layerId, const QRect& r);
+
+    int currentFrame() const { return d_.currentFrame; }
+    int currentLayerId() const { return d_.currentLayerId; }
+    int currentLayerIndex() const { return layerIndexById(d_.currentLayerId); }
+    void setCurrentFrame(int index);
+    void setCurrentLayerId(int id);
+
+    QUndoStack* undoStack() { return &undo_; }
+
+    int allocateLayerId() { return d_.nextLayerId++; }
+    void insertLayer(int index, const LayerInfo& info, const QVector<QImage>& celsPerFrame = {});
+    QVector<QImage> removeLayer(int index, LayerInfo* removed = nullptr);
+    void moveLayer(int from, int to);
+    void setLayerInfo(const LayerInfo& info);
+    void insertFrame(int index, const Frame& f);
+    Frame takeFrame(int index);
+    void moveFrame(int from, int to);
+    void setFrameDuration(int index, int ticks);
+    void setFps(int fps);
+
+signals:
+    void layersChanged();
+    void layerPropertiesChanged(int layerId);
+    void framesChanged();
+    void celChanged(int frame, int layerId, const QRect& rect);
+    void currentFrameChanged(int index);
+    void currentLayerChanged(int layerId);
+    void fpsChanged(int fps);
+
+private:
+    void clampCurrent();
+    DocData d_;
+    QUndoStack undo_;
+};
+
+}  // namespace nexus
