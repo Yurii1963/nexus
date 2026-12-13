@@ -44,7 +44,6 @@ private slots:
         QVERIFY2(!edit::setParent(d, g1, g2), "группа не может стать потомком своего потомка");
         QVERIFY(!edit::setParent(d, g1, g1));
         QVERIFY(!edit::setParent(d, a, a));                      // не группа
-        QVERIFY(edit::duplicateLayer(d, g1) < 0);                // дублирование групп не поддерживается
         // удаление группы выносит детей наверх, undo возвращает
         QVERIFY(edit::setParent(d, a, g2));
         QVERIFY(edit::removeLayer(d, g2));
@@ -52,6 +51,25 @@ private slots:
         d.undoStack()->undo();
         QCOMPARE(d.layerById(a)->parentId, g2);
         QVERIFY(d.layerById(g2) != nullptr);
+    }
+    void duplicateGroupCopiesSubtree() {
+        Document d(20, 20);
+        const int a = d.currentLayerId();
+        fillRect(d, 0, a, QRect(2, 2, 6, 6), Qt::red);
+        const int g = edit::addGroup(d, true);                    // a внутри g
+        QCOMPARE(d.layerById(a)->parentId, g);
+        const int before = d.layerCount();
+        const int g2 = edit::duplicateLayer(d, g);
+        QVERIFY(g2 > 0 && g2 != g);
+        QCOMPARE(d.layerCount(), before + 2);                     // группа + ребёнок
+        QVERIFY(d.layerById(g2)->isGroup);
+        int child = 0;
+        for (int i = 0; i < d.layerCount(); ++i) if (d.layer(i).parentId == g2) child = d.layer(i).id;
+        QVERIFY(child > 0 && child != a);
+        QCOMPARE(qAlpha(d.cel(0, child).pixel(4, 4)), 255);       // рисунок скопирован
+        QCOMPARE(d.layerById(a)->parentId, g);                    // оригинал не тронут
+        d.undoStack()->undo();                                    // одна отмена убирает всё
+        QCOMPARE(d.layerCount(), before);
     }
     void maskHidesAndUndoRestores() {
         Document d(40, 40);

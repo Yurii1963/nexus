@@ -99,32 +99,59 @@ bool removeLayer(Document& doc, int layerId) {
 }
 
 int duplicateLayer(Document& doc, int layerId) {
-    const int idx = doc.layerIndexById(layerId);
-    if (idx < 0 || doc.layer(idx).isGroup) return -1;      // дублирование групп не поддерживается
-    LayerInfo info = doc.layer(idx);
-    info.id = doc.allocateLayerId();
-    info.name += QStringLiteral(" (копия)");
-    QVector<QImage> cels, masks;
-    QVector<QPair<bool, Keyframe>> keys;
-    for (int f = 0; f < doc.frameCount(); ++f) {
-        cels.append(doc.cel(f, layerId));
-        masks.append(doc.cel(f, maskKey(layerId)));
-        const Frame& fr = doc.frame(f);
-        keys.append({fr.keys.contains(layerId), fr.keys.value(layerId)});
+    const int idx0 = doc.layerIndexById(layerId);
+    if (idx0 < 0) return -1;
+    // поддерево: сам слой и (для группы) все потомки, в порядке снизу вверх
+    QVector<int> subtree{layerId};
+    if (doc.layer(idx0).isGroup) {
+        bool grew = true;
+        while (grew) {
+            grew = false;
+            for (int i = 0; i < doc.layerCount(); ++i) {
+                const LayerInfo& L = doc.layer(i);
+                if (!subtree.contains(L.id) && subtree.contains(L.parentId)) { subtree.append(L.id); grew = true; }
+            }
+        }
     }
+    QVector<int> ordered;
+    int lastIdx = idx0;
+    for (int i = 0; i < doc.layerCount(); ++i)
+        if (subtree.contains(doc.layer(i).id)) { ordered.append(doc.layer(i).id); lastIdx = std::max(lastIdx, i); }
+    QMap<int, int> idMap;
+    for (int id : ordered) idMap.insert(id, doc.allocateLayerId());
+
     const int prev = doc.currentLayerId();
     Document* d = &doc;
-    doc.undoStack()->push(new FnCommand(
-        QStringLiteral("Дублировать слой"),
-        [d, info, cels, masks, keys, idx] {
-            d->insertLayer(idx + 1, info, cels, masks);
-            d->setKeys(info.id, keys);
-            d->setCurrentLayerId(info.id); },
-        [d, info, prev] {
-            d->removeLayer(d->layerIndexById(info.id));
-            d->setCurrentLayerId(prev);
-        }));
-    return info.id;
+    const bool multi = ordered.size() > 1;
+    if (multi) doc.undoStack()->beginMacro(QStringLiteral("Дублировать группу"));
+    int k = 0;
+    for (int id : ordered) {
+        LayerInfo info = doc.layer(doc.layerIndexById(id));
+        info.id = idMap.value(id);
+        if (id == layerId) info.name += QStringLiteral(" (копия)");
+        if (idMap.contains(info.parentId)) info.parentId = idMap.value(info.parentId);   // потомки — в копию группы
+        QVector<QImage> cels, masks;
+        QVector<QPair<bool, Keyframe>> keys;
+        for (int f = 0; f < doc.frameCount(); ++f) {
+            if (!info.isGroup) { cels.append(doc.cel(f, id)); masks.append(doc.cel(f, maskKey(id))); }
+            const Frame& fr = doc.frame(f);
+            keys.append({fr.keys.contains(id), fr.keys.value(id)});
+        }
+        const int at = lastIdx + 1 + k++;
+        const int newId = info.id;
+        doc.undoStack()->push(new FnCommand(
+            QStringLiteral("Дублировать слой"),
+            [d, info, cels, masks, keys, at] {
+                d->insertLayer(at, info, cels, masks);
+                d->setKeys(info.id, keys);
+                d->setCurrentLayerId(info.id); },
+            [d, newId, prev] {
+                d->removeLayer(d->layerIndexById(newId));
+                d->setCurrentLayerId(prev);
+            }));
+    }
+    if (multi) doc.undoStack()->endMacro();
+    return idMap.value(layerId);
 }
 
 bool moveLayer(Document& doc, int layerId, int delta) {
