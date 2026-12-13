@@ -25,6 +25,10 @@ set "OUT=dist\NexusStudio"
 if exist dist rmdir /s /q dist
 mkdir "%OUT%" & mkdir "%OUT%\plugins"
 copy build-release\NexusStudio.exe "%OUT%\" >nul
+mkdir "%OUT%\NexusEngine"
+if exist build-release\engine\nexus_demo2d.exe copy build-release\engine\nexus_demo2d.exe "%OUT%\NexusEngine\" >nul
+if exist build-release\engine\nexus_demo3d.exe copy build-release\engine\nexus_demo3d.exe "%OUT%\NexusEngine\" >nul
+copy engine\README.md "%OUT%\NexusEngine\README.md" >nul
 if exist build-release\plugins\nexus_example_star.dll copy build-release\plugins\nexus_example_star.dll "%OUT%\plugins\" >nul
 "%NEXUS_QT_DIR%\bin\windeployqt.exe" --release --no-translations --no-system-d3d-compiler --no-opengl-sw "%OUT%\NexusStudio.exe" || exit /b 1
 copy README.md "%OUT%\" >nul & xcopy /e /i /y LICENSES "%OUT%\LICENSES" >nul

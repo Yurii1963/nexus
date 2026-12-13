@@ -1,0 +1,23 @@
+engine/nexus_engine_autogen/timestamp: \
+  /home/claude/nexus/engine/CMakeLists.txt \
+  /home/claude/nexus/engine/include/nx/app.h \
+  /home/claude/nexus/engine/include/nx/audio.h \
+  /home/claude/nexus/engine/include/nx/ecs.h \
+  /home/claude/nexus/engine/include/nx/game2d.h \
+  /home/claude/nexus/engine/include/nx/game3d.h \
+  /home/claude/nexus/engine/include/nx/image.h \
+  /home/claude/nexus/engine/include/nx/json.h \
+  /home/claude/nexus/engine/include/nx/math.h \
+  /home/claude/nexus/engine/src/app.cpp \
+  /home/claude/nexus/engine/src/audio.cpp \
+  /home/claude/nexus/engine/src/game2d.cpp \
+  /home/claude/nexus/engine/src/game3d.cpp \
+  /home/claude/nexus/engine/src/image.cpp \
+  /home/claude/nexus/engine/src/json.cpp \
+  /usr/bin/cmake \
+  /usr/share/cmake-3.28/Modules/CheckCXXSourceCompiles.cmake \
+  /usr/share/cmake-3.28/Modules/CheckIncludeFileCXX.cmake \
+  /usr/share/cmake-3.28/Modules/CheckLibraryExists.cmake \
+  /usr/share/cmake-3.28/Modules/FindPackageHandleStandardArgs.cmake \
+  /usr/share/cmake-3.28/Modules/FindPackageMessage.cmake \
+  /usr/share/cmake-3.28/Modules/FindThreads.cmake
