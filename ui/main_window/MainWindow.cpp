@@ -29,6 +29,9 @@
 #include "ui/dialogs/Dialogs.h"
 #include "ui/dialogs/GameDialogs.h"
 #include "ui/dialogs/TextDialog.h"
+#include "ui/dialogs/AiDialogs.h"
+#include "modules/ai/AiAssist.h"
+#include <QInputDialog>
 #include "ui/panels/KeyframePanel.h"
 #include "ui/dialogs/PaperImportDialog.h"
 #include "ui/toolbars/IconFactory.h"
@@ -119,6 +122,10 @@ void MainWindow::buildActions() {
     makeAction("save", "Сохранить", "save", K::Save, [this] { doSave(); });
     makeAction("saveas", "Сохранить как…", "save", K("Ctrl+Shift+S"), [this] { doSaveAs(); });
     makeAction("importpaper", "Импорт рисунка с бумаги (фото → прозрачный слой)…", "paper", K("Ctrl+Shift+I"), [this] { doImportPaper(); });
+    makeAction("aibg", "Убрать фон у слоя (алгоритм)…", "filter", QKeySequence(), [this] { doAiRemoveBg(); });
+    makeAction("aiclean", "Почистить набросок: линии без фона и пятен…", "filter", QKeySequence(), [this] { doAiCleanLines(); });
+    makeAction("aicolor", "Раскрасить контур цветами палитры…", "filter", QKeySequence(), [this] { doAiColorize(); });
+    makeAction("aigen", "Сгенерировать картинку по описанию (онлайн)…", "film", K("Ctrl+Alt+G"), [this] { doAiGenerate(); });
     makeAction("import", "Импорт изображения как слой…", "import", K("Ctrl+I"), [this] { doImport(); });
     makeAction("exportimg", "Экспорт кадра (PNG, JPG, WEBP, BMP)…", "export", K("Ctrl+E"), [this] { doExportImage(); });
     makeAction("exportgif", "Экспорт GIF…", "export", K("Ctrl+Shift+E"), [this] { doExportGif(); });
@@ -255,6 +262,11 @@ void MainWindow::buildMenus() {
     for (auto id : {"addframe", "dupframe", "delframe", "frameleft", "frameright"}) anim->addAction(actions_[id]);
     anim->addSeparator();
     for (auto id : {"clips", "pivot", "importsheet", "gameexport"}) anim->addAction(actions_[id]);
+
+    auto* aim = mb->addMenu("&ИИ-помощь");
+    for (auto id : {"aibg", "aiclean", "aicolor"}) aim->addAction(actions_[id]);
+    aim->addSeparator();
+    aim->addAction(actions_["aigen"]);
 
     auto* pix = mb->addMenu("&Пиксель-арт");
     pix->addAction(actions_["pixelgrid"]);
@@ -578,6 +590,54 @@ void MainWindow::importPaperPhoto(const QImage& photo, const paper::Options& opt
             statusBar()->showMessage("Рисунок добавлен новым слоем с прозрачным фоном. Двигайте его инструментами «Перемещение» и «Трансформация».", 7000); });
 }
 
+// ---------------------------------------------------------------- помощь с рисунком (алгоритмы) и генерация
+bool MainWindow::currentCelForAi(QImage* out) {
+    if (!requireDocument()) return false;
+    const LayerInfo* L = doc_->layerById(doc_->currentLayerId());
+    if (!L || L->isGroup) { statusBar()->showMessage("Выберите обычный слой с рисунком", 5000); return false; }
+    *out = doc_->cel(doc_->currentFrame(), doc_->currentLayerId());
+    if (out->isNull()) { statusBar()->showMessage("На этом слое в текущем кадре пусто", 5000); return false; }
+    return true;
+}
+
+void MainWindow::doAiRemoveBg() {
+    QImage src;
+    if (!currentCelForAi(&src)) return;
+    bool ok = false;
+    const int tol = QInputDialog::getInt(this, "Убрать фон", "Допуск по цвету фона (0–100).\nЦвет фона берётся по краям картинки; больше — удаляется больше похожих оттенков.", 25, 0, 100, 1, &ok);
+    if (!ok) return;
+    const QImage r = ai::removeBackground(src, tol, 1);
+    edit::addLayerWithImage(*doc_, doc_->layerById(doc_->currentLayerId()) ? doc_->layerById(doc_->currentLayerId())->name + " (без фона)" : "Без фона", r);
+    statusBar()->showMessage("Готово: результат — новый слой, исходный не тронут. Это алгоритм, не нейросеть: однотонный фон работает хорошо, сложный — нет.", 9000);
+}
+
+void MainWindow::doAiCleanLines() {
+    QImage src;
+    if (!currentCelForAi(&src)) return;
+    const QImage r = ai::cleanLineArt(src, ctx_.foreground(), -1, 6);
+    edit::addLayerWithImage(*doc_, "Чистые линии", r);
+    statusBar()->showMessage("Готово: линии цветом переднего плана на новом слое. Это алгоритм, не нейросеть.", 8000);
+}
+
+void MainWindow::doAiColorize() {
+    QImage src;
+    if (!currentCelForAi(&src)) return;
+    const auto pal = colors_->palette();
+    const QImage r = ai::colorizeLineArt(src, pal, 3);
+    const int id = edit::addLayerWithImage(*doc_, "Заливка", r);
+    edit::moveLayer(*doc_, id, -1);   // под слой с линиями
+    statusBar()->showMessage("Закрытые области залиты цветами палитры по кругу (крупные первыми) — слой «Заливка» под контуром. Это алгоритм, а не умная раскраска: цвета не «угадываются».", 10000);
+}
+
+void MainWindow::doAiGenerate() {
+    if (!requireDocument()) return;
+    pb_.pause();
+    ui::AiGenerateDialog dlg(this);
+    if (dlg.exec() != QDialog::Accepted || dlg.result().isNull()) return;
+    edit::addLayerWithImage(*doc_, "Сгенерировано", dlg.result());
+    statusBar()->showMessage("Картинка добавлена новым слоем. Проверьте права на использование — они зависят от сервиса.", 8000);
+}
+
 // ---------------------------------------------------------------- export
 void MainWindow::doExportImage() {
     if (!requireDocument()) return;
@@ -733,7 +793,7 @@ void MainWindow::about() {
                        "импорт рисунка с бумаги, анимация слоёв ключами (смещение, масштаб, поворот, прозрачность), "
                        "покадровая анимация с Onion Skin, экспорт GIF / PNG-последовательность / MP4, спрайт-лист, фильтры, формат .nexus "
                        "с проверкой целостности, автосохранение и восстановление.</p>"
-                       "<p><b>Пока не реализовано:</b> корректирующие слои (фильтры применяются к пикселям слоя), дублирование групп.</p>"
+                       "<p><b>Пока не реализовано:</b> корректирующие слои (фильтры применяются к пикселям слоя), дублирование групп. «ИИ-помощь» офлайн — алгоритмы, не нейросеть; генерация по описанию — внешний онлайн-сервис с вашим ключом.</p>"
                        "<p>Qt %2</p>").arg(QStringLiteral(NEXUS_VERSION), QString::fromLatin1(qVersion())));
 }
 

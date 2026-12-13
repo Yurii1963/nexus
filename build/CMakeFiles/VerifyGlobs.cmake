@@ -45,6 +45,8 @@ endif()
 # NEXUS_CORE_SOURCES at CMakeLists.txt:25 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/claude/nexus/modules/*.cpp")
 set(OLD_GLOB
+  "/home/claude/nexus/modules/ai/AiAssist.cpp"
+  "/home/claude/nexus/modules/ai/ImageGen.cpp"
   "/home/claude/nexus/modules/animation/Playback.cpp"
   "/home/claude/nexus/modules/drawing/BrushStroke.cpp"
   "/home/claude/nexus/modules/drawing/DrawingModule.cpp"
@@ -71,6 +73,8 @@ endif()
 # NEXUS_CORE_SOURCES at CMakeLists.txt:25 (file)
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/claude/nexus/modules/*.h")
 set(OLD_GLOB
+  "/home/claude/nexus/modules/ai/AiAssist.h"
+  "/home/claude/nexus/modules/ai/ImageGen.h"
   "/home/claude/nexus/modules/animation/Playback.h"
   "/home/claude/nexus/modules/drawing/BrushStroke.h"
   "/home/claude/nexus/modules/drawing/DrawingModule.h"
@@ -98,6 +102,7 @@ endif()
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/claude/nexus/ui/*.cpp")
 set(OLD_GLOB
   "/home/claude/nexus/ui/canvas/CanvasWidget.cpp"
+  "/home/claude/nexus/ui/dialogs/AiDialogs.cpp"
   "/home/claude/nexus/ui/dialogs/Dialogs.cpp"
   "/home/claude/nexus/ui/dialogs/GameDialogs.cpp"
   "/home/claude/nexus/ui/dialogs/PaperImportDialog.cpp"
@@ -121,6 +126,7 @@ endif()
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/claude/nexus/ui/*.h")
 set(OLD_GLOB
   "/home/claude/nexus/ui/canvas/CanvasWidget.h"
+  "/home/claude/nexus/ui/dialogs/AiDialogs.h"
   "/home/claude/nexus/ui/dialogs/Dialogs.h"
   "/home/claude/nexus/ui/dialogs/GameDialogs.h"
   "/home/claude/nexus/ui/dialogs/PaperImportDialog.h"

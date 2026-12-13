@@ -2,6 +2,7 @@
 #include "JHN3XTD4U2/moc_EditorContext.cpp"
 #include "JHN3XTD4U2/moc_Tool.cpp"
 #include "7JY7MTQHYP/moc_Document.cpp"
+#include "CALE5XBWR7/moc_ImageGen.cpp"
 #include "TK6IMI2DXV/moc_Playback.cpp"
 #include "BPKRA5FTTZ/moc_DrawingTools.cpp"
 #include "KPIPKRA3KL/moc_SelectionTools.cpp"

@@ -11,7 +11,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 option(NEXUS_BUILD_TESTS "Собирать модульные тесты" ON)
 option(NEXUS_BUILD_EXAMPLE_PLUGIN "Собирать пример плагина" ON)
 
-find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Widgets Concurrent)
+find_package(Qt6 6.4 REQUIRED COMPONENTS Core Gui Widgets Concurrent Network)
 if(NEXUS_BUILD_TESTS)
     find_package(Qt6 6.4 REQUIRED COMPONENTS Test)
 endif()
@@ -26,7 +26,7 @@ file(GLOB_RECURSE NEXUS_CORE_SOURCES CONFIGURE_DEPENDS
     core/*.cpp core/*.h modules/*.cpp modules/*.h)
 add_library(nexus_core STATIC ${NEXUS_CORE_SOURCES})
 target_include_directories(nexus_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-target_link_libraries(nexus_core PUBLIC Qt6::Core Qt6::Gui Qt6::Concurrent)
+target_link_libraries(nexus_core PUBLIC Qt6::Core Qt6::Gui Qt6::Concurrent Qt6::Network)
 target_compile_definitions(nexus_core PUBLIC NEXUS_VERSION="${PROJECT_VERSION}")
 
 file(GLOB_RECURSE NEXUS_UI_SOURCES CONFIGURE_DEPENDS ui/*.cpp ui/*.h)

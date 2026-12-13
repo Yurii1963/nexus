@@ -33,6 +33,7 @@
 /home/claude/nexus/build/tests/CMakeFiles/tst_paper.dir
 /home/claude/nexus/build/tests/CMakeFiles/tst_layers.dir
 /home/claude/nexus/build/tests/CMakeFiles/tst_game.dir
+/home/claude/nexus/build/tests/CMakeFiles/tst_ai.dir
 /home/claude/nexus/build/tests/CMakeFiles/tst_ui.dir
 /home/claude/nexus/build/tests/CMakeFiles/tst_plugin.dir
 /home/claude/nexus/build/tests/CMakeFiles/test.dir
@@ -60,6 +61,8 @@
 /home/claude/nexus/build/tests/CMakeFiles/tst_layers_autogen.dir
 /home/claude/nexus/build/tests/CMakeFiles/tst_game_autogen_timestamp_deps.dir
 /home/claude/nexus/build/tests/CMakeFiles/tst_game_autogen.dir
+/home/claude/nexus/build/tests/CMakeFiles/tst_ai_autogen_timestamp_deps.dir
+/home/claude/nexus/build/tests/CMakeFiles/tst_ai_autogen.dir
 /home/claude/nexus/build/tests/CMakeFiles/tst_ui_autogen_timestamp_deps.dir
 /home/claude/nexus/build/tests/CMakeFiles/tst_ui_autogen.dir
 /home/claude/nexus/build/tests/CMakeFiles/tst_plugin_autogen_timestamp_deps.dir

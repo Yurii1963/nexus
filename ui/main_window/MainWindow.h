@@ -79,6 +79,11 @@ private:
     bool doSaveAs();
     void doImport();
     void doImportPaper();
+    void doAiRemoveBg();
+    void doAiCleanLines();
+    void doAiColorize();
+    void doAiGenerate();
+    bool currentCelForAi(QImage* out);
     void doGameExport();
     void doImportSheet();
     void doClips();

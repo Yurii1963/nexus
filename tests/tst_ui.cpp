@@ -257,6 +257,20 @@ private slots:
         QVERIFY(edit::removeMask(*d, layer, false));
         QCOMPARE(qAlpha(compositor::renderFrame(d->data(), 0).convertToFormat(QImage::Format_ARGB32).pixel(100, 50)), 255);
     }
+    void aiColorizeFromTheMenu() {
+        w_->newDocument(40, 40, 10, false);
+        Document* d = w_->document();
+        const int lineLayer = d->currentLayerId();
+        { QImage& img = d->celRef(0, lineLayer); QPainter p(&img); p.setPen(QPen(Qt::black, 2)); p.drawRect(8, 8, 24, 24); }
+        const int before = d->layerCount();
+        w_->actionById("aicolor")->trigger();
+        QCOMPARE(d->layerCount(), before + 1);
+        const QString nm = d->layerById(d->currentLayerId())->name;
+        QCOMPARE(nm, QString("Заливка"));
+        QVERIFY(d->layerIndexById(d->currentLayerId()) < d->layerIndexById(lineLayer));   // заливка под линиями
+        QCOMPARE(qAlpha(d->cel(0, d->currentLayerId()).pixel(20, 20)), 255);
+        QVERIFY(d->undoStack()->canUndo());
+    }
     void gameWorkflowFromTheMenus() {
         w_->newDocument(32, 32, 10, false, true);                      // заготовка персонажа
         Document* d = w_->document();

@@ -168,6 +168,15 @@
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Concurrent/Qt6ConcurrentTargets-none.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Concurrent/Qt6ConcurrentAdditionalTargetInfo.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Concurrent/Qt6ConcurrentVersionlessTargets.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersion.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfigVersionImpl.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkConfig.cmake",
+		"/usr/share/cmake-3.28/Modules/CMakeFindDependencyMacro.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkDependencies.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkTargets-none.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkAdditionalTargetInfo.cmake",
+		"/usr/lib/x86_64-linux-gnu/cmake/Qt6Network/Qt6NetworkVersionlessTargets.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6ConfigVersion.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6ConfigVersionImpl.cmake",
 		"/usr/lib/x86_64-linux-gnu/cmake/Qt6/Qt6Config.cmake",
@@ -210,6 +219,12 @@
 			"/home/claude/nexus/ui/canvas/CanvasWidget.h",
 			"Mu",
 			"SVUWW3QFZO/moc_CanvasWidget.cpp",
+			null
+		],
+		[
+			"/home/claude/nexus/ui/dialogs/AiDialogs.h",
+			"Mu",
+			"ZB24L4LU7T/moc_AiDialogs.cpp",
 			null
 		],
 		[
@@ -300,6 +315,7 @@
 		"QT_CONCURRENT_LIB",
 		"QT_CORE_LIB",
 		"QT_GUI_LIB",
+		"QT_NETWORK_LIB",
 		"QT_WIDGETS_LIB"
 	],
 	"MOC_DEPEND_FILTERS" : 
@@ -317,6 +333,7 @@
 		"/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++",
 		"/usr/include/x86_64-linux-gnu/qt6/QtGui",
 		"/usr/include/x86_64-linux-gnu/qt6/QtConcurrent",
+		"/usr/include/x86_64-linux-gnu/qt6/QtNetwork",
 		"/usr/include/x86_64-linux-gnu/qt6/QtWidgets",
 		"/usr/include",
 		"/usr/include/c++/13",
@@ -359,6 +376,7 @@
 	"SOURCES" : 
 	[
 		[ "/home/claude/nexus/ui/canvas/CanvasWidget.cpp", "Mu", null ],
+		[ "/home/claude/nexus/ui/dialogs/AiDialogs.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/dialogs/Dialogs.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/dialogs/GameDialogs.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/dialogs/PaperImportDialog.cpp", "Mu", null ],

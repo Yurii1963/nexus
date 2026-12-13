@@ -16,6 +16,7 @@ nexus_add_test(tst_filters)
 nexus_add_test(tst_paper)
 nexus_add_test(tst_layers)
 nexus_add_test(tst_game)
+nexus_add_test(tst_ai)
 
 # ---- тесты интерфейса (нужен Qt Widgets, работают в offscreen) ----
 add_executable(tst_ui tst_ui.cpp)

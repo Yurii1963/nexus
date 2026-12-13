@@ -44,6 +44,7 @@
 		"QT_CONCURRENT_LIB",
 		"QT_CORE_LIB",
 		"QT_GUI_LIB",
+		"QT_NETWORK_LIB",
 		"QT_TESTCASE_BUILDDIR=\"/home/claude/nexus/build/tests\"",
 		"QT_TESTCASE_SOURCEDIR=\"/home/claude/nexus/tests\"",
 		"QT_TESTLIB_LIB"
@@ -63,6 +64,7 @@
 		"/usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++",
 		"/usr/include/x86_64-linux-gnu/qt6/QtGui",
 		"/usr/include/x86_64-linux-gnu/qt6/QtConcurrent",
+		"/usr/include/x86_64-linux-gnu/qt6/QtNetwork",
 		"/usr/include/x86_64-linux-gnu/qt6/QtTest",
 		"/usr/include",
 		"/usr/include/c++/13",
@@ -95,6 +97,7 @@
 	"MOC_RELAXED_MODE" : false,
 	"MOC_SKIP" : 
 	[
+		"/home/claude/nexus/build/tests/tst_ai_autogen/mocs_compilation.cpp",
 		"/home/claude/nexus/build/tests/tst_document_autogen/mocs_compilation.cpp",
 		"/home/claude/nexus/build/tests/tst_drawing_autogen/mocs_compilation.cpp",
 		"/home/claude/nexus/build/tests/tst_export_autogen/mocs_compilation.cpp",
