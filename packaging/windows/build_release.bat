@@ -3,7 +3,7 @@ setlocal enableextensions
 rem NEXUS Studio — Release-сборка + портативная версия (zip). Запускать из любого места.
 cd /d "%~dp0\..\.."
 if "%NEXUS_QT_DIR%"=="" (
-  for /d %%D in (C:\Qt\6.*) do if exist "%%D\msvc*_64" set "NEXUS_QT_DIR=%%D\msvc*_64"
+  for /d %%D in (C:\Qt\6.*) do if exist "%%D\msvc2022_64" set "NEXUS_QT_DIR=%%D\msvc2022_64"
 )
 if "%NEXUS_QT_DIR%"=="" ( echo [ОШИБКА] Не найден Qt. Запустите packaging\windows\setup.ps1 или задайте NEXUS_QT_DIR. & exit /b 1 )
 
