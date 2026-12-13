@@ -5,4 +5,5 @@
 #include "TK6IMI2DXV/moc_Playback.cpp"
 #include "BPKRA5FTTZ/moc_DrawingTools.cpp"
 #include "KPIPKRA3KL/moc_SelectionTools.cpp"
+#include "A64TL4D3R2/moc_TextTool.cpp"
 #include "JIIFUW5EFA/moc_TransformTools.cpp"

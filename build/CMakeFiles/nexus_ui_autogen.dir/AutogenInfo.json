@@ -225,6 +225,12 @@
 			null
 		],
 		[
+			"/home/claude/nexus/ui/dialogs/TextDialog.h",
+			"Mu",
+			"ZB24L4LU7T/moc_TextDialog.cpp",
+			null
+		],
+		[
 			"/home/claude/nexus/ui/main_window/MainWindow.h",
 			"Mu",
 			"BDOFDOW4MI/moc_MainWindow.cpp",
@@ -240,6 +246,12 @@
 			"/home/claude/nexus/ui/panels/ColorPanel.h",
 			"Mu",
 			"Y5PAUGFQO5/moc_ColorPanel.cpp",
+			null
+		],
+		[
+			"/home/claude/nexus/ui/panels/KeyframePanel.h",
+			"Mu",
+			"Y5PAUGFQO5/moc_KeyframePanel.cpp",
 			null
 		],
 		[
@@ -343,9 +355,11 @@
 		[ "/home/claude/nexus/ui/canvas/CanvasWidget.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/dialogs/Dialogs.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/dialogs/PaperImportDialog.cpp", "Mu", null ],
+		[ "/home/claude/nexus/ui/dialogs/TextDialog.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/main_window/MainWindow.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/main_window/Theme.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/panels/ColorPanel.cpp", "Mu", null ],
+		[ "/home/claude/nexus/ui/panels/KeyframePanel.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/panels/LayersPanel.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/panels/PreviewPanel.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/panels/ToolOptionsPanel.cpp", "Mu", null ],

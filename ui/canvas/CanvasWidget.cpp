@@ -47,7 +47,7 @@ void CanvasWidget::setTool(Tool* t) {
 }
 
 void CanvasWidget::onDocumentChanged() {
-    for (auto* c : {&cCel_, &cLayers_, &cProps_, &cFrame_, &cFrames_, &cStack_}) disconnect(*c);
+    for (auto* c : {&cCel_, &cLayers_, &cProps_, &cFrame_, &cFrames_, &cStack_, &cKeys_}) disconnect(*c);
     Document* d = ctx_.document();
     if (d) {
         view_.setImageSize(d->size());
@@ -56,6 +56,7 @@ void CanvasWidget::onDocumentChanged() {
         cProps_ = connect(d, &Document::layerPropertiesChanged, this, [this] { invalidateAll(); });
         cFrame_ = connect(d, &Document::currentFrameChanged, this, [this] { invalidateAll(); });
         cFrames_ = connect(d, &Document::framesChanged, this, [this] { invalidateAll(); });
+        cKeys_ = connect(d, &Document::keysChanged, this, [this] { invalidateAll(); });
         lastUndoIndex_ = d->undoStack()->index();
         cStack_ = connect(d->undoStack(), &QUndoStack::indexChanged, this, [this](int i) {
             if (i != lastUndoIndex_) { lastUndoIndex_ = i; invalidateOnion(); }

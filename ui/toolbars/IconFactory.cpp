@@ -140,6 +140,18 @@ const QHash<QString, Draw>& table() {
         m["paper"] = [](QPainter& p, const QColor& c, const QColor& a) {
             setup(p, c); p.drawPolyline(QPolygonF({{14, 3.5}, {5.5, 3.5}, {5.5, 20.5}, {18.5, 20.5}, {18.5, 8}})); p.drawPolyline(QPolygonF({{14, 3.5}, {14, 8}, {18.5, 8}}));
             p.setPen(linePen(a)); p.drawLine(QPointF(8.5, 12.5), QPointF(15.5, 12.5)); p.drawLine(QPointF(8.5, 16), QPointF(13, 16)); };
+        m["folder"] = [](QPainter& p, const QColor& c, const QColor& a) {
+            setup(p, c); p.drawPolyline(QPolygonF({{3.5, 18.5}, {3.5, 6.5}, {9, 6.5}, {11, 8.5}, {20.5, 8.5}, {20.5, 18.5}, {3.5, 18.5}}));
+            p.setPen(linePen(a)); p.drawLine(QPointF(3.5, 11.5), QPointF(20.5, 11.5)); };
+        m["mask"] = [](QPainter& p, const QColor& c, const QColor& a) {
+            setup(p, c); p.drawRect(QRectF(4.5, 4.5, 15, 15)); p.setPen(Qt::NoPen); p.setBrush(a); p.drawEllipse(QPointF(12, 12), 4.2, 4.2); };
+        m["key"] = [](QPainter& p, const QColor& c, const QColor& a) {
+            setup(p, c); p.setPen(Qt::NoPen); p.setBrush(a); p.drawPolygon(QPolygonF({{12, 3.5}, {20.5, 12}, {12, 20.5}, {3.5, 12}}));
+            p.setPen(linePen(c, 1.4)); p.setBrush(Qt::NoBrush); p.drawPolygon(QPolygonF({{12, 3.5}, {20.5, 12}, {12, 20.5}, {3.5, 12}})); };
+        m["chevron_down"] = [](QPainter& p, const QColor& c, const QColor&) { setup(p, c); p.drawPolyline(QPolygonF({{7, 9.5}, {12, 14.5}, {17, 9.5}})); };
+        m["chevron_right"] = [](QPainter& p, const QColor& c, const QColor&) { setup(p, c); p.drawPolyline(QPolygonF({{9.5, 7}, {14.5, 12}, {9.5, 17}})); };
+        m["text"] = [](QPainter& p, const QColor& c, const QColor&) {
+            setup(p, c); p.drawLine(QPointF(5, 6), QPointF(19, 6)); p.drawLine(QPointF(12, 6), QPointF(12, 19)); p.drawLine(QPointF(9, 19), QPointF(15, 19)); };
         m["app"] = [](QPainter& p, const QColor& c, const QColor& a) {
             p.setPen(Qt::NoPen); p.setBrush(a); p.drawRoundedRect(QRectF(2, 2, 20, 20), 5, 5); setup(p, Qt::white); p.setPen(linePen(Qt::white, 2.4));
             p.drawPolyline(QPolygonF({{8, 17}, {8, 7}, {16, 17}, {16, 7}})); (void)c; };

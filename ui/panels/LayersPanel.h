@@ -2,6 +2,7 @@
 #include <QComboBox>
 #include <QListWidget>
 #include <QSlider>
+#include <QToolButton>
 #include <QTimer>
 #include <QWidget>
 
@@ -25,10 +26,13 @@ private:
     void toggleVisible(int id);
     void toggleLock(int id);
     void rename(int id);
+    void showMenu(const QPoint& globalPos);
+    void appendRows(int parentId, int depth);
 
     EditorContext& ctx_;
     QListWidget* list_;
     QSlider* opacity_;
+    QToolButton* maskEditBtn_ = nullptr;
     QComboBox* blend_;
     QTimer thumbTimer_;
     bool updating_ = false;

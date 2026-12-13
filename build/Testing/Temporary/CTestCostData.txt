@@ -1,10 +1,11 @@
-tst_viewtransform 2 0.00472582
-tst_document 2 0.00980916
-tst_drawing 2 0.0141574
-tst_project 2 0.0146309
-tst_export 2 0.283522
-tst_filters 2 0.0149703
-tst_paper 2 0.297057
-tst_ui 2 0.311693
-tst_plugin 2 0.148166
+tst_viewtransform 6 0.00131155
+tst_document 6 0.00260454
+tst_drawing 6 0.00348965
+tst_project 6 0.00355234
+tst_export 6 0.0898734
+tst_filters 6 0.0024622
+tst_paper 6 0.0632315
+tst_ui 6 0.0922542
+tst_plugin 6 0.0506683
+tst_layers 4 0.00449173
 ---

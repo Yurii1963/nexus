@@ -27,6 +27,8 @@
 #include "core/project_format/ProjectIO.h"
 #include "modules/filters/Filters.h"
 #include "ui/dialogs/Dialogs.h"
+#include "ui/dialogs/TextDialog.h"
+#include "ui/panels/KeyframePanel.h"
 #include "ui/dialogs/PaperImportDialog.h"
 #include "ui/toolbars/IconFactory.h"
 
@@ -47,6 +49,12 @@ MainWindow::MainWindow(const QString& recoveryDir) : recovery_(recoveryDir) {
     canvas_ = new CanvasWidget(ctx_);
     setCentralWidget(canvas_);
 
+    ctx_.askText = [this](TextSettings& t) {
+        TextDialog dlg(t, this);
+        if (dlg.exec() != QDialog::Accepted) return false;
+        t = dlg.settings();
+        return true;
+    };
     buildActions();
     buildDocks();
     buildToolbars();
@@ -283,11 +291,14 @@ void MainWindow::buildDocks() {
     auto* dCol = addDock("Цвет и палитра", "dock_colors", colors_, Qt::RightDockWidgetArea);
     auto* dLay = addDock("Слои", "dock_layers", layers_, Qt::RightDockWidgetArea);
     auto* dPre = addDock("Просмотр", "dock_preview", preview_, Qt::RightDockWidgetArea);
+    keyframes_ = new KeyframePanel(ctx_);
+    auto* dKey = addDock("Ключи анимации", "dock_keys", keyframes_, Qt::RightDockWidgetArea);
     auto* dTim = addDock("Timeline", "dock_timeline", timeline_, Qt::BottomDockWidgetArea);
     Q_UNUSED(dOpt); Q_UNUSED(dTim);
     splitDockWidget(dOpt, dCol, Qt::Vertical);
     splitDockWidget(dCol, dLay, Qt::Vertical);
     tabifyDockWidget(dCol, dPre);
+    tabifyDockWidget(dPre, dKey);
     dCol->raise();
     resizeDocks({dOpt, dCol, dLay}, {200, 260, 260}, Qt::Vertical);
     resizeDocks({dOpt}, {300}, Qt::Horizontal);
@@ -640,10 +651,11 @@ void MainWindow::about() {
         QStringLiteral("<h3>NEXUS Studio %1</h3>"
                        "<p>Модульный растровый редактор с покадровой анимацией.</p>"
                        "<p><b>Реализовано:</b> кисть, карандаш, ластик, заливка, градиент, пипетка, линия/прямоугольник/эллипс, "
-                       "прямоугольное и свободное выделение, перемещение и трансформация, слои (прозрачность, режимы наложения, блокировка), "
+                       "прямоугольное и свободное выделение, перемещение и трансформация, слои (прозрачность, режимы наложения, блокировка), группы слоёв, маски слоёв, растровый текст, "
+                       "импорт рисунка с бумаги, анимация слоёв ключами (смещение, масштаб, поворот, прозрачность), "
                        "покадровая анимация с Onion Skin, экспорт GIF / PNG-последовательность / MP4, спрайт-лист, фильтры, формат .nexus "
                        "с проверкой целостности, автосохранение и восстановление.</p>"
-                       "<p><b>Пока не реализовано:</b> группы слоёв, маски слоёв, текст, анимация ключевыми кадрами (Layer Animation), корректирующие слои.</p>"
+                       "<p><b>Пока не реализовано:</b> корректирующие слои (фильтры применяются к пикселям слоя), дублирование групп.</p>"
                        "<p>Qt %2</p>").arg(QStringLiteral(NEXUS_VERSION), QString::fromLatin1(qVersion())));
 }
 

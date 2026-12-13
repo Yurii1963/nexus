@@ -7,7 +7,7 @@
 namespace nexus {
 
 bool CelEdit::begin(Document* doc, int frame, int layerId) {
-    if (!doc || frame < 0 || frame >= doc->frameCount() || doc->layerIndexById(layerId) < 0) return false;
+    if (!doc || frame < 0 || frame >= doc->frameCount() || doc->layerIndexById(layerId < 0 ? -layerId : layerId) < 0) return false;
     doc_ = doc;
     frame_ = frame;
     layerId_ = layerId;

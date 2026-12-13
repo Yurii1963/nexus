@@ -65,7 +65,7 @@ void FillTool::press(const ToolEvent& e) {
     if (e.button != Qt::LeftButton || !canEditCurrentLayer()) return;
     Document* doc = ctx_.document();
     CelEdit edit;
-    if (!edit.begin(doc, doc->currentFrame(), doc->currentLayerId())) return;
+    if (!edit.begin(doc, doc->currentFrame(), doc->paintTargetId())) return;
     QImage mask;
     if (ctx_.hasSelection()) mask = selectionMask(doc->size(), ctx_.selection());
     QColor c = ctx_.foreground();
@@ -79,7 +79,7 @@ void FillTool::press(const ToolEvent& e) {
 void GradientTool::press(const ToolEvent& e) {
     if (e.button != Qt::LeftButton || !canEditCurrentLayer()) return;
     Document* doc = ctx_.document();
-    if (!edit_.begin(doc, doc->currentFrame(), doc->currentLayerId())) return;
+    if (!edit_.begin(doc, doc->currentFrame(), doc->paintTargetId())) return;
     start_ = cur_ = e.pos;
     dragging_ = true;
     emit overlayChanged();
@@ -162,7 +162,7 @@ int ShapeTool::options() const {
 void ShapeTool::press(const ToolEvent& e) {
     if (e.button != Qt::LeftButton || !canEditCurrentLayer()) return;
     Document* doc = ctx_.document();
-    if (!edit_.begin(doc, doc->currentFrame(), doc->currentLayerId())) return;
+    if (!edit_.begin(doc, doc->currentFrame(), doc->paintTargetId())) return;
     start_ = e.pos;
     dragging_ = true;
     lastRect_ = QRect();

@@ -24,7 +24,7 @@ QRect contentBounds(const QImage& img) {
 bool FloatingEdit::begin(EditorContext& ctx) {
     ctx_ = &ctx;
     Document* doc = ctx.document();
-    if (!doc || !edit_.begin(doc, doc->currentFrame(), doc->currentLayerId())) return false;
+    if (!doc || !edit_.begin(doc, doc->currentFrame(), doc->paintTargetId())) return false;
     hadSel_ = ctx.hasSelection();
     origSel_ = ctx.selection();
     const QImage& base = edit_.base();

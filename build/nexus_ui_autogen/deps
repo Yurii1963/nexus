@@ -22,12 +22,16 @@ nexus_ui_autogen/timestamp: \
 	/home/claude/nexus/ui/dialogs/Dialogs.h \
 	/home/claude/nexus/ui/dialogs/PaperImportDialog.cpp \
 	/home/claude/nexus/ui/dialogs/PaperImportDialog.h \
+	/home/claude/nexus/ui/dialogs/TextDialog.cpp \
+	/home/claude/nexus/ui/dialogs/TextDialog.h \
 	/home/claude/nexus/ui/main_window/MainWindow.cpp \
 	/home/claude/nexus/ui/main_window/MainWindow.h \
 	/home/claude/nexus/ui/main_window/Theme.cpp \
 	/home/claude/nexus/ui/main_window/Theme.h \
 	/home/claude/nexus/ui/panels/ColorPanel.cpp \
 	/home/claude/nexus/ui/panels/ColorPanel.h \
+	/home/claude/nexus/ui/panels/KeyframePanel.cpp \
+	/home/claude/nexus/ui/panels/KeyframePanel.h \
 	/home/claude/nexus/ui/panels/LayersPanel.cpp \
 	/home/claude/nexus/ui/panels/LayersPanel.h \
 	/home/claude/nexus/ui/panels/PreviewPanel.cpp \
@@ -361,6 +365,7 @@ nexus_ui_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainerinfo.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcontainertools_impl.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcontiguouscache.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qcoreevent.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qdatastream.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qdebug.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qflags.h \
@@ -387,6 +392,7 @@ nexus_ui_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qmetatype.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qmutex.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qnamespace.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qnativeinterface.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qnumeric.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qobject.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qobject_impl.h \
@@ -394,6 +400,7 @@ nexus_ui_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qobjectdefs_impl.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qpair.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qpoint.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtCore/qpointer.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qprocessordetection.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qrect.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtCore/qrefcount.h \
@@ -443,17 +450,23 @@ nexus_ui_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/QTransform \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/QUndoGroup \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/QUndoStack \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qabstracttextdocumentlayout.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qaction.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qactiongroup.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qbitmap.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qbrush.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qcolor.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qcursor.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qevent.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qeventpoint.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qfont.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qfontdatabase.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qfontinfo.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qfontmetrics.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qglyphrun.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qicon.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qimage.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qinputdevice.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qkeysequence.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpaintdevice.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpainter.h \
@@ -463,13 +476,17 @@ nexus_ui_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpicture.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpixelformat.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpixmap.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpointingdevice.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qpolygon.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qrawfont.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qregion.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qrgb.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qrgba64.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qscreen.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtextcursor.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtextdocument.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtextformat.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtextlayout.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtextoption.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtgui-config.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qtguiexports.h \
@@ -478,16 +495,21 @@ nexus_ui_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qundogroup.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qundostack.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qvalidator.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qvector2d.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtGui/qvectornd.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtGui/qwindowdefs.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QCheckBox \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QComboBox \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QDialog \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QDoubleSpinBox \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QFontComboBox \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QFormLayout \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QLabel \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QLayout \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QLineEdit \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QListWidget \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QMainWindow \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QPlainTextEdit \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QPushButton \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSlider \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSpinBox \
@@ -504,6 +526,7 @@ nexus_ui_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qcheckbox.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qcombobox.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qdialog.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qfontcombobox.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qformlayout.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qframe.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qgridlayout.h \
@@ -514,6 +537,7 @@ nexus_ui_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlistview.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qlistwidget.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qmainwindow.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qplaintextedit.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qpushbutton.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qrubberband.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qsizepolicy.h \
@@ -523,6 +547,7 @@ nexus_ui_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qstyleoption.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtabbar.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtabwidget.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtextedit.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtoolbutton.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtwidgets-config.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtwidgetsexports.h \

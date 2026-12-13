@@ -233,6 +233,22 @@ build CMakeFiles/nexus_core.dir/modules/selection/SelectionTools.cpp.o: CXX_COMP
   OBJECT_DIR = CMakeFiles/nexus_core.dir
   OBJECT_FILE_DIR = CMakeFiles/nexus_core.dir/modules/selection
 
+build CMakeFiles/nexus_core.dir/modules/text/TextModule.cpp.o: CXX_COMPILER__nexus_core_unscanned_Debug /home/claude/nexus/modules/text/TextModule.cpp || cmake_object_order_depends_target_nexus_core
+  DEFINES = -DNEXUS_VERSION=\"1.0.0\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB
+  DEP_FILE = CMakeFiles/nexus_core.dir/modules/text/TextModule.cpp.o.d
+  FLAGS = -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC
+  INCLUDES = -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent
+  OBJECT_DIR = CMakeFiles/nexus_core.dir
+  OBJECT_FILE_DIR = CMakeFiles/nexus_core.dir/modules/text
+
+build CMakeFiles/nexus_core.dir/modules/text/TextTool.cpp.o: CXX_COMPILER__nexus_core_unscanned_Debug /home/claude/nexus/modules/text/TextTool.cpp || cmake_object_order_depends_target_nexus_core
+  DEFINES = -DNEXUS_VERSION=\"1.0.0\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB
+  DEP_FILE = CMakeFiles/nexus_core.dir/modules/text/TextTool.cpp.o.d
+  FLAGS = -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC
+  INCLUDES = -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent
+  OBJECT_DIR = CMakeFiles/nexus_core.dir
+  OBJECT_FILE_DIR = CMakeFiles/nexus_core.dir/modules/text
+
 build CMakeFiles/nexus_core.dir/modules/transforms/FloatingEdit.cpp.o: CXX_COMPILER__nexus_core_unscanned_Debug /home/claude/nexus/modules/transforms/FloatingEdit.cpp || cmake_object_order_depends_target_nexus_core
   DEFINES = -DNEXUS_VERSION=\"1.0.0\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB
   DEP_FILE = CMakeFiles/nexus_core.dir/modules/transforms/FloatingEdit.cpp.o.d
@@ -265,7 +281,7 @@ build CMakeFiles/nexus_core.dir/modules/transforms/TransformsModule.cpp.o: CXX_C
 #############################################
 # Link the static library libnexus_core.a
 
-build libnexus_core.a: CXX_STATIC_LIBRARY_LINKER__nexus_core_Debug CMakeFiles/nexus_core.dir/nexus_core_autogen/mocs_compilation.cpp.o CMakeFiles/nexus_core.dir/core/application/EditorContext.cpp.o CMakeFiles/nexus_core.dir/core/application/RecoveryManager.cpp.o CMakeFiles/nexus_core.dir/core/application/Tool.cpp.o CMakeFiles/nexus_core.dir/core/canvas/ViewTransform.cpp.o CMakeFiles/nexus_core.dir/core/commands/CelEdit.cpp.o CMakeFiles/nexus_core.dir/core/commands/Commands.cpp.o CMakeFiles/nexus_core.dir/core/document/Document.cpp.o CMakeFiles/nexus_core.dir/core/document/Layer.cpp.o CMakeFiles/nexus_core.dir/core/plugin_system/ModuleManager.cpp.o CMakeFiles/nexus_core.dir/core/project_format/ProjectIO.cpp.o CMakeFiles/nexus_core.dir/core/rendering/Compositor.cpp.o CMakeFiles/nexus_core.dir/modules/animation/Playback.cpp.o CMakeFiles/nexus_core.dir/modules/drawing/BrushStroke.cpp.o CMakeFiles/nexus_core.dir/modules/drawing/DrawingModule.cpp.o CMakeFiles/nexus_core.dir/modules/drawing/DrawingTools.cpp.o CMakeFiles/nexus_core.dir/modules/drawing/FloodFill.cpp.o CMakeFiles/nexus_core.dir/modules/filters/Filters.cpp.o CMakeFiles/nexus_core.dir/modules/import_export/Exporter.cpp.o CMakeFiles/nexus_core.dir/modules/import_export/GifWriter.cpp.o CMakeFiles/nexus_core.dir/modules/paper/PaperImport.cpp.o CMakeFiles/nexus_core.dir/modules/selection/SelectionModule.cpp.o CMakeFiles/nexus_core.dir/modules/selection/SelectionTools.cpp.o CMakeFiles/nexus_core.dir/modules/transforms/FloatingEdit.cpp.o CMakeFiles/nexus_core.dir/modules/transforms/TransformTools.cpp.o CMakeFiles/nexus_core.dir/modules/transforms/TransformsModule.cpp.o || nexus_core_autogen nexus_core_autogen_timestamp_deps
+build libnexus_core.a: CXX_STATIC_LIBRARY_LINKER__nexus_core_Debug CMakeFiles/nexus_core.dir/nexus_core_autogen/mocs_compilation.cpp.o CMakeFiles/nexus_core.dir/core/application/EditorContext.cpp.o CMakeFiles/nexus_core.dir/core/application/RecoveryManager.cpp.o CMakeFiles/nexus_core.dir/core/application/Tool.cpp.o CMakeFiles/nexus_core.dir/core/canvas/ViewTransform.cpp.o CMakeFiles/nexus_core.dir/core/commands/CelEdit.cpp.o CMakeFiles/nexus_core.dir/core/commands/Commands.cpp.o CMakeFiles/nexus_core.dir/core/document/Document.cpp.o CMakeFiles/nexus_core.dir/core/document/Layer.cpp.o CMakeFiles/nexus_core.dir/core/plugin_system/ModuleManager.cpp.o CMakeFiles/nexus_core.dir/core/project_format/ProjectIO.cpp.o CMakeFiles/nexus_core.dir/core/rendering/Compositor.cpp.o CMakeFiles/nexus_core.dir/modules/animation/Playback.cpp.o CMakeFiles/nexus_core.dir/modules/drawing/BrushStroke.cpp.o CMakeFiles/nexus_core.dir/modules/drawing/DrawingModule.cpp.o CMakeFiles/nexus_core.dir/modules/drawing/DrawingTools.cpp.o CMakeFiles/nexus_core.dir/modules/drawing/FloodFill.cpp.o CMakeFiles/nexus_core.dir/modules/filters/Filters.cpp.o CMakeFiles/nexus_core.dir/modules/import_export/Exporter.cpp.o CMakeFiles/nexus_core.dir/modules/import_export/GifWriter.cpp.o CMakeFiles/nexus_core.dir/modules/paper/PaperImport.cpp.o CMakeFiles/nexus_core.dir/modules/selection/SelectionModule.cpp.o CMakeFiles/nexus_core.dir/modules/selection/SelectionTools.cpp.o CMakeFiles/nexus_core.dir/modules/text/TextModule.cpp.o CMakeFiles/nexus_core.dir/modules/text/TextTool.cpp.o CMakeFiles/nexus_core.dir/modules/transforms/FloatingEdit.cpp.o CMakeFiles/nexus_core.dir/modules/transforms/TransformTools.cpp.o CMakeFiles/nexus_core.dir/modules/transforms/TransformsModule.cpp.o || nexus_core_autogen nexus_core_autogen_timestamp_deps
   LANGUAGE_COMPILE_FLAGS = -g
   OBJECT_DIR = CMakeFiles/nexus_core.dir
   POST_BUILD = :
@@ -314,6 +330,14 @@ build CMakeFiles/nexus_ui.dir/ui/dialogs/PaperImportDialog.cpp.o: CXX_COMPILER__
   OBJECT_DIR = CMakeFiles/nexus_ui.dir
   OBJECT_FILE_DIR = CMakeFiles/nexus_ui.dir/ui/dialogs
 
+build CMakeFiles/nexus_ui.dir/ui/dialogs/TextDialog.cpp.o: CXX_COMPILER__nexus_ui_unscanned_Debug /home/claude/nexus/ui/dialogs/TextDialog.cpp || cmake_object_order_depends_target_nexus_ui
+  DEFINES = -DNEXUS_VERSION=\"1.0.0\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
+  DEP_FILE = CMakeFiles/nexus_ui.dir/ui/dialogs/TextDialog.cpp.o.d
+  FLAGS = -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC
+  INCLUDES = -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets
+  OBJECT_DIR = CMakeFiles/nexus_ui.dir
+  OBJECT_FILE_DIR = CMakeFiles/nexus_ui.dir/ui/dialogs
+
 build CMakeFiles/nexus_ui.dir/ui/main_window/MainWindow.cpp.o: CXX_COMPILER__nexus_ui_unscanned_Debug /home/claude/nexus/ui/main_window/MainWindow.cpp || cmake_object_order_depends_target_nexus_ui
   DEFINES = -DNEXUS_VERSION=\"1.0.0\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/nexus_ui.dir/ui/main_window/MainWindow.cpp.o.d
@@ -333,6 +357,14 @@ build CMakeFiles/nexus_ui.dir/ui/main_window/Theme.cpp.o: CXX_COMPILER__nexus_ui
 build CMakeFiles/nexus_ui.dir/ui/panels/ColorPanel.cpp.o: CXX_COMPILER__nexus_ui_unscanned_Debug /home/claude/nexus/ui/panels/ColorPanel.cpp || cmake_object_order_depends_target_nexus_ui
   DEFINES = -DNEXUS_VERSION=\"1.0.0\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
   DEP_FILE = CMakeFiles/nexus_ui.dir/ui/panels/ColorPanel.cpp.o.d
+  FLAGS = -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC
+  INCLUDES = -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets
+  OBJECT_DIR = CMakeFiles/nexus_ui.dir
+  OBJECT_FILE_DIR = CMakeFiles/nexus_ui.dir/ui/panels
+
+build CMakeFiles/nexus_ui.dir/ui/panels/KeyframePanel.cpp.o: CXX_COMPILER__nexus_ui_unscanned_Debug /home/claude/nexus/ui/panels/KeyframePanel.cpp || cmake_object_order_depends_target_nexus_ui
+  DEFINES = -DNEXUS_VERSION=\"1.0.0\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB
+  DEP_FILE = CMakeFiles/nexus_ui.dir/ui/panels/KeyframePanel.cpp.o.d
   FLAGS = -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC
   INCLUDES = -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets
   OBJECT_DIR = CMakeFiles/nexus_ui.dir
@@ -386,7 +418,7 @@ build CMakeFiles/nexus_ui.dir/ui/toolbars/IconFactory.cpp.o: CXX_COMPILER__nexus
 #############################################
 # Link the static library libnexus_ui.a
 
-build libnexus_ui.a: CXX_STATIC_LIBRARY_LINKER__nexus_ui_Debug CMakeFiles/nexus_ui.dir/nexus_ui_autogen/mocs_compilation.cpp.o CMakeFiles/nexus_ui.dir/ui/canvas/CanvasWidget.cpp.o CMakeFiles/nexus_ui.dir/ui/dialogs/Dialogs.cpp.o CMakeFiles/nexus_ui.dir/ui/dialogs/PaperImportDialog.cpp.o CMakeFiles/nexus_ui.dir/ui/main_window/MainWindow.cpp.o CMakeFiles/nexus_ui.dir/ui/main_window/Theme.cpp.o CMakeFiles/nexus_ui.dir/ui/panels/ColorPanel.cpp.o CMakeFiles/nexus_ui.dir/ui/panels/LayersPanel.cpp.o CMakeFiles/nexus_ui.dir/ui/panels/PreviewPanel.cpp.o CMakeFiles/nexus_ui.dir/ui/panels/ToolOptionsPanel.cpp.o CMakeFiles/nexus_ui.dir/ui/timeline/TimelinePanel.cpp.o CMakeFiles/nexus_ui.dir/ui/toolbars/IconFactory.cpp.o || libnexus_core.a nexus_ui_autogen nexus_ui_autogen_timestamp_deps
+build libnexus_ui.a: CXX_STATIC_LIBRARY_LINKER__nexus_ui_Debug CMakeFiles/nexus_ui.dir/nexus_ui_autogen/mocs_compilation.cpp.o CMakeFiles/nexus_ui.dir/ui/canvas/CanvasWidget.cpp.o CMakeFiles/nexus_ui.dir/ui/dialogs/Dialogs.cpp.o CMakeFiles/nexus_ui.dir/ui/dialogs/PaperImportDialog.cpp.o CMakeFiles/nexus_ui.dir/ui/dialogs/TextDialog.cpp.o CMakeFiles/nexus_ui.dir/ui/main_window/MainWindow.cpp.o CMakeFiles/nexus_ui.dir/ui/main_window/Theme.cpp.o CMakeFiles/nexus_ui.dir/ui/panels/ColorPanel.cpp.o CMakeFiles/nexus_ui.dir/ui/panels/KeyframePanel.cpp.o CMakeFiles/nexus_ui.dir/ui/panels/LayersPanel.cpp.o CMakeFiles/nexus_ui.dir/ui/panels/PreviewPanel.cpp.o CMakeFiles/nexus_ui.dir/ui/panels/ToolOptionsPanel.cpp.o CMakeFiles/nexus_ui.dir/ui/timeline/TimelinePanel.cpp.o CMakeFiles/nexus_ui.dir/ui/toolbars/IconFactory.cpp.o || libnexus_core.a nexus_ui_autogen nexus_ui_autogen_timestamp_deps
   LANGUAGE_COMPILE_FLAGS = -g
   OBJECT_DIR = CMakeFiles/nexus_ui.dir
   POST_BUILD = :
@@ -600,7 +632,7 @@ build nexus_studio_autogen/GBFAFXFCVO/qrc_resources.cpp | ${cmake_ninja_workdir}
 #############################################
 # Phony custom command for CMakeFiles/nexus_core_autogen_timestamp_deps
 
-build CMakeFiles/nexus_core_autogen_timestamp_deps | ${cmake_ninja_workdir}CMakeFiles/nexus_core_autogen_timestamp_deps: phony /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2 /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2 /usr/lib/x86_64-linux-gnu/libQt6Concurrent.so.6.4.2 /usr/lib/qt6/libexec/moc
+build CMakeFiles/nexus_core_autogen_timestamp_deps | ${cmake_ninja_workdir}CMakeFiles/nexus_core_autogen_timestamp_deps: phony /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2 /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Concurrent.so.6.4.2 /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2
 
 
 #############################################
@@ -612,7 +644,7 @@ build CMakeFiles/nexus_core_autogen | ${cmake_ninja_workdir}CMakeFiles/nexus_cor
 #############################################
 # Phony custom command for CMakeFiles/nexus_ui_autogen_timestamp_deps
 
-build CMakeFiles/nexus_ui_autogen_timestamp_deps | ${cmake_ninja_workdir}CMakeFiles/nexus_ui_autogen_timestamp_deps: phony /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2 /usr/lib/qt6/libexec/moc libnexus_core.a || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build CMakeFiles/nexus_ui_autogen_timestamp_deps | ${cmake_ninja_workdir}CMakeFiles/nexus_ui_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -624,7 +656,7 @@ build CMakeFiles/nexus_ui_autogen | ${cmake_ninja_workdir}CMakeFiles/nexus_ui_au
 #############################################
 # Phony custom command for CMakeFiles/nexus_studio_autogen_timestamp_deps
 
-build CMakeFiles/nexus_studio_autogen_timestamp_deps | ${cmake_ninja_workdir}CMakeFiles/nexus_studio_autogen_timestamp_deps: phony libnexus_ui.a /usr/lib/qt6/libexec/moc || libnexus_core.a libnexus_ui.a nexus_core_autogen nexus_core_autogen_timestamp_deps nexus_ui_autogen nexus_ui_autogen_timestamp_deps
+build CMakeFiles/nexus_studio_autogen_timestamp_deps | ${cmake_ninja_workdir}CMakeFiles/nexus_studio_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_ui.a || libnexus_core.a libnexus_ui.a nexus_core_autogen nexus_core_autogen_timestamp_deps nexus_ui_autogen nexus_ui_autogen_timestamp_deps
 
 
 #############################################
@@ -1090,6 +1122,48 @@ build tests/tst_paper: CXX_EXECUTABLE_LINKER__tst_paper_Debug tests/CMakeFiles/t
   TARGET_PDB = tst_paper.dbg
 
 # =============================================================================
+# Object build statements for EXECUTABLE target tst_layers
+
+
+#############################################
+# Order-only phony target for tst_layers
+
+build cmake_object_order_depends_target_tst_layers: phony || cmake_object_order_depends_target_nexus_core tests/tst_layers_autogen tests/tst_layers_autogen/mocs_compilation.cpp tests/tst_layers_autogen/timestamp tests/tst_layers_autogen_timestamp_deps
+
+build tests/CMakeFiles/tst_layers.dir/tst_layers_autogen/mocs_compilation.cpp.o: CXX_COMPILER__tst_layers_unscanned_Debug /home/claude/nexus/build/tests/tst_layers_autogen/mocs_compilation.cpp || cmake_object_order_depends_target_tst_layers
+  DEFINES = -DNEXUS_VERSION=\"1.0.0\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\"/home/claude/nexus/build/tests\" -DQT_TESTCASE_SOURCEDIR=\"/home/claude/nexus/tests\" -DQT_TESTLIB_LIB
+  DEP_FILE = tests/CMakeFiles/tst_layers.dir/tst_layers_autogen/mocs_compilation.cpp.o.d
+  FLAGS = -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC
+  INCLUDES = -I/home/claude/nexus/build/tests/tst_layers_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest
+  OBJECT_DIR = tests/CMakeFiles/tst_layers.dir
+  OBJECT_FILE_DIR = tests/CMakeFiles/tst_layers.dir/tst_layers_autogen
+
+build tests/CMakeFiles/tst_layers.dir/tst_layers.cpp.o: CXX_COMPILER__tst_layers_unscanned_Debug /home/claude/nexus/tests/tst_layers.cpp || cmake_object_order_depends_target_tst_layers
+  DEFINES = -DNEXUS_VERSION=\"1.0.0\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\"/home/claude/nexus/build/tests\" -DQT_TESTCASE_SOURCEDIR=\"/home/claude/nexus/tests\" -DQT_TESTLIB_LIB
+  DEP_FILE = tests/CMakeFiles/tst_layers.dir/tst_layers.cpp.o.d
+  FLAGS = -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC
+  INCLUDES = -I/home/claude/nexus/build/tests/tst_layers_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest
+  OBJECT_DIR = tests/CMakeFiles/tst_layers.dir
+  OBJECT_FILE_DIR = tests/CMakeFiles/tst_layers.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target tst_layers
+
+
+#############################################
+# Link the executable tests/tst_layers
+
+build tests/tst_layers: CXX_EXECUTABLE_LINKER__tst_layers_Debug tests/CMakeFiles/tst_layers.dir/tst_layers_autogen/mocs_compilation.cpp.o tests/CMakeFiles/tst_layers.dir/tst_layers.cpp.o | libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2 /usr/lib/x86_64-linux-gnu/libGLX.so /usr/lib/x86_64-linux-gnu/libOpenGL.so /usr/lib/x86_64-linux-gnu/libQt6Concurrent.so.6.4.2 /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2 || libnexus_core.a tests/tst_layers_autogen tests/tst_layers_autogen_timestamp_deps
+  FLAGS = -g
+  LINK_LIBRARIES = libnexus_core.a  /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2  /usr/lib/x86_64-linux-gnu/libQt6Gui.so.6.4.2  /usr/lib/x86_64-linux-gnu/libGLX.so  /usr/lib/x86_64-linux-gnu/libOpenGL.so  /usr/lib/x86_64-linux-gnu/libQt6Concurrent.so.6.4.2  /usr/lib/x86_64-linux-gnu/libQt6Core.so.6.4.2
+  OBJECT_DIR = tests/CMakeFiles/tst_layers.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = tests/tst_layers
+  TARGET_PDB = tst_layers.dbg
+
+# =============================================================================
 # Object build statements for EXECUTABLE target tst_ui
 
 
@@ -1336,6 +1410,18 @@ build tests/tst_paper_autogen: phony tests/CMakeFiles/tst_paper_autogen tests/ts
 
 
 #############################################
+# Utility command for tst_layers_autogen_timestamp_deps
+
+build tests/tst_layers_autogen_timestamp_deps: phony tests/CMakeFiles/tst_layers_autogen_timestamp_deps libnexus_core.a
+
+
+#############################################
+# Utility command for tst_layers_autogen
+
+build tests/tst_layers_autogen: phony tests/CMakeFiles/tst_layers_autogen tests/tst_layers_autogen/timestamp tests/tst_layers_autogen/mocs_compilation.cpp tests/tst_layers_autogen_timestamp_deps
+
+
+#############################################
 # Utility command for tst_ui_autogen_timestamp_deps
 
 build tests/tst_ui_autogen_timestamp_deps: phony tests/CMakeFiles/tst_ui_autogen_timestamp_deps libnexus_ui.a
@@ -1426,6 +1512,16 @@ build tests/tst_paper_autogen/timestamp tests/tst_paper_autogen/mocs_compilation
   COMMAND = cd /home/claude/nexus/build/tests && /usr/bin/cmake -E cmake_autogen /home/claude/nexus/build/tests/CMakeFiles/tst_paper_autogen.dir/AutogenInfo.json Debug && /usr/bin/cmake -E touch /home/claude/nexus/build/tests/tst_paper_autogen/timestamp && /usr/bin/cmake -E cmake_transform_depfile Ninja gccdepfile /home/claude/nexus /home/claude/nexus/tests /home/claude/nexus/build /home/claude/nexus/build/tests /home/claude/nexus/build/tests/tst_paper_autogen/deps /home/claude/nexus/build/CMakeFiles/d/3ec05312402c8782c2a2d9588c563bc59715a93f0e50d92a5f0d2f7a88083421.d
   DESC = Automatic MOC for target tst_paper
   depfile = /home/claude/nexus/build/CMakeFiles/d/3ec05312402c8782c2a2d9588c563bc59715a93f0e50d92a5f0d2f7a88083421.d
+  restat = 1
+
+
+#############################################
+# Custom command for tests/tst_layers_autogen/timestamp
+
+build tests/tst_layers_autogen/timestamp tests/tst_layers_autogen/mocs_compilation.cpp | ${cmake_ninja_workdir}tests/tst_layers_autogen/timestamp ${cmake_ninja_workdir}tests/tst_layers_autogen/mocs_compilation.cpp: CUSTOM_COMMAND /usr/lib/qt6/libexec/moc || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps tests/tst_layers_autogen_timestamp_deps
+  COMMAND = cd /home/claude/nexus/build/tests && /usr/bin/cmake -E cmake_autogen /home/claude/nexus/build/tests/CMakeFiles/tst_layers_autogen.dir/AutogenInfo.json Debug && /usr/bin/cmake -E touch /home/claude/nexus/build/tests/tst_layers_autogen/timestamp && /usr/bin/cmake -E cmake_transform_depfile Ninja gccdepfile /home/claude/nexus /home/claude/nexus/tests /home/claude/nexus/build /home/claude/nexus/build/tests /home/claude/nexus/build/tests/tst_layers_autogen/deps /home/claude/nexus/build/CMakeFiles/d/92b33d00d03473a3611f09c5d3ff76b42cdcbe5799ce97630110f1bd0d08447d.d
+  DESC = Automatic MOC for target tst_layers
+  depfile = /home/claude/nexus/build/CMakeFiles/d/92b33d00d03473a3611f09c5d3ff76b42cdcbe5799ce97630110f1bd0d08447d.d
   restat = 1
 
 
@@ -1534,9 +1630,21 @@ build tests/CMakeFiles/tst_paper_autogen | ${cmake_ninja_workdir}tests/CMakeFile
 
 
 #############################################
+# Phony custom command for tests/CMakeFiles/tst_layers_autogen_timestamp_deps
+
+build tests/CMakeFiles/tst_layers_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_layers_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+
+
+#############################################
+# Phony custom command for tests/CMakeFiles/tst_layers_autogen
+
+build tests/CMakeFiles/tst_layers_autogen | ${cmake_ninja_workdir}tests/CMakeFiles/tst_layers_autogen: phony tests/tst_layers_autogen/timestamp || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps tests/tst_layers_autogen_timestamp_deps
+
+
+#############################################
 # Phony custom command for tests/CMakeFiles/tst_ui_autogen_timestamp_deps
 
-build tests/CMakeFiles/tst_ui_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_ui_autogen_timestamp_deps: phony libnexus_ui.a /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a libnexus_ui.a nexus_core_autogen nexus_core_autogen_timestamp_deps nexus_ui_autogen nexus_ui_autogen_timestamp_deps
+build tests/CMakeFiles/tst_ui_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_ui_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_ui.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a libnexus_ui.a nexus_core_autogen nexus_core_autogen_timestamp_deps nexus_ui_autogen nexus_ui_autogen_timestamp_deps
 
 
 #############################################
@@ -1597,6 +1705,12 @@ build tst_filters_autogen: phony tests/tst_filters_autogen
 
 build tst_filters_autogen_timestamp_deps: phony tests/tst_filters_autogen_timestamp_deps
 
+build tst_layers: phony tests/tst_layers
+
+build tst_layers_autogen: phony tests/tst_layers_autogen
+
+build tst_layers_autogen_timestamp_deps: phony tests/tst_layers_autogen_timestamp_deps
+
 build tst_paper: phony tests/tst_paper
 
 build tst_paper_autogen: phony tests/tst_paper_autogen
@@ -1649,7 +1763,7 @@ build plugins/example_star/all: phony plugins/nexus_example_star.so
 #############################################
 # Folder: /home/claude/nexus/build/tests
 
-build tests/all: phony tests/tst_viewtransform tests/tst_document tests/tst_drawing tests/tst_project tests/tst_export tests/tst_filters tests/tst_paper tests/tst_ui tests/tst_plugin
+build tests/all: phony tests/tst_viewtransform tests/tst_document tests/tst_drawing tests/tst_project tests/tst_export tests/tst_filters tests/tst_paper tests/tst_layers tests/tst_ui tests/tst_plugin
 
 # =============================================================================
 # Built-in targets

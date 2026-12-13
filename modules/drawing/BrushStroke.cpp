@@ -68,7 +68,7 @@ BrushStroke::BrushStroke(EditorContext& ctx, Mode mode, bool pixelPerfect)
 
 bool BrushStroke::begin(const QPointF& p) {
     Document* doc = ctx_.document();
-    if (!doc || !edit_.begin(doc, doc->currentFrame(), doc->currentLayerId())) return false;
+    if (!doc || !edit_.begin(doc, doc->currentFrame(), doc->paintTargetId())) return false;
     const BrushSettings& s = ctx_.brush;
     stroke_ = QImage(doc->size(), QImage::Format_ARGB32_Premultiplied);
     stroke_.fill(Qt::transparent);

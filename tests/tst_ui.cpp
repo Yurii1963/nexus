@@ -3,6 +3,7 @@
 #include <QSettings>
 #include <QTemporaryDir>
 #include "core/commands/Commands.h"
+#include "core/rendering/Compositor.h"
 #include "ui/main_window/MainWindow.h"
 #include "ui/main_window/Theme.h"
 
@@ -208,6 +209,52 @@ private slots:
         QVERIFY(qAlpha(cel.pixel(cel.width() / 2, cel.height() / 2)) > 200);   // штрих остался
         w_->actionById("undo")->trigger();                                      // и откатывается одним шагом
         QCOMPARE(d->layerCount(), before);
+    }
+    void textToolDrawsTextWithUndo() {
+        w_->newDocument(200, 100, 12, false);
+        Document* d = w_->document();
+        w_->context().askText = [](TextSettings& t) { t.text = "Hi"; t.pixelSize = 40; t.bold = true; return true; };
+        w_->context().setForeground(Qt::red);
+        w_->context().brush.opacity = 100;
+        w_->selectTool("text");
+        w_->canvas()->zoomFit();
+        const QPoint p = w_->canvas()->view().toView(QPointF(20, 20)).toPoint();
+        QTest::mouseClick(w_->canvas(), Qt::LeftButton, {}, p);
+        const QImage cel = d->cel(0, d->currentLayerId()).convertToFormat(QImage::Format_ARGB32);
+        int red = 0;
+        for (int y = 15; y < 80; ++y) for (int x = 15; x < 100; ++x) if (qAlpha(cel.pixel(x, y)) > 200 && qRed(cel.pixel(x, y)) > 200 && qGreen(cel.pixel(x, y)) < 60) ++red;
+        QVERIFY2(red > 100, qPrintable(QString("красных пикселей текста: %1").arg(red)));
+        QCOMPARE(qAlpha(cel.pixel(190, 90)), 0);                    // вдали от текста пусто
+        w_->actionById("undo")->trigger();
+        QVERIFY(d->cel(0, d->currentLayerId()).isNull() || qAlpha(d->cel(0, d->currentLayerId()).convertToFormat(QImage::Format_ARGB32).pixel(25, 35)) == 0);
+    }
+    void groupsAndMasksThroughTheUi() {
+        w_->newDocument(200, 100, 12, false);
+        Document* d = w_->document();
+        w_->context().brush.size = 8;
+        w_->context().brush.opacity = 100;
+        w_->context().setForeground(Qt::blue);
+        w_->selectTool("brush");
+        w_->canvas()->zoomFit();
+        const int layer = d->currentLayerId();
+        strokeOnCanvas(w_->canvas(), {20, 50}, {180, 50});
+        QCOMPARE(qAlpha(px(d, 0, layer, 100, 50)), 255);
+        // группа вокруг слоя + маска, затем ластик по маске скрывает кусок штриха
+        const int grp = edit::addGroup(*d, true);
+        QVERIFY(d->layerById(grp)->isGroup);
+        QCOMPARE(d->layerById(layer)->parentId, grp);
+        QCOMPARE(d->currentLayerId(), layer);
+        QVERIFY(edit::addMask(*d, layer));
+        QVERIFY(d->editingMask());
+        w_->selectTool("eraser");
+        w_->context().brush.size = 20;
+        strokeOnCanvas(w_->canvas(), {90, 50}, {110, 50});
+        const QImage shown = compositor::renderFrame(d->data(), 0).convertToFormat(QImage::Format_ARGB32);
+        QCOMPARE(qAlpha(shown.pixel(100, 50)), 0);                  // участок скрыт маской
+        QVERIFY(qAlpha(shown.pixel(40, 50)) > 200);                 // остальное видно
+        QCOMPARE(qAlpha(px(d, 0, layer, 100, 50)), 255);            // пиксели слоя целы — маска обратима
+        QVERIFY(edit::removeMask(*d, layer, false));
+        QCOMPARE(qAlpha(compositor::renderFrame(d->data(), 0).convertToFormat(QImage::Format_ARGB32).pixel(100, 50)), 255);
     }
     void screenshot() {
         w_->canvas()->zoomFit();

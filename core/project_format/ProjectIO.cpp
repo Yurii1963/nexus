@@ -16,6 +16,16 @@ constexpr char kMagic[8] = {'N', 'E', 'X', 'U', 'S', 'P', 'R', 'J'};
 constexpr int kHeaderSize = 8 + 4 + 4 + 32;
 constexpr quint32 kMaxManifest = 64u * 1024 * 1024;
 
+bool isFullyOpaque(const QImage& img) {
+    if (img.isNull()) return true;
+    for (int y = 0; y < img.height(); ++y) {
+        const QRgb* row = reinterpret_cast<const QRgb*>(img.constScanLine(y));
+        for (int x = 0; x < img.width(); ++x)
+            if (qAlpha(row[x]) != 255) return false;
+    }
+    return true;
+}
+
 bool isTransparent(const QImage& img) {
     if (img.isNull()) return true;
     for (int y = 0; y < img.height(); ++y) {
@@ -45,8 +55,12 @@ bool save(const QString& path, const DocData& d, QString* error) {
     for (const Frame& f : d.frames) {
         QJsonArray cels;
         for (const LayerInfo& L : d.layers) {
-            const QImage img = f.cels.value(L.id);
-            if (isTransparent(img)) continue;
+          for (int pass = 0; pass < 2; ++pass) {                       // 0 — пиксели слоя, 1 — маска слоя
+            const bool isMask = pass == 1;
+            if (isMask && !L.hasMask) continue;
+            if (!isMask && L.isGroup) continue;
+            const QImage img = f.cels.value(isMask ? maskKey(L.id) : L.id);
+            if (isMask ? (img.isNull() || isFullyOpaque(img)) : isTransparent(img)) continue;   // пустая маска = «всё открыто» хранится как отсутствие
             QByteArray png;
             QBuffer buf(&png);
             buf.open(QIODevice::WriteOnly);
@@ -54,15 +68,26 @@ bool save(const QString& path, const DocData& d, QString* error) {
                 return fail(QStringLiteral("Не удалось закодировать слой «%1»").arg(L.name));
             QJsonObject c;
             c["layer"] = L.id;
+            if (isMask) c["mask"] = true;
             c["offset"] = double(blobs.size());
             c["size"] = png.size();
             c["sha256"] = hex(QCryptographicHash::hash(png, QCryptographicHash::Sha256));
             cels.append(c);
             blobs.append(png);
+          }
         }
         QJsonObject fo;
         fo["duration"] = f.duration;
         fo["cels"] = cels;
+        QJsonArray keys;
+        for (const LayerInfo& L : d.layers) {
+            auto it = f.keys.constFind(L.id);
+            if (it == f.keys.constEnd()) continue;
+            QJsonObject k;
+            k["layer"] = L.id; k["x"] = it->x; k["y"] = it->y; k["scale"] = it->scale; k["rotation"] = it->rotation; k["opacity"] = it->opacity;
+            keys.append(k);
+        }
+        if (!keys.isEmpty()) fo["keys"] = keys;
         frames.append(fo);
     }
     QJsonArray layers;
@@ -74,6 +99,10 @@ bool save(const QString& path, const DocData& d, QString* error) {
         o["locked"] = L.locked;
         o["opacity"] = L.opacity;
         o["blend"] = blendModeKey(L.blend);
+        if (L.isGroup) o["group"] = true;
+        if (L.parentId) o["parent"] = L.parentId;
+        if (L.collapsed) o["collapsed"] = true;
+        if (L.hasMask) { o["mask"] = true; o["maskEnabled"] = L.maskEnabled; }
         layers.append(o);
     }
     QJsonObject root;
@@ -157,8 +186,29 @@ std::unique_ptr<Document> load(const QString& path, LoadReport* reportOut, QStri
         L.locked = o["locked"].toBool(false);
         L.opacity = qBound(0.0, o["opacity"].toDouble(1.0), 1.0);
         L.blend = blendModeFromKey(o["blend"].toString());
+        L.isGroup = o["group"].toBool(false);
+        L.parentId = o["parent"].toInt(0);
+        L.collapsed = o["collapsed"].toBool(false);
+        L.hasMask = o["mask"].toBool(false);
+        L.maskEnabled = o["maskEnabled"].toBool(true);
         d.nextLayerId = qMax(d.nextLayerId, L.id + 1);
         d.layers.append(L);
+    }
+
+    // родитель должен существовать, быть группой и не образовывать цикл — иначе слой переносится в корень
+    for (LayerInfo& L : d.layers) {
+        if (!L.parentId) continue;
+        bool ok = ids.contains(L.parentId) && L.parentId != L.id;
+        int p = L.parentId;
+        for (int guard = 0; ok && p && guard < 64; ++guard) {
+            const LayerInfo* P = nullptr;
+            for (const LayerInfo& X : d.layers) if (X.id == p) { P = &X; break; }
+            if (!P || !P->isGroup) { ok = false; break; }
+            if (P->id == L.id) { ok = false; break; }
+            p = P->parentId;
+            if (guard == 63 && p) ok = false;
+        }
+        if (!ok) { L.parentId = 0; report.warnings << QStringLiteral("Слой «%1»: некорректная группа — перенесён в корень").arg(L.name); }
     }
 
     const QJsonArray frames = root["frames"].toArray();
@@ -175,7 +225,8 @@ std::unique_ptr<Document> load(const QString& path, LoadReport* reportOut, QStri
             const int lid = co["layer"].toInt(-1);
             const qint64 off = qint64(co["offset"].toDouble(-1));
             const qint64 size = qint64(co["size"].toDouble(-1));
-            const QString where = QStringLiteral("кадр %1, слой %2").arg(fi + 1).arg(lid);
+            const bool isMask = co["mask"].toBool(false);
+            const QString where = QStringLiteral("кадр %1, %2 %3").arg(fi + 1).arg(isMask ? QStringLiteral("маска слоя") : QStringLiteral("слой")).arg(lid);
             if (!ids.contains(lid)) { report.warnings << QStringLiteral("Лишние данные (%1) пропущены").arg(where); continue; }
             if (off < 0 || size <= 0 || off + size > blobLen) {
                 report.warnings << QStringLiteral("Данные не найдены в файле (%1)").arg(where);
@@ -184,7 +235,7 @@ std::unique_ptr<Document> load(const QString& path, LoadReport* reportOut, QStri
             }
             const QByteArray png = all.mid(int(blobStart + off), int(size));
             if (hex(QCryptographicHash::hash(png, QCryptographicHash::Sha256)) != co["sha256"].toString()) {
-                report.warnings << QStringLiteral("Контрольная сумма не совпала (%1) — слой заменён пустым").arg(where);
+                report.warnings << QStringLiteral("Контрольная сумма не совпала (%1) — заменено пустым").arg(where);
                 report.recovered = true;
                 continue;
             }
@@ -194,7 +245,18 @@ std::unique_ptr<Document> load(const QString& path, LoadReport* reportOut, QStri
                 report.recovered = true;
                 continue;
             }
-            fr.cels.insert(lid, img.convertToFormat(QImage::Format_ARGB32_Premultiplied));
+            fr.cels.insert(isMask ? maskKey(lid) : lid, img.convertToFormat(QImage::Format_ARGB32_Premultiplied));
+        }
+        for (const QJsonValue& kv : fo["keys"].toArray()) {
+            const QJsonObject ko = kv.toObject();
+            const int lid = ko["layer"].toInt(-1);
+            if (!ids.contains(lid)) continue;
+            Keyframe k;
+            k.x = ko["x"].toDouble(0); k.y = ko["y"].toDouble(0);
+            k.scale = qBound(0.01, ko["scale"].toDouble(1), 100.0);
+            k.rotation = ko["rotation"].toDouble(0);
+            k.opacity = qBound(0.0, ko["opacity"].toDouble(1), 1.0);
+            fr.keys.insert(lid, k);
         }
         d.frames.append(fr);
         ++fi;

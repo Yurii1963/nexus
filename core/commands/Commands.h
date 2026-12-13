@@ -45,6 +45,17 @@ private:
 namespace edit {
 
 int addLayer(Document& doc, const QString& name = QString());
+/// Новая группа над текущим слоем; wrapCurrent — сразу поместить в неё текущий слой.
+int addGroup(Document& doc, bool wrapCurrent);
+/// Поместить слой в группу (groupId = 0 — вынести в корень). false, если нельзя (цикл, не группа).
+bool setParent(Document& doc, int layerId, int groupId);
+/// Маска слоя. fromSelection пуст — маска открывает всё; иначе открыта только выделенная область (в текущем кадре).
+bool addMask(Document& doc, int layerId, const QPainterPath& fromSelection = QPainterPath());
+/// Удалить маску; apply — сначала применить её к пикселям слоя во всех кадрах.
+bool removeMask(Document& doc, int layerId, bool apply);
+/// Ключ анимации слоя на кадре (создать/заменить) и его удаление.
+void setKey(Document& doc, int layerId, int frame, const Keyframe& k);
+bool removeKey(Document& doc, int layerId, int frame);
 bool removeLayer(Document& doc, int layerId);
 int duplicateLayer(Document& doc, int layerId);
 bool moveLayer(Document& doc, int layerId, int delta);  // +1 — выше

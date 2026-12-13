@@ -91,7 +91,7 @@ private:
     Qt::MouseButton toolButton_ = Qt::NoButton;
     QPointF lastMouse_, mousePos_;
     bool mouseInside_ = false;
-    QMetaObject::Connection cCel_, cLayers_, cProps_, cFrame_, cFrames_, cStack_;
+    QMetaObject::Connection cCel_, cLayers_, cProps_, cFrame_, cFrames_, cStack_, cKeys_;
 };
 
 }  // namespace nexus::ui

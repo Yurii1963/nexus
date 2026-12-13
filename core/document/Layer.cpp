@@ -43,4 +43,20 @@ const QVector<BlendMode>& allBlendModes() {
     return all;
 }
 
+Keyframe evaluateKeys(const QMap<int, Keyframe>& keys, int frame) {
+    if (keys.isEmpty()) return Keyframe();
+    auto next = keys.lowerBound(frame);               // первый ключ с номером >= frame
+    if (next == keys.end()) return std::prev(keys.end()).value();
+    if (next.key() == frame || next == keys.begin()) return next.value();
+    auto prev = std::prev(next);
+    const double t = double(frame - prev.key()) / double(next.key() - prev.key());
+    auto lerp = [t](double a, double b) { return a + (b - a) * t; };
+    Keyframe k;
+    k.x = lerp(prev->x, next->x); k.y = lerp(prev->y, next->y);
+    k.scale = lerp(prev->scale, next->scale);
+    k.rotation = lerp(prev->rotation, next->rotation);
+    k.opacity = lerp(prev->opacity, next->opacity);
+    return k;
+}
+
 }  // namespace nexus

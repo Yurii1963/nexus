@@ -7,7 +7,7 @@
 
 namespace nexus::project {
 
-constexpr quint32 kFormatVersion = 1;
+constexpr quint32 kFormatVersion = 2;   // 2: группы, маски, ключи анимации (файлы версии 1 по-прежнему открываются)
 
 struct LoadReport {
     QStringList warnings;

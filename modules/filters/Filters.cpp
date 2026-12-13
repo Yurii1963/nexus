@@ -178,7 +178,7 @@ QImage apply(const QImage& srcIn, Kind kind, const Params& p) {
 
 bool applyToCurrentLayer(Document& doc, const QPainterPath& selection, Kind kind, const Params& p) {
     const LayerInfo* L = doc.layerById(doc.currentLayerId());
-    if (!L || L->locked) return false;
+    if (!L || L->locked || L->isGroup) return false;
     CelEdit ed;
     if (!ed.begin(&doc, doc.currentFrame(), doc.currentLayerId())) return false;
     const QImage filtered = apply(ed.base(), kind, p);

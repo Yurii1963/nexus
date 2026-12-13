@@ -339,6 +339,18 @@
 			null
 		],
 		[
+			"/home/claude/nexus/modules/text/TextModule.h",
+			"Mu",
+			"A64TL4D3R2/moc_TextModule.cpp",
+			null
+		],
+		[
+			"/home/claude/nexus/modules/text/TextTool.h",
+			"Mu",
+			"A64TL4D3R2/moc_TextTool.cpp",
+			null
+		],
+		[
 			"/home/claude/nexus/modules/transforms/FloatingEdit.h",
 			"Mu",
 			"JIIFUW5EFA/moc_FloatingEdit.cpp",
@@ -448,6 +460,8 @@
 			null
 		],
 		[ "/home/claude/nexus/modules/selection/SelectionTools.cpp", "Mu", null ],
+		[ "/home/claude/nexus/modules/text/TextModule.cpp", "Mu", null ],
+		[ "/home/claude/nexus/modules/text/TextTool.cpp", "Mu", null ],
 		[ "/home/claude/nexus/modules/transforms/FloatingEdit.cpp", "Mu", null ],
 		[
 			"/home/claude/nexus/modules/transforms/TransformTools.cpp",

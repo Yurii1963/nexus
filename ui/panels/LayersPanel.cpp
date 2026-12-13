@@ -3,6 +3,7 @@
 #include <QHBoxLayout>
 #include <QInputDialog>
 #include <QLabel>
+#include <QMenu>
 #include <QPainter>
 #include <QToolButton>
 #include <QVBoxLayout>
@@ -25,22 +26,27 @@ QToolButton* iconButton(const QString& icon, const QString& tip, QWidget* parent
 
 class LayerRow : public QWidget {
 public:
-    LayerRow(int id, QWidget* parent) : QWidget(parent), id_(id) {
+    LayerRow(int id, int depth, QWidget* parent) : QWidget(parent), id_(id) {
         auto* h = new QHBoxLayout(this);
-        h->setContentsMargins(4, 2, 4, 2);
+        h->setContentsMargins(4 + depth * 16, 2, 4, 2);
         h->setSpacing(6);
         eye = iconButton("eye", QStringLiteral("Видимость"), this);
         lock = iconButton("unlock", QStringLiteral("Блокировка"), this);
+        fold = iconButton("chevron_down", QStringLiteral("Свернуть / развернуть группу"), this);
         thumb = new QLabel(this);
         thumb->setFixedSize(40, 32);
         name = new QLabel(this);
+        maskBtn = iconButton("mask", QStringLiteral("Маска слоя (нажмите, чтобы рисовать по маске)"), this);
+        maskBtn->setCheckable(true);
         h->addWidget(eye);
+        h->addWidget(fold);
         h->addWidget(thumb);
         h->addWidget(name, 1);
+        h->addWidget(maskBtn);
         h->addWidget(lock);
     }
     int id_;
-    QToolButton *eye, *lock;
+    QToolButton *eye, *lock, *fold, *maskBtn;
     QLabel *thumb, *name;
 };
 }  // namespace
@@ -79,7 +85,13 @@ LayersPanel::LayersPanel(EditorContext& ctx, QWidget* parent) : QWidget(parent),
     auto* up = iconButton("up", QStringLiteral("Выше"));
     auto* down = iconButton("down", QStringLiteral("Ниже"));
     auto* del = iconButton("trash", QStringLiteral("Удалить слой"));
+    auto* grp = iconButton("folder", QStringLiteral("Новая группа (текущий слой попадёт в неё)"));
+    auto* mask = iconButton("mask", QStringLiteral("Маска: добавить, из выделения, применить, удалить…"));
+    maskEditBtn_ = mask;
     for (auto* b : {add, dup, up, down, del}) bar->addWidget(b);
+    bar->addSpacing(8);
+    bar->addWidget(grp);
+    bar->addWidget(mask);
     bar->addStretch();
     v->addLayout(bar);
 
@@ -89,6 +101,10 @@ LayersPanel::LayersPanel(EditorContext& ctx, QWidget* parent) : QWidget(parent),
     connect(down, &QToolButton::clicked, this, [this] { if (doc()) edit::moveLayer(*doc(), doc()->currentLayerId(), -1); });
     connect(del, &QToolButton::clicked, this, [this] { if (doc()) edit::removeLayer(*doc(), doc()->currentLayerId()); });
 
+    connect(grp, &QToolButton::clicked, this, [this] { if (doc()) edit::addGroup(*doc(), true); });
+    connect(mask, &QToolButton::clicked, this, [this, mask] { if (doc()) showMenu(mask->mapToGlobal(QPoint(0, mask->height()))); });
+    list_->setContextMenuPolicy(Qt::CustomContextMenu);
+    connect(list_, &QListWidget::customContextMenuRequested, this, [this](const QPoint& pt) { showMenu(list_->viewport()->mapToGlobal(pt)); });
     connect(list_, &QListWidget::currentRowChanged, this, [this](int row) {
         if (updating_ || !doc() || row < 0 || row >= shownIds_.size()) return;
         doc()->setCurrentLayerId(shownIds_[row]);
@@ -145,33 +161,97 @@ void LayersPanel::onDocumentChanged() {
         conns_ << connect(d, &Document::layerPropertiesChanged, this, [this] { refreshStates(); syncControls(); });
         conns_ << connect(d, &Document::currentLayerChanged, this, [this] { rebuild(); });
         conns_ << connect(d, &Document::currentFrameChanged, this, [this] { thumbTimer_.start(); });
+        conns_ << connect(d, &Document::editTargetChanged, this, [this] { rebuild(); });
         conns_ << connect(d, &Document::celChanged, this, [this] { thumbTimer_.start(); });
     }
     rebuild();
+}
+
+void LayersPanel::appendRows(int parentId, int depth) {
+    Document* d = doc();
+    if (depth > 16) return;
+    for (int i = d->layerCount() - 1; i >= 0; --i) {  // верхний слой — первым
+        const LayerInfo& L = d->layer(i);
+        if (L.parentId != parentId) continue;
+        auto* item = new QListWidgetItem(list_);
+        item->setSizeHint(QSize(0, 40));
+        auto* row = new LayerRow(L.id, depth, list_);
+        list_->setItemWidget(item, row);
+        const int id = L.id;
+        row->fold->setVisible(L.isGroup);
+        row->fold->setIcon(icon(L.collapsed ? "chevron_right" : "chevron_down"));
+        row->maskBtn->setVisible(L.hasMask);
+        row->maskBtn->setChecked(d->editingMask() && d->currentLayerId() == id);
+        connect(row->eye, &QToolButton::clicked, this, [this, id] { toggleVisible(id); });
+        connect(row->lock, &QToolButton::clicked, this, [this, id] { toggleLock(id); });
+        connect(row->fold, &QToolButton::clicked, this, [this, id] {
+            LayerInfo li = *doc()->layerById(id); li.collapsed = !li.collapsed;
+            doc()->setLayerInfo(li); rebuild(); });
+        connect(row->maskBtn, &QToolButton::clicked, this, [this, id](bool on) {
+            doc()->setCurrentLayerId(id);
+            doc()->setEditingMask(on); });
+        shownIds_ << id;
+        if (id == d->currentLayerId()) list_->setCurrentRow(shownIds_.size() - 1);
+        if (L.isGroup && !L.collapsed) appendRows(id, depth + 1);
+    }
 }
 
 void LayersPanel::rebuild() {
     updating_ = true;
     list_->clear();
     shownIds_.clear();
-    if (Document* d = doc()) {
-        for (int i = d->layerCount() - 1; i >= 0; --i) {  // верхний слой — первым
-            const LayerInfo& L = d->layer(i);
-            auto* item = new QListWidgetItem(list_);
-            item->setSizeHint(QSize(0, 40));
-            auto* row = new LayerRow(L.id, list_);
-            list_->setItemWidget(item, row);
-            const int id = L.id;
-            connect(row->eye, &QToolButton::clicked, this, [this, id] { toggleVisible(id); });
-            connect(row->lock, &QToolButton::clicked, this, [this, id] { toggleLock(id); });
-            shownIds_ << id;
-            if (id == d->currentLayerId()) list_->setCurrentRow(shownIds_.size() - 1);
-        }
-    }
+    if (doc()) appendRows(0, 0);
     updating_ = false;
     refreshStates();
     refreshThumbs();
     syncControls();
+}
+
+void LayersPanel::showMenu(const QPoint& pos) {
+    Document* d = doc();
+    if (!d) return;
+    const LayerInfo* L = d->layerById(d->currentLayerId());
+    if (!L) return;
+    const int id = L->id;
+    QMenu menu(this);
+    if (!L->isGroup) {
+        if (!L->hasMask) {
+            menu.addAction(QStringLiteral("Добавить маску (всё видно)"), this, [this, id] { edit::addMask(*doc(), id); });
+            auto* fromSel = menu.addAction(QStringLiteral("Маска из выделения"), this, [this, id] { edit::addMask(*doc(), id, ctx_.selection()); });
+            fromSel->setEnabled(ctx_.hasSelection());
+        }
+    } else if (!L->hasMask) {
+        menu.addAction(QStringLiteral("Добавить маску группе"), this, [this, id] { edit::addMask(*doc(), id); });
+    }
+    if (L->hasMask) {
+        auto* ed = menu.addAction(QStringLiteral("Рисовать по маске (кисть открывает, ластик скрывает)"), this, [this] { doc()->setEditingMask(!doc()->editingMask()); });
+        ed->setCheckable(true); ed->setChecked(d->editingMask());
+        auto* en = menu.addAction(QStringLiteral("Маска включена"), this, [this, id] {
+            LayerInfo li = *doc()->layerById(id); li.maskEnabled = !li.maskEnabled;
+            edit::setLayerProps(*doc(), li, QStringLiteral("Включить / выключить маску")); });
+        en->setCheckable(true); en->setChecked(L->maskEnabled);
+        if (!L->isGroup) menu.addAction(QStringLiteral("Применить маску к пикселям"), this, [this, id] { edit::removeMask(*doc(), id, true); });
+        menu.addAction(QStringLiteral("Удалить маску"), this, [this, id] { edit::removeMask(*doc(), id, false); });
+    }
+    menu.addSeparator();
+    // перенос в группу
+    auto* inMenu = menu.addMenu(QStringLiteral("Поместить в группу"));
+    int groups = 0;
+    for (int i = d->layerCount() - 1; i >= 0; --i) {
+        const LayerInfo& G = d->layer(i);
+        if (!G.isGroup || G.id == id) continue;
+        ++groups;
+        const int gid = G.id;
+        auto* a = inMenu->addAction(G.name, this, [this, id, gid] { edit::setParent(*doc(), id, gid); });
+        a->setEnabled(L->parentId != gid);
+    }
+    inMenu->setEnabled(groups > 0);
+    auto* out = menu.addAction(QStringLiteral("Вынести из группы"), this, [this, id] { edit::setParent(*doc(), id, 0); });
+    out->setEnabled(L->parentId != 0);
+    menu.addSeparator();
+    menu.addAction(QStringLiteral("Новая группа"), this, [this] { edit::addGroup(*doc(), false); });
+    menu.addAction(QStringLiteral("Переименовать…"), this, [this, id] { rename(id); });
+    menu.exec(pos);
 }
 
 void LayersPanel::refreshStates() {
@@ -198,8 +278,11 @@ void LayersPanel::refreshThumbs() {
         QPixmap pm(40, 32);
         pm.fill(QColor(0x3a, 0x3d, 0x44));
         QPainter p(&pm);
+        const LayerInfo* LI = d->layerById(row->id_);
         const QImage cel = d->cel(d->currentFrame(), row->id_);
-        if (!cel.isNull()) {
+        if (LI && LI->isGroup) {
+            icon("folder").paint(&p, QRect(8, 2, 24, 28));
+        } else if (!cel.isNull()) {
             const QImage s = cel.scaled(40, 32, Qt::KeepAspectRatio, Qt::SmoothTransformation);
             p.drawImage((40 - s.width()) / 2, (32 - s.height()) / 2, s);
         }

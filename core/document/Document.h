@@ -49,6 +49,11 @@ public:
     void setCel(int frame, int layerId, const QImage& img);
     void notifyCelChanged(int frame, int layerId, const QRect& r);
 
+    /// Что сейчас рисуют инструменты: пиксели слоя или его маска (ключ cels).
+    int paintTargetId() const { return editingMask_ && layerById(d_.currentLayerId) && layerById(d_.currentLayerId)->hasMask ? maskKey(d_.currentLayerId) : d_.currentLayerId; }
+    bool editingMask() const { return paintTargetId() < 0; }
+    void setEditingMask(bool on);
+
     int currentFrame() const { return d_.currentFrame; }
     int currentLayerId() const { return d_.currentLayerId; }
     int currentLayerIndex() const { return layerIndexById(d_.currentLayerId); }
@@ -58,8 +63,10 @@ public:
     QUndoStack* undoStack() { return &undo_; }
 
     int allocateLayerId() { return d_.nextLayerId++; }
-    void insertLayer(int index, const LayerInfo& info, const QVector<QImage>& celsPerFrame = {});
-    QVector<QImage> removeLayer(int index, LayerInfo* removed = nullptr);
+    void insertLayer(int index, const LayerInfo& info, const QVector<QImage>& celsPerFrame = {}, const QVector<QImage>& masksPerFrame = {});
+    QVector<QImage> removeLayer(int index, LayerInfo* removed = nullptr, QVector<QImage>* masks = nullptr);
+    QVector<QImage> takeMasks(int layerId);                       ///< убрать маску слоя из всех кадров (для undo)
+    void putMasks(int layerId, const QVector<QImage>& masks);     ///< вернуть маски
     void moveLayer(int from, int to);
     void setLayerInfo(const LayerInfo& info);
     void insertFrame(int index, const Frame& f);
@@ -67,6 +74,9 @@ public:
     void moveFrame(int from, int to);
     void setFrameDuration(int index, int ticks);
     void setFps(int fps);
+    /// Поставить (k != nullptr) или убрать ключ анимации слоя на кадре.
+    void setKey(int frame, int layerId, const Keyframe* k);
+    void setKeys(int layerId, const QVector<QPair<bool, Keyframe>>& perFrame);
 
 signals:
     void layersChanged();
@@ -75,12 +85,15 @@ signals:
     void celChanged(int frame, int layerId, const QRect& rect);
     void currentFrameChanged(int index);
     void currentLayerChanged(int layerId);
+    void editTargetChanged();
+    void keysChanged();
     void fpsChanged(int fps);
 
 private:
     void clampCurrent();
     DocData d_;
     QUndoStack undo_;
+    bool editingMask_ = false;
 };
 
 }  // namespace nexus

@@ -3,6 +3,7 @@
 #include <QImage>
 #include <QObject>
 #include <QPainterPath>
+#include <functional>
 
 #include "core/document/Document.h"
 
@@ -22,6 +23,14 @@ struct BrushSettings {
     QImage customTip;
 };
 
+struct TextSettings {
+    QString text;
+    QString family = QStringLiteral("Arial");
+    int pixelSize = 32;
+    bool bold = false;
+    bool italic = false;
+};
+
 class EditorContext : public QObject {
     Q_OBJECT
 public:
@@ -37,6 +46,9 @@ public:
     void swapColors();
 
     BrushSettings brush;
+    TextSettings text;
+    /// Диалог ввода текста (задаётся интерфейсом). Возвращает false при отмене.
+    std::function<bool(TextSettings&)> askText;
     int tolerance = 32;
     bool fillShapes = false;
     bool antialias = true;

@@ -46,11 +46,11 @@ QRectF TransformTool::currentBox() const {
     if (!doc) return {};
     if (ctx_.hasSelection()) return ctx_.selection().boundingRect().toAlignedRect().intersected(doc->rect());
     const int key = doc->undoStack()->index();
-    if (key != cacheKey_ || doc->currentFrame() != cacheFrame_ || doc->currentLayerId() != cacheLayer_) {
-        cachedBounds_ = contentBounds(doc->cel(doc->currentFrame(), doc->currentLayerId()));
+    if (key != cacheKey_ || doc->currentFrame() != cacheFrame_ || doc->paintTargetId() != cacheLayer_) {
+        cachedBounds_ = contentBounds(doc->cel(doc->currentFrame(), doc->paintTargetId()));
         cacheKey_ = key;
         cacheFrame_ = doc->currentFrame();
-        cacheLayer_ = doc->currentLayerId();
+        cacheLayer_ = doc->paintTargetId();
     }
     return cachedBounds_;
 }

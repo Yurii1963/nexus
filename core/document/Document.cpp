@@ -50,7 +50,7 @@ QImage& Document::celRef(int frame, int layerId) {
     QImage& img = d_.frames[frame].cels[layerId];
     if (img.isNull() || img.size() != size()) {
         img = QImage(size(), QImage::Format_ARGB32_Premultiplied);
-        img.fill(Qt::transparent);
+        img.fill(layerId < 0 ? Qt::white : Qt::transparent);   // новая маска полностью открыта
     }
     return img;
 }
@@ -58,11 +58,11 @@ QImage& Document::celRef(int frame, int layerId) {
 void Document::setCel(int frame, int layerId, const QImage& img) {
     if (frame < 0 || frame >= d_.frames.size()) return;
     d_.frames[frame].cels.insert(layerId, img);
-    emit celChanged(frame, layerId, rect());
+    emit celChanged(frame, layerId < 0 ? -layerId : layerId, rect());
 }
 
 void Document::notifyCelChanged(int frame, int layerId, const QRect& r) {
-    emit celChanged(frame, layerId, r);
+    emit celChanged(frame, layerId < 0 ? -layerId : layerId, r);
 }
 
 void Document::setCurrentFrame(int index) {
@@ -72,8 +72,17 @@ void Document::setCurrentFrame(int index) {
     emit currentFrameChanged(index);
 }
 
+void Document::setEditingMask(bool on) {
+    const LayerInfo* L = layerById(d_.currentLayerId);
+    const bool want = on && L && L->hasMask;
+    if (want == editingMask_) return;
+    editingMask_ = want;
+    emit editTargetChanged();
+}
+
 void Document::setCurrentLayerId(int id) {
     if (id == d_.currentLayerId || layerIndexById(id) < 0) return;
+    if (editingMask_) { editingMask_ = false; emit editTargetChanged(); }
     d_.currentLayerId = id;
     emit currentLayerChanged(id);
 }
@@ -86,18 +95,34 @@ void Document::clampCurrent() {
     }
 }
 
-void Document::insertLayer(int index, const LayerInfo& info, const QVector<QImage>& cels) {
+void Document::insertLayer(int index, const LayerInfo& info, const QVector<QImage>& cels, const QVector<QImage>& masks) {
     index = qBound(0, index, d_.layers.size());
     d_.layers.insert(index, info);
     for (int i = 0; i < d_.frames.size() && i < cels.size(); ++i)
         if (!cels[i].isNull()) d_.frames[i].cels.insert(info.id, cels[i]);
+    for (int i = 0; i < d_.frames.size() && i < masks.size(); ++i)
+        if (!masks[i].isNull()) d_.frames[i].cels.insert(maskKey(info.id), masks[i]);
     emit layersChanged();
 }
 
-QVector<QImage> Document::removeLayer(int index, LayerInfo* removed) {
+QVector<QImage> Document::takeMasks(int layerId) {
+    QVector<QImage> m;
+    for (Frame& f : d_.frames) m.append(f.cels.take(maskKey(layerId)));
+    return m;
+}
+
+void Document::putMasks(int layerId, const QVector<QImage>& masks) {
+    for (int i = 0; i < d_.frames.size() && i < masks.size(); ++i)
+        if (!masks[i].isNull()) d_.frames[i].cels.insert(maskKey(layerId), masks[i]);
+}
+
+QVector<QImage> Document::removeLayer(int index, LayerInfo* removed, QVector<QImage>* masks) {
     Q_ASSERT(index >= 0 && index < d_.layers.size());
     LayerInfo info = d_.layers.takeAt(index);
     if (removed) *removed = info;
+    QVector<QImage> taken = takeMasks(info.id);
+    if (masks) *masks = taken;
+    if (editingMask_ && d_.currentLayerId == info.id) { editingMask_ = false; emit editTargetChanged(); }
     QVector<QImage> cels;
     cels.reserve(d_.frames.size());
     for (Frame& f : d_.frames) cels.append(f.cels.take(info.id));
@@ -153,6 +178,20 @@ void Document::setFps(int fps) {
     if (fps == d_.fps) return;
     d_.fps = fps;
     emit fpsChanged(fps);
+}
+
+void Document::setKey(int frame, int layerId, const Keyframe* k) {
+    if (frame < 0 || frame >= d_.frames.size()) return;
+    if (k) d_.frames[frame].keys.insert(layerId, *k); else d_.frames[frame].keys.remove(layerId);
+    emit keysChanged();
+    emit celChanged(frame, layerId, rect());
+}
+
+void Document::setKeys(int layerId, const QVector<QPair<bool, Keyframe>>& perFrame) {
+    for (int i = 0; i < d_.frames.size() && i < perFrame.size(); ++i) {
+        if (perFrame[i].first) d_.frames[i].keys.insert(layerId, perFrame[i].second); else d_.frames[i].keys.remove(layerId);
+    }
+    emit keysChanged();
 }
 
 }  // namespace nexus

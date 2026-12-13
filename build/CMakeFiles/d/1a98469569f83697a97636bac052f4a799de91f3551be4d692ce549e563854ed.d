@@ -8,6 +8,7 @@ tests/tst_ui_autogen/timestamp: \
   /home/claude/nexus/core/document/Document.h \
   /home/claude/nexus/core/document/Layer.h \
   /home/claude/nexus/core/plugin_system/ModuleManager.h \
+  /home/claude/nexus/core/rendering/Compositor.h \
   /home/claude/nexus/modules/animation/Playback.h \
   /home/claude/nexus/modules/import_export/Exporter.h \
   /home/claude/nexus/modules/paper/PaperImport.h \

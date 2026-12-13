@@ -101,6 +101,7 @@
 		"/home/claude/nexus/build/tests/tst_drawing_autogen/mocs_compilation.cpp",
 		"/home/claude/nexus/build/tests/tst_export_autogen/mocs_compilation.cpp",
 		"/home/claude/nexus/build/tests/tst_filters_autogen/mocs_compilation.cpp",
+		"/home/claude/nexus/build/tests/tst_layers_autogen/mocs_compilation.cpp",
 		"/home/claude/nexus/build/tests/tst_paper_autogen/mocs_compilation.cpp",
 		"/home/claude/nexus/build/tests/tst_project_autogen/mocs_compilation.cpp",
 		"/home/claude/nexus/build/tests/tst_viewtransform_autogen/mocs_compilation.cpp"

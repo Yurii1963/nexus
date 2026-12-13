@@ -8,6 +8,7 @@
 
 #include "modules/drawing/DrawingModule.h"
 #include "modules/selection/SelectionModule.h"
+#include "modules/text/TextModule.h"
 #include "modules/transforms/TransformsModule.h"
 
 namespace nexus {
@@ -88,6 +89,7 @@ void registerBuiltinModules(ModuleManager& mm) {
     mm.registerModule(createDrawingModule());
     mm.registerModule(createSelectionModule());
     mm.registerModule(createTransformsModule());
+    mm.registerModule(createTextModule());
 }
 
 }  // namespace nexus

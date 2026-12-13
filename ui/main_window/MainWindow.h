@@ -113,6 +113,7 @@ private:
     ToolOptionsPanel* options_ = nullptr;
     ColorPanel* colors_ = nullptr;
     LayersPanel* layers_ = nullptr;
+    class KeyframePanel* keyframes_ = nullptr;
     PreviewPanel* preview_ = nullptr;
     TimelinePanel* timeline_ = nullptr;
     QByteArray defaultState_;
