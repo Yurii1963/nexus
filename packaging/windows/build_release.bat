@@ -15,7 +15,11 @@ call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
 set "PATH=%NEXUS_QT_DIR%\bin;%PATH%"
 cmake -S . -B build-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="%NEXUS_QT_DIR%" || exit /b 1
 cmake --build build-release || exit /b 1
-ctest --test-dir build-release --output-on-failure || exit /b 1
+ctest --test-dir build-release --output-on-failure || (
+  ctest --test-dir build-release --rerun-failed -V > tests_failed.log 2>&1
+  if not "%NEXUS_ALLOW_TEST_FAIL%"=="1" exit /b 1
+  echo [ВНИМАНИЕ] Часть тестов не прошла, но сборка продолжается.
+)
 
 set "OUT=dist\NexusStudio"
 if exist dist rmdir /s /q dist

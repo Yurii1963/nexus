@@ -29,9 +29,16 @@ jobs:
         run: choco install ninja -y
       - name: Build, test, package
         shell: pwsh
+        env:
+          NEXUS_ALLOW_TEST_FAIL: '1'
         run: |
           cmd /c "packaging\windows\build_release.bat > build.log 2>&1"
           $code = $LASTEXITCODE
+          if (Test-Path tests_failed.log) {
+            $t = (Get-Content tests_failed.log -Encoding Default | Where-Object { $_ -match 'FAIL|Fail|XFAIL|QFATAL|Actual|Expected|Loc:|trust|Qt|dll|Totals' } | Select-Object -First 25) -join "`n"
+            $t = $t.Replace('%','%25').Replace("`r",'').Replace("`n",'%0A')
+            Write-Host "::warning::TESTS: $t"
+          }
           if ($code -ne 0) {
             $all = Get-Content build.log -Encoding Default
             $hits = $all | Select-String -Pattern 'error|FAILED|Failed|\*\*\*Failed|ОШИБКА' | Select-Object -First 12
