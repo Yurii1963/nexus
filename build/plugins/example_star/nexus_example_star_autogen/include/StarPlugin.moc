@@ -1,0 +1,154 @@
+/****************************************************************************
+** Meta object code from reading C++ file 'StarPlugin.cpp'
+**
+** Created by: The Qt Meta Object Compiler version 68 (Qt 6.4.2)
+**
+** WARNING! All changes made in this file will be lost!
+*****************************************************************************/
+
+#include <memory>
+#include <QtCore/qmetatype.h>
+#include <QtCore/qplugin.h>
+#if !defined(Q_MOC_OUTPUT_REVISION)
+#error "The header file 'StarPlugin.cpp' doesn't include <QObject>."
+#elif Q_MOC_OUTPUT_REVISION != 68
+#error "This file was generated using the moc from 6.4.2. It"
+#error "cannot be used with the include files from this version of Qt."
+#error "(The moc has changed too much.)"
+#endif
+
+#ifndef Q_CONSTINIT
+#define Q_CONSTINIT
+#endif
+
+QT_BEGIN_MOC_NAMESPACE
+QT_WARNING_PUSH
+QT_WARNING_DISABLE_DEPRECATED
+namespace {
+struct qt_meta_stringdata_StarPlugin_t {
+    uint offsetsAndSizes[2];
+    char stringdata0[11];
+};
+#define QT_MOC_LITERAL(ofs, len) \
+    uint(sizeof(qt_meta_stringdata_StarPlugin_t::offsetsAndSizes) + ofs), len 
+Q_CONSTINIT static const qt_meta_stringdata_StarPlugin_t qt_meta_stringdata_StarPlugin = {
+    {
+        QT_MOC_LITERAL(0, 10)   // "StarPlugin"
+    },
+    "StarPlugin"
+};
+#undef QT_MOC_LITERAL
+} // unnamed namespace
+
+Q_CONSTINIT static const uint qt_meta_data_StarPlugin[] = {
+
+ // content:
+      10,       // revision
+       0,       // classname
+       0,    0, // classinfo
+       0,    0, // methods
+       0,    0, // properties
+       0,    0, // enums/sets
+       0,    0, // constructors
+       0,       // flags
+       0,       // signalCount
+
+       0        // eod
+};
+
+Q_CONSTINIT const QMetaObject StarPlugin::staticMetaObject = { {
+    QMetaObject::SuperData::link<QObject::staticMetaObject>(),
+    qt_meta_stringdata_StarPlugin.offsetsAndSizes,
+    qt_meta_data_StarPlugin,
+    qt_static_metacall,
+    nullptr,
+    qt_incomplete_metaTypeArray<qt_meta_stringdata_StarPlugin_t,
+        // Q_OBJECT / Q_GADGET
+        QtPrivate::TypeAndForceComplete<StarPlugin, std::true_type>
+    >,
+    nullptr
+} };
+
+void StarPlugin::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void **_a)
+{
+    (void)_o;
+    (void)_id;
+    (void)_c;
+    (void)_a;
+}
+
+const QMetaObject *StarPlugin::metaObject() const
+{
+    return QObject::d_ptr->metaObject ? QObject::d_ptr->dynamicMetaObject() : &staticMetaObject;
+}
+
+void *StarPlugin::qt_metacast(const char *_clname)
+{
+    if (!_clname) return nullptr;
+    if (!strcmp(_clname, qt_meta_stringdata_StarPlugin.stringdata0))
+        return static_cast<void*>(this);
+    if (!strcmp(_clname, "nexus::INexusPlugin"))
+        return static_cast< nexus::INexusPlugin*>(this);
+    if (!strcmp(_clname, "org.nexusstudio.INexusPlugin/1.0"))
+        return static_cast< nexus::INexusPlugin*>(this);
+    return QObject::qt_metacast(_clname);
+}
+
+int StarPlugin::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
+{
+    _id = QObject::qt_metacall(_c, _id, _a);
+    return _id;
+}
+
+#ifdef QT_MOC_EXPORT_PLUGIN_V2
+static constexpr unsigned char qt_pluginMetaDataV2_StarPlugin[] = {
+    0xbf, 
+    // "IID"
+    0x02,  0x78,  0x20,  'o',  'r',  'g',  '.',  'n', 
+    'e',  'x',  'u',  's',  's',  't',  'u',  'd', 
+    'i',  'o',  '.',  'I',  'N',  'e',  'x',  'u', 
+    's',  'P',  'l',  'u',  'g',  'i',  'n',  '/', 
+    '1',  '.',  '0', 
+    // "className"
+    0x03,  0x6a,  'S',  't',  'a',  'r',  'P',  'l', 
+    'u',  'g',  'i',  'n', 
+    // "MetaData"
+    0x04,  0xa2,  0x64,  'n',  'a',  'm',  'e',  0x78, 
+    0x1a,  uchar('\xd0'), uchar('\x9f'), uchar('\xd1'), uchar('\x80'), uchar('\xd0'), uchar('\xb8'), uchar('\xd0'),
+    uchar('\xbc'), uchar('\xd0'), uchar('\xb5'), uchar('\xd1'), uchar('\x80'), ':',  ' ',  uchar('\xd0'),
+    uchar('\xb7'), uchar('\xd0'), uchar('\xb2'), uchar('\xd0'), uchar('\xb5'), uchar('\xd0'), uchar('\xb7'), uchar('\xd0'),
+    uchar('\xb4'), uchar('\xd0'), uchar('\xb0'), 0x67,  'v',  'e',  'r',  's', 
+    'i',  'o',  'n',  0x63,  '1',  '.',  '0', 
+    0xff, 
+};
+QT_MOC_EXPORT_PLUGIN_V2(StarPlugin, StarPlugin, qt_pluginMetaDataV2_StarPlugin)
+#else
+QT_PLUGIN_METADATA_SECTION
+Q_CONSTINIT static constexpr unsigned char qt_pluginMetaData_StarPlugin[] = {
+    'Q', 'T', 'M', 'E', 'T', 'A', 'D', 'A', 'T', 'A', ' ', '!',
+    // metadata version, Qt version, architectural requirements
+    0, QT_VERSION_MAJOR, QT_VERSION_MINOR, qPluginArchRequirements(),
+    0xbf, 
+    // "IID"
+    0x02,  0x78,  0x20,  'o',  'r',  'g',  '.',  'n', 
+    'e',  'x',  'u',  's',  's',  't',  'u',  'd', 
+    'i',  'o',  '.',  'I',  'N',  'e',  'x',  'u', 
+    's',  'P',  'l',  'u',  'g',  'i',  'n',  '/', 
+    '1',  '.',  '0', 
+    // "className"
+    0x03,  0x6a,  'S',  't',  'a',  'r',  'P',  'l', 
+    'u',  'g',  'i',  'n', 
+    // "MetaData"
+    0x04,  0xa2,  0x64,  'n',  'a',  'm',  'e',  0x78, 
+    0x1a,  uchar('\xd0'), uchar('\x9f'), uchar('\xd1'), uchar('\x80'), uchar('\xd0'), uchar('\xb8'), uchar('\xd0'),
+    uchar('\xbc'), uchar('\xd0'), uchar('\xb5'), uchar('\xd1'), uchar('\x80'), ':',  ' ',  uchar('\xd0'),
+    uchar('\xb7'), uchar('\xd0'), uchar('\xb2'), uchar('\xd0'), uchar('\xb5'), uchar('\xd0'), uchar('\xb7'), uchar('\xd0'),
+    uchar('\xb4'), uchar('\xd0'), uchar('\xb0'), 0x67,  'v',  'e',  'r',  's', 
+    'i',  'o',  'n',  0x63,  '1',  '.',  '0', 
+    0xff, 
+};
+QT_MOC_EXPORT_PLUGIN(StarPlugin, StarPlugin)
+#endif  // QT_MOC_EXPORT_PLUGIN_V2
+
+QT_WARNING_POP
+QT_END_MOC_NAMESPACE

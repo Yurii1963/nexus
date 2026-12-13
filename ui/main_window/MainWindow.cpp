@@ -27,6 +27,7 @@
 #include "core/project_format/ProjectIO.h"
 #include "modules/filters/Filters.h"
 #include "ui/dialogs/Dialogs.h"
+#include "ui/dialogs/PaperImportDialog.h"
 #include "ui/toolbars/IconFactory.h"
 
 namespace nexus::ui {
@@ -108,6 +109,7 @@ void MainWindow::buildActions() {
     makeAction("open", "Открыть…", "open", K::Open, [this] { doOpen(); });
     makeAction("save", "Сохранить", "save", K::Save, [this] { doSave(); });
     makeAction("saveas", "Сохранить как…", "save", K("Ctrl+Shift+S"), [this] { doSaveAs(); });
+    makeAction("importpaper", "Импорт рисунка с бумаги (фото → прозрачный слой)…", "paper", K("Ctrl+Shift+I"), [this] { doImportPaper(); });
     makeAction("import", "Импорт изображения как слой…", "import", K("Ctrl+I"), [this] { doImport(); });
     makeAction("exportimg", "Экспорт кадра (PNG, JPG, WEBP, BMP)…", "export", K("Ctrl+E"), [this] { doExportImage(); });
     makeAction("exportgif", "Экспорт GIF…", "export", K("Ctrl+Shift+E"), [this] { doExportGif(); });
@@ -181,6 +183,7 @@ void MainWindow::buildMenus() {
     for (auto id : {"new", "open", "save", "saveas"}) file->addAction(actions_[id]);
     file->addSeparator();
     file->addAction(actions_["import"]);
+    file->addAction(actions_["importpaper"]);
     auto* exp = file->addMenu(icon("export"), "Экспорт");
     for (auto id : {"exportimg", "exportgif", "exportseq", "exportmp4", "exportsheet"}) exp->addAction(actions_[id]);
     connect(exp, &QMenu::aboutToShow, this, [this] {
@@ -246,7 +249,7 @@ void MainWindow::buildToolbars() {
     auto* main = addToolBar("Главная");
     main->setObjectName("toolbar_main");
     main->setIconSize(QSize(20, 20));
-    for (auto id : {"new", "open", "save"}) main->addAction(actions_[id]);
+    for (auto id : {"new", "open", "save", "importpaper"}) main->addAction(actions_[id]);
     main->addSeparator();
     main->addAction(actions_["undo"]);
     main->addAction(actions_["redo"]);
@@ -504,6 +507,38 @@ void MainWindow::doImport() {
     edit::addLayerWithImage(*doc_, QFileInfo(p).completeBaseName(), img);
     lastDir_ = QFileInfo(p).absolutePath();
     statusBar()->showMessage("Изображение добавлено новым слоем. Двигайте его инструментами «Перемещение» и «Трансформация».", 6000);
+}
+
+void MainWindow::doImportPaper() {
+    if (!requireDocument()) return;
+    const QString p = QFileDialog::getOpenFileName(this, "Фото или скан рисунка на бумаге", lastDir_, imageFilter());
+    if (p.isEmpty()) return;
+    QString err;
+    const QImage photo = exporter::importImage(p, &err);
+    if (photo.isNull()) { QMessageBox::critical(this, "Импорт с бумаги", err); return; }
+    lastDir_ = QFileInfo(p).absolutePath();
+    PaperImportDialog dlg(photo, doc_->size(), this);
+    if (dlg.exec() != QDialog::Accepted) return;
+    importPaperPhoto(photo, dlg.options(), dlg.straighten(), dlg.quad(), dlg.fitToCanvas());
+}
+
+void MainWindow::importPaperPhoto(const QImage& photo, const paper::Options& optIn, bool straighten, const QPolygonF& quad, bool fit) {
+    if (!requireDocument()) return;
+    auto result = std::make_shared<QImage>();
+    const QSize docSize = doc_->size();
+    const QString name = "Рисунок с бумаги";
+    paper::Options opt = optIn;
+    opt.maxSize = std::clamp(std::max(docSize.width(), docSize.height()) * 2, 1024, 4096);
+    runTask("Обработка рисунка…", [=](const exporter::Progress&, QString* err) {
+        QImage src = straighten ? paper::correctPerspective(photo, quad) : photo;
+        QImage out = paper::extract(src, opt);
+        if (out.isNull()) { if (err) *err = "Не удалось обработать изображение"; return false; }
+        if (fit) out = out.scaled(docSize, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+        *result = out;
+        return true; },
+        [this, result, name] {
+            edit::addLayerWithImage(*doc_, name, *result);
+            statusBar()->showMessage("Рисунок добавлен новым слоем с прозрачным фоном. Двигайте его инструментами «Перемещение» и «Трансформация».", 7000); });
 }
 
 // ---------------------------------------------------------------- export

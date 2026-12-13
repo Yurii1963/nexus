@@ -1,4 +1,5 @@
 #include <QtTest>
+#include "modules/paper/PaperImport.h"
 #include <QSettings>
 #include <QTemporaryDir>
 #include "core/commands/Commands.h"
@@ -187,6 +188,26 @@ private slots:
         QCOMPARE(px(d, 0, target, 75, 40), qRgb(0, 255, 255));
         w_->actionById("undo")->trigger();
         QCOMPARE(px(d, 0, target, 75, 40), qRgb(255, 0, 0));
+    }
+    void importPaperDrawingBecomesTransparentLayer() {
+        Document* d = w_->document();
+        // «фото»: серый лист с неравномерным светом и тёмный штрих
+        QImage photo(600, 450, QImage::Format_RGB32);
+        for (int y = 0; y < photo.height(); ++y)
+            for (int x = 0; x < photo.width(); ++x) { const int l = 185 + 60 * x / photo.width(); photo.setPixel(x, y, qRgb(l, l, l - 3)); }
+        { QPainter p(&photo); p.setPen(QPen(QColor(30, 30, 40), 10, Qt::SolidLine, Qt::RoundCap)); p.drawLine(100, 225, 500, 225); }
+        const int before = d->layerCount();
+        paper::Options o; o.mode = paper::Options::Lines; o.lineColor = Qt::black;
+        w_->importPaperPhoto(photo, o, false, {}, true);
+        QVERIFY(w_->waitForBackgroundTasks());
+        QCOMPARE(d->layerCount(), before + 1);
+        const int id = d->currentLayerId();
+        const QImage cel = d->cel(d->currentFrame(), id);
+        QVERIFY(!cel.isNull());
+        QCOMPARE(qAlpha(cel.pixel(5, 5)), 0);                                  // фон листа прозрачен
+        QVERIFY(qAlpha(cel.pixel(cel.width() / 2, cel.height() / 2)) > 200);   // штрих остался
+        w_->actionById("undo")->trigger();                                      // и откатывается одним шагом
+        QCOMPARE(d->layerCount(), before);
     }
     void screenshot() {
         w_->canvas()->zoomFit();

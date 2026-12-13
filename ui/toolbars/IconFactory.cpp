@@ -137,6 +137,9 @@ const QHash<QString, Draw>& table() {
             setup(p, c); p.drawArc(QRectF(4.5, 4.5, 15, 15), 100 * 16, 250 * 16); arrowHead(p, {7.8, 6.2}, qDegreesToRadians(-20.0), 4.5); };
         m["frameadd"] = [](QPainter& p, const QColor& c, const QColor& a) {
             setup(p, c); p.drawRoundedRect(QRectF(3.5, 6.5, 14, 11), 1.5, 1.5); p.setPen(linePen(a)); p.drawLine(QPointF(20, 4), QPointF(20, 10)); p.drawLine(QPointF(17, 7), QPointF(23, 7)); };
+        m["paper"] = [](QPainter& p, const QColor& c, const QColor& a) {
+            setup(p, c); p.drawPolyline(QPolygonF({{14, 3.5}, {5.5, 3.5}, {5.5, 20.5}, {18.5, 20.5}, {18.5, 8}})); p.drawPolyline(QPolygonF({{14, 3.5}, {14, 8}, {18.5, 8}}));
+            p.setPen(linePen(a)); p.drawLine(QPointF(8.5, 12.5), QPointF(15.5, 12.5)); p.drawLine(QPointF(8.5, 16), QPointF(13, 16)); };
         m["app"] = [](QPainter& p, const QColor& c, const QColor& a) {
             p.setPen(Qt::NoPen); p.setBrush(a); p.drawRoundedRect(QRectF(2, 2, 20, 20), 5, 5); setup(p, Qt::white); p.setPen(linePen(Qt::white, 2.4));
             p.drawPolyline(QPolygonF({{8, 17}, {8, 7}, {16, 17}, {16, 7}})); (void)c; };

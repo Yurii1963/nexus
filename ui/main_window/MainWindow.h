@@ -11,6 +11,7 @@
 
 #include "core/application/EditorContext.h"
 #include "core/application/RecoveryManager.h"
+#include "modules/paper/PaperImport.h"
 #include "core/plugin_system/ModuleManager.h"
 #include "modules/animation/Playback.h"
 #include "modules/import_export/Exporter.h"
@@ -44,6 +45,8 @@ public:
     bool isModified() const;
     QString currentPath() const { return path_; }
     bool waitForBackgroundTasks(int timeoutMs = 20000);
+    /// Рисунок с бумаги: (выпрямить) → убрать фон → добавить новым слоем. Работает в фоне.
+    void importPaperPhoto(const QImage& photo, const paper::Options& opt, bool straighten, const QPolygonF& quad, bool fit);
     void applyFilter(int index);   // индекс в filters::allFilters()
 
 protected:
@@ -75,6 +78,7 @@ private:
     bool doSave();
     bool doSaveAs();
     void doImport();
+    void doImportPaper();
     void doExportImage();
     void doExportGif();
     void doExportPngSequence();

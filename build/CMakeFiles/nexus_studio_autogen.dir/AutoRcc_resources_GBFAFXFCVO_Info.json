@@ -1,0 +1,20 @@
+{
+	"BUILD_DIR" : "/home/claude/nexus/build/nexus_studio_autogen",
+	"CMAKE_BINARY_DIR" : "/home/claude/nexus/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/claude/nexus/build",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/claude/nexus",
+	"CMAKE_SOURCE_DIR" : "/home/claude/nexus",
+	"GENERATOR" : "Ninja",
+	"INCLUDE_DIR" : "/home/claude/nexus/build/nexus_studio_autogen/include",
+	"INPUTS" : [ "/home/claude/nexus/assets/themes/dark.qss" ],
+	"LOCK_FILE" : "/home/claude/nexus/build/CMakeFiles/nexus_studio_autogen.dir/AutoRcc_resources_GBFAFXFCVO_Lock.lock",
+	"MULTI_CONFIG" : false,
+	"OPTIONS" : [ "-name", "resources" ],
+	"OUTPUT_CHECKSUM" : "GBFAFXFCVO",
+	"OUTPUT_NAME" : "qrc_resources.cpp",
+	"RCC_EXECUTABLE" : "/usr/lib/qt6/libexec/rcc",
+	"RCC_LIST_OPTIONS" : [ "--list" ],
+	"SETTINGS_FILE" : "/home/claude/nexus/build/CMakeFiles/nexus_studio_autogen.dir/AutoRcc_resources_GBFAFXFCVO_Used.txt",
+	"SOURCE" : "/home/claude/nexus/assets/resources.qrc",
+	"VERBOSITY" : 0
+}

@@ -1,0 +1,326 @@
+Start testing: Dec 13 21:01 EET
+----------------------------------------------------------
+1/9 Testing: tst_viewtransform
+1/9 Test: tst_viewtransform
+Command: "/home/claude/nexus/build/tests/tst_viewtransform"
+Directory: /home/claude/nexus/build/tests
+"tst_viewtransform" start time: Dec 13 21:01 EET
+Output:
+----------------------------------------------------------
+********* Start testing of TstViewTransform *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : TstViewTransform::initTestCase()
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z0.05_r0)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z0.05_r15)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z0.05_r90)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z0.05_r213)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z0.5_r0)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z0.5_r15)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z0.5_r90)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z0.5_r213)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z1_r0)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z1_r15)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z1_r90)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z1_r213)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z3.7_r0)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z3.7_r15)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z3.7_r90)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z3.7_r213)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z32_r0)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z32_r15)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z32_r90)
+PASS   : TstViewTransform::roundTripAtAnyZoomAndRotation(z32_r213)
+PASS   : TstViewTransform::zoomKeepsPointUnderCursor()
+PASS   : TstViewTransform::drawingCoordinatesIndependentOfWindowSize()
+PASS   : TstViewTransform::zoomIsClamped()
+PASS   : TstViewTransform::fitFitsRotatedImage()
+PASS   : TstViewTransform::cleanupTestCase()
+Totals: 26 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of TstViewTransform *********
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"tst_viewtransform" end time: Dec 13 21:01 EET
+"tst_viewtransform" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/9 Testing: tst_document
+2/9 Test: tst_document
+Command: "/home/claude/nexus/build/tests/tst_document"
+Directory: /home/claude/nexus/build/tests
+"tst_document" start time: Dec 13 21:01 EET
+Output:
+----------------------------------------------------------
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+********* Start testing of TstDocument *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : TstDocument::initTestCase()
+PASS   : TstDocument::newDocumentHasOneLayerAndFrame()
+PASS   : TstDocument::layerOperationsUndoRedo()
+PASS   : TstDocument::paintingOneLayerDoesNotTouchOthers()
+PASS   : TstDocument::removeLayerUndoRestoresPixelsInAllFrames()
+PASS   : TstDocument::lastLayerCannotBeRemoved()
+PASS   : TstDocument::duplicateLayerCopiesAllFramesIndependently()
+PASS   : TstDocument::moveLayerReordersAndUndoes()
+PASS   : TstDocument::layerPropertiesAreUndoable()
+PASS   : TstDocument::framesAreIndependentAndSwitchingKeepsData()
+PASS   : TstDocument::blankFrameIsEmpty()
+PASS   : TstDocument::removeMoveDurationFrameUndo()
+PASS   : TstDocument::duplicateFrameCopiesContent()
+PASS   : TstDocument::lastFrameCannotBeRemoved()
+PASS   : TstDocument::compositorHonoursVisibilityAndOpacity()
+PASS   : TstDocument::clearLayerWithSelection()
+PASS   : TstDocument::importImageBecomesUndoableLayer()
+PASS   : TstDocument::cleanupTestCase()
+Totals: 18 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+********* Finished testing of TstDocument *********
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"tst_document" end time: Dec 13 21:01 EET
+"tst_document" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/9 Testing: tst_drawing
+3/9 Test: tst_drawing
+Command: "/home/claude/nexus/build/tests/tst_drawing"
+Directory: /home/claude/nexus/build/tests
+"tst_drawing" start time: Dec 13 21:01 EET
+Output:
+----------------------------------------------------------
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+********* Start testing of TstDrawing *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : TstDrawing::initTestCase()
+PASS   : TstDrawing::brushPaintsAlongLineAndUndoes()
+PASS   : TstDrawing::singleClickMakesDot()
+PASS   : TstDrawing::opacityCapsWholeStroke()
+PASS   : TstDrawing::pencilIsPixelPerfect()
+PASS   : TstDrawing::eraserRemovesPixels()
+PASS   : TstDrawing::selectionClipsPainting()
+PASS   : TstDrawing::lockedAndHiddenLayersAreNotEdited()
+PASS   : TstDrawing::strokeGoesToCurrentFrameAndLayerOnly()
+PASS   : TstDrawing::fillRespectsBoundariesAndTolerance()
+PASS   : TstDrawing::fillInsideSelectionOnly()
+PASS   : TstDrawing::gradientInterpolates()
+PASS   : TstDrawing::shapesDrawOutline()
+PASS   : TstDrawing::eyedropperPicksCompositeColor()
+PASS   : TstDrawing::rectSelectionAddAndSubtract()
+PASS   : TstDrawing::freehandSelection()
+PASS   : TstDrawing::moveToolShiftsContentAndUndoes()
+PASS   : TstDrawing::moveToolMovesOnlySelection()
+PASS   : TstDrawing::transformScalesAboutAnchor()
+PASS   : TstDrawing::brushTipsAreGenerated()
+PASS   : TstDrawing::moduleManagerRegistersTools()
+PASS   : TstDrawing::untrustedPluginsAreNotLoaded()
+PASS   : TstDrawing::cleanupTestCase()
+Totals: 23 passed, 0 failed, 0 skipped, 0 blacklisted, 10ms
+********* Finished testing of TstDrawing *********
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"tst_drawing" end time: Dec 13 21:01 EET
+"tst_drawing" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/9 Testing: tst_project
+4/9 Test: tst_project
+Command: "/home/claude/nexus/build/tests/tst_project"
+Directory: /home/claude/nexus/build/tests
+"tst_project" start time: Dec 13 21:01 EET
+Output:
+----------------------------------------------------------
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+********* Start testing of TstProject *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : TstProject::initTestCase()
+PASS   : TstProject::roundTrip()
+PASS   : TstProject::garbageAndTruncatedFilesAreRejected()
+PASS   : TstProject::corruptedBlobIsRecoveredPartially()
+PASS   : TstProject::corruptedManifestIsFatal()
+PASS   : TstProject::newerFormatVersionIsRefused()
+PASS   : TstProject::saveIsAtomicOverExistingFile()
+PASS   : TstProject::autosaveAndRecovery()
+PASS   : TstProject::cleanupTestCase()
+Totals: 9 passed, 0 failed, 0 skipped, 0 blacklisted, 11ms
+********* Finished testing of TstProject *********
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"tst_project" end time: Dec 13 21:01 EET
+"tst_project" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/9 Testing: tst_export
+5/9 Test: tst_export
+Command: "/home/claude/nexus/build/tests/tst_export"
+Directory: /home/claude/nexus/build/tests
+"tst_export" start time: Dec 13 21:01 EET
+Output:
+----------------------------------------------------------
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+********* Start testing of TstExport *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : TstExport::initTestCase()
+PASS   : TstExport::gifRoundTrip()
+PASS   : TstExport::gifManyColorsGradient()
+PASS   : TstExport::gifLargeFrameLzwTableOverflow()
+PASS   : TstExport::pngSequence()
+PASS   : TstExport::exportCancelAndProgress()
+QWARN  : TstExport::imageFormats() пропуск webp: нет плагина
+PASS   : TstExport::imageFormats()
+PASS   : TstExport::spriteSheetLayout()
+PASS   : TstExport::mp4WhenFfmpegAvailable()
+PASS   : TstExport::playbackAdvancesByDuration()
+PASS   : TstExport::cleanupTestCase()
+Totals: 11 passed, 0 failed, 0 skipped, 0 blacklisted, 544ms
+********* Finished testing of TstExport *********
+<end of output>
+Test time =   0.57 sec
+----------------------------------------------------------
+Test Passed.
+"tst_export" end time: Dec 13 21:01 EET
+"tst_export" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/9 Testing: tst_filters
+6/9 Test: tst_filters
+Command: "/home/claude/nexus/build/tests/tst_filters"
+Directory: /home/claude/nexus/build/tests
+"tst_filters" start time: Dec 13 21:01 EET
+Output:
+----------------------------------------------------------
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+********* Start testing of TstFilters *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : TstFilters::initTestCase()
+PASS   : TstFilters::invertAndGrayscale()
+PASS   : TstFilters::brightnessContrast()
+PASS   : TstFilters::hueAndSaturation()
+PASS   : TstFilters::levelsAndColorBalance()
+PASS   : TstFilters::blurSpreadsAndSharpenKeepsFlat()
+PASS   : TstFilters::transparentPixelsStayTransparent()
+PASS   : TstFilters::quantizeUsesOnlyPaletteColors()
+PASS   : TstFilters::applyToLayerRespectsSelectionAndUndo()
+PASS   : TstFilters::cleanupTestCase()
+Totals: 10 passed, 0 failed, 0 skipped, 0 blacklisted, 3ms
+********* Finished testing of TstFilters *********
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"tst_filters" end time: Dec 13 21:01 EET
+"tst_filters" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/9 Testing: tst_paper
+7/9 Test: tst_paper
+Command: "/home/claude/nexus/build/tests/tst_paper"
+Directory: /home/claude/nexus/build/tests
+"tst_paper" start time: Dec 13 21:01 EET
+Output:
+----------------------------------------------------------
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+********* Start testing of TstPaper *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : TstPaper::initTestCase()
+PASS   : TstPaper::lineModeRemovesPaperAndKeepsStroke()
+PASS   : TstPaper::specksAreRemoved()
+PASS   : TstPaper::colorModeKeepsPencilColor()
+PASS   : TstPaper::withoutFlattenUnevenLightLeavesHaze()
+PASS   : TstPaper::autoSensitivityIsReasonable()
+PASS   : TstPaper::paperDetectionAndPerspective()
+PASS   : TstPaper::noPaperOnPlainImageReturnsWholeFrame()
+PASS   : TstPaper::maxSizeLimitsResult()
+PASS   : TstPaper::cleanupTestCase()
+Totals: 10 passed, 0 failed, 0 skipped, 0 blacklisted, 571ms
+********* Finished testing of TstPaper *********
+<end of output>
+Test time =   0.59 sec
+----------------------------------------------------------
+Test Passed.
+"tst_paper" end time: Dec 13 21:01 EET
+"tst_paper" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/9 Testing: tst_ui
+8/9 Test: tst_ui
+Command: "/home/claude/nexus/build/tests/tst_ui"
+Directory: /home/claude/nexus/build/tests
+"tst_ui" start time: Dec 13 21:01 EET
+Output:
+----------------------------------------------------------
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+********* Start testing of TstUi *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+QWARN  : TstUi::initTestCase() QWidget::insertAction: Attempt to insert null action
+QWARN  : TstUi::initTestCase() QWidget::insertAction: Attempt to insert null action
+QWARN  : TstUi::initTestCase() This plugin does not support propagateSizeHints()
+QWARN  : TstUi::initTestCase() This plugin does not support propagateSizeHints()
+QWARN  : TstUi::initTestCase() This plugin does not support propagateSizeHints()
+PASS   : TstUi::initTestCase()
+PASS   : TstUi::toolsAreRegistered()
+PASS   : TstUi::drawingThroughRealMouseEventsHitsRightPixels()
+PASS   : TstUi::coordinatesAreCorrectAtAnyZoomPanRotation()
+QWARN  : TstUi::windowResizeDoesNotMoveDrawing() This plugin does not support propagateSizeHints()
+PASS   : TstUi::windowResizeDoesNotMoveDrawing()
+PASS   : TstUi::undoRedoThroughActions()
+QWARN  : TstUi::layersWorkAndAreIndependent() This plugin does not support propagateSizeHints()
+QWARN  : TstUi::layersWorkAndAreIndependent() This plugin does not support propagateSizeHints()
+PASS   : TstUi::layersWorkAndAreIndependent()
+QWARN  : TstUi::animationWorkflowFromSpec() This plugin does not support propagateSizeHints()
+QWARN  : TstUi::animationWorkflowFromSpec() This plugin does not support propagateSizeHints()
+PASS   : TstUi::animationWorkflowFromSpec()
+PASS   : TstUi::onionSkinToggles()
+QWARN  : TstUi::saveAndReopenProject() This plugin does not support propagateSizeHints()
+QWARN  : TstUi::saveAndReopenProject() QObject::moveToThread: Current thread (0x55b74c2f4500) is not the object's thread (0x55b74df6fb90).
+Cannot move to target thread (0x55b74c2f4500)
+
+QWARN  : TstUi::saveAndReopenProject() This plugin does not support propagateSizeHints()
+PASS   : TstUi::saveAndReopenProject()
+PASS   : TstUi::filtersFromMenuApplyAndUndo()
+QWARN  : TstUi::importPaperDrawingBecomesTransparentLayer() This plugin does not support propagateSizeHints()
+PASS   : TstUi::importPaperDrawingBecomesTransparentLayer()
+PASS   : TstUi::screenshot()
+PASS   : TstUi::closeWithoutPromptWhenClean()
+PASS   : TstUi::cleanupTestCase()
+Totals: 15 passed, 0 failed, 0 skipped, 0 blacklisted, 598ms
+********* Finished testing of TstUi *********
+<end of output>
+Test time =   0.62 sec
+----------------------------------------------------------
+Test Passed.
+"tst_ui" end time: Dec 13 21:01 EET
+"tst_ui" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/9 Testing: tst_plugin
+9/9 Test: tst_plugin
+Command: "/home/claude/nexus/build/tests/tst_plugin"
+Directory: /home/claude/nexus/build/tests
+"tst_plugin" start time: Dec 13 21:01 EET
+Output:
+----------------------------------------------------------
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+********* Start testing of TstPlugin *********
+Config: Using QtTest library 6.4.2, Qt 6.4.2 (x86_64-little_endian-lp64 shared (dynamic) release build; by GCC 13.2.0), ubuntu 24.04
+PASS   : TstPlugin::initTestCase()
+PASS   : TstPlugin::unsignedPluginIsNotLoadedWithoutPermission()
+PASS   : TstPlugin::trustedPluginLoadsAndRegistersTool()
+PASS   : TstPlugin::modifiedFileLosesTrust()
+PASS   : TstPlugin::cleanupTestCase()
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 276ms
+********* Finished testing of TstPlugin *********
+<end of output>
+Test time =   0.30 sec
+----------------------------------------------------------
+Test Passed.
+"tst_plugin" end time: Dec 13 21:01 EET
+"tst_plugin" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 13 21:01 EET

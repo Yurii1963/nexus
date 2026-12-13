@@ -1,0 +1,368 @@
+[
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/nexus_core_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/nexus_core_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/nexus_core_autogen/mocs_compilation.cpp",
+  "output": "CMakeFiles/nexus_core.dir/nexus_core_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/core/application/EditorContext.cpp.o -c /home/claude/nexus/core/application/EditorContext.cpp",
+  "file": "/home/claude/nexus/core/application/EditorContext.cpp",
+  "output": "CMakeFiles/nexus_core.dir/core/application/EditorContext.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/core/application/RecoveryManager.cpp.o -c /home/claude/nexus/core/application/RecoveryManager.cpp",
+  "file": "/home/claude/nexus/core/application/RecoveryManager.cpp",
+  "output": "CMakeFiles/nexus_core.dir/core/application/RecoveryManager.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/core/application/Tool.cpp.o -c /home/claude/nexus/core/application/Tool.cpp",
+  "file": "/home/claude/nexus/core/application/Tool.cpp",
+  "output": "CMakeFiles/nexus_core.dir/core/application/Tool.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/core/canvas/ViewTransform.cpp.o -c /home/claude/nexus/core/canvas/ViewTransform.cpp",
+  "file": "/home/claude/nexus/core/canvas/ViewTransform.cpp",
+  "output": "CMakeFiles/nexus_core.dir/core/canvas/ViewTransform.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/core/commands/CelEdit.cpp.o -c /home/claude/nexus/core/commands/CelEdit.cpp",
+  "file": "/home/claude/nexus/core/commands/CelEdit.cpp",
+  "output": "CMakeFiles/nexus_core.dir/core/commands/CelEdit.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/core/commands/Commands.cpp.o -c /home/claude/nexus/core/commands/Commands.cpp",
+  "file": "/home/claude/nexus/core/commands/Commands.cpp",
+  "output": "CMakeFiles/nexus_core.dir/core/commands/Commands.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/core/document/Document.cpp.o -c /home/claude/nexus/core/document/Document.cpp",
+  "file": "/home/claude/nexus/core/document/Document.cpp",
+  "output": "CMakeFiles/nexus_core.dir/core/document/Document.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/core/document/Layer.cpp.o -c /home/claude/nexus/core/document/Layer.cpp",
+  "file": "/home/claude/nexus/core/document/Layer.cpp",
+  "output": "CMakeFiles/nexus_core.dir/core/document/Layer.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/core/plugin_system/ModuleManager.cpp.o -c /home/claude/nexus/core/plugin_system/ModuleManager.cpp",
+  "file": "/home/claude/nexus/core/plugin_system/ModuleManager.cpp",
+  "output": "CMakeFiles/nexus_core.dir/core/plugin_system/ModuleManager.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/core/project_format/ProjectIO.cpp.o -c /home/claude/nexus/core/project_format/ProjectIO.cpp",
+  "file": "/home/claude/nexus/core/project_format/ProjectIO.cpp",
+  "output": "CMakeFiles/nexus_core.dir/core/project_format/ProjectIO.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/core/rendering/Compositor.cpp.o -c /home/claude/nexus/core/rendering/Compositor.cpp",
+  "file": "/home/claude/nexus/core/rendering/Compositor.cpp",
+  "output": "CMakeFiles/nexus_core.dir/core/rendering/Compositor.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/animation/Playback.cpp.o -c /home/claude/nexus/modules/animation/Playback.cpp",
+  "file": "/home/claude/nexus/modules/animation/Playback.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/animation/Playback.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/drawing/BrushStroke.cpp.o -c /home/claude/nexus/modules/drawing/BrushStroke.cpp",
+  "file": "/home/claude/nexus/modules/drawing/BrushStroke.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/drawing/BrushStroke.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/drawing/DrawingModule.cpp.o -c /home/claude/nexus/modules/drawing/DrawingModule.cpp",
+  "file": "/home/claude/nexus/modules/drawing/DrawingModule.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/drawing/DrawingModule.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/drawing/DrawingTools.cpp.o -c /home/claude/nexus/modules/drawing/DrawingTools.cpp",
+  "file": "/home/claude/nexus/modules/drawing/DrawingTools.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/drawing/DrawingTools.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/drawing/FloodFill.cpp.o -c /home/claude/nexus/modules/drawing/FloodFill.cpp",
+  "file": "/home/claude/nexus/modules/drawing/FloodFill.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/drawing/FloodFill.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/filters/Filters.cpp.o -c /home/claude/nexus/modules/filters/Filters.cpp",
+  "file": "/home/claude/nexus/modules/filters/Filters.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/filters/Filters.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/import_export/Exporter.cpp.o -c /home/claude/nexus/modules/import_export/Exporter.cpp",
+  "file": "/home/claude/nexus/modules/import_export/Exporter.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/import_export/Exporter.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/import_export/GifWriter.cpp.o -c /home/claude/nexus/modules/import_export/GifWriter.cpp",
+  "file": "/home/claude/nexus/modules/import_export/GifWriter.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/import_export/GifWriter.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/paper/PaperImport.cpp.o -c /home/claude/nexus/modules/paper/PaperImport.cpp",
+  "file": "/home/claude/nexus/modules/paper/PaperImport.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/paper/PaperImport.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/selection/SelectionModule.cpp.o -c /home/claude/nexus/modules/selection/SelectionModule.cpp",
+  "file": "/home/claude/nexus/modules/selection/SelectionModule.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/selection/SelectionModule.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/selection/SelectionTools.cpp.o -c /home/claude/nexus/modules/selection/SelectionTools.cpp",
+  "file": "/home/claude/nexus/modules/selection/SelectionTools.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/selection/SelectionTools.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/transforms/FloatingEdit.cpp.o -c /home/claude/nexus/modules/transforms/FloatingEdit.cpp",
+  "file": "/home/claude/nexus/modules/transforms/FloatingEdit.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/transforms/FloatingEdit.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/transforms/TransformTools.cpp.o -c /home/claude/nexus/modules/transforms/TransformTools.cpp",
+  "file": "/home/claude/nexus/modules/transforms/TransformTools.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/transforms/TransformTools.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/transforms/TransformsModule.cpp.o -c /home/claude/nexus/modules/transforms/TransformsModule.cpp",
+  "file": "/home/claude/nexus/modules/transforms/TransformsModule.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/transforms/TransformsModule.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/nexus_ui_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/nexus_ui_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/nexus_ui_autogen/mocs_compilation.cpp",
+  "output": "CMakeFiles/nexus_ui.dir/nexus_ui_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/ui/canvas/CanvasWidget.cpp.o -c /home/claude/nexus/ui/canvas/CanvasWidget.cpp",
+  "file": "/home/claude/nexus/ui/canvas/CanvasWidget.cpp",
+  "output": "CMakeFiles/nexus_ui.dir/ui/canvas/CanvasWidget.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/ui/dialogs/Dialogs.cpp.o -c /home/claude/nexus/ui/dialogs/Dialogs.cpp",
+  "file": "/home/claude/nexus/ui/dialogs/Dialogs.cpp",
+  "output": "CMakeFiles/nexus_ui.dir/ui/dialogs/Dialogs.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/ui/dialogs/PaperImportDialog.cpp.o -c /home/claude/nexus/ui/dialogs/PaperImportDialog.cpp",
+  "file": "/home/claude/nexus/ui/dialogs/PaperImportDialog.cpp",
+  "output": "CMakeFiles/nexus_ui.dir/ui/dialogs/PaperImportDialog.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/ui/main_window/MainWindow.cpp.o -c /home/claude/nexus/ui/main_window/MainWindow.cpp",
+  "file": "/home/claude/nexus/ui/main_window/MainWindow.cpp",
+  "output": "CMakeFiles/nexus_ui.dir/ui/main_window/MainWindow.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/ui/main_window/Theme.cpp.o -c /home/claude/nexus/ui/main_window/Theme.cpp",
+  "file": "/home/claude/nexus/ui/main_window/Theme.cpp",
+  "output": "CMakeFiles/nexus_ui.dir/ui/main_window/Theme.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/ui/panels/ColorPanel.cpp.o -c /home/claude/nexus/ui/panels/ColorPanel.cpp",
+  "file": "/home/claude/nexus/ui/panels/ColorPanel.cpp",
+  "output": "CMakeFiles/nexus_ui.dir/ui/panels/ColorPanel.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/ui/panels/LayersPanel.cpp.o -c /home/claude/nexus/ui/panels/LayersPanel.cpp",
+  "file": "/home/claude/nexus/ui/panels/LayersPanel.cpp",
+  "output": "CMakeFiles/nexus_ui.dir/ui/panels/LayersPanel.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/ui/panels/PreviewPanel.cpp.o -c /home/claude/nexus/ui/panels/PreviewPanel.cpp",
+  "file": "/home/claude/nexus/ui/panels/PreviewPanel.cpp",
+  "output": "CMakeFiles/nexus_ui.dir/ui/panels/PreviewPanel.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/ui/panels/ToolOptionsPanel.cpp.o -c /home/claude/nexus/ui/panels/ToolOptionsPanel.cpp",
+  "file": "/home/claude/nexus/ui/panels/ToolOptionsPanel.cpp",
+  "output": "CMakeFiles/nexus_ui.dir/ui/panels/ToolOptionsPanel.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/ui/timeline/TimelinePanel.cpp.o -c /home/claude/nexus/ui/timeline/TimelinePanel.cpp",
+  "file": "/home/claude/nexus/ui/timeline/TimelinePanel.cpp",
+  "output": "CMakeFiles/nexus_ui.dir/ui/timeline/TimelinePanel.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/ui/toolbars/IconFactory.cpp.o -c /home/claude/nexus/ui/toolbars/IconFactory.cpp",
+  "file": "/home/claude/nexus/ui/toolbars/IconFactory.cpp",
+  "output": "CMakeFiles/nexus_ui.dir/ui/toolbars/IconFactory.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_studio_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_studio.dir/nexus_studio_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/nexus_studio_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/nexus_studio_autogen/mocs_compilation.cpp",
+  "output": "CMakeFiles/nexus_studio.dir/nexus_studio_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_studio_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_studio.dir/main.cpp.o -c /home/claude/nexus/main.cpp",
+  "file": "/home/claude/nexus/main.cpp",
+  "output": "CMakeFiles/nexus_studio.dir/main.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_studio_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_studio.dir/nexus_studio_autogen/GBFAFXFCVO/qrc_resources.cpp.o -c /home/claude/nexus/build/nexus_studio_autogen/GBFAFXFCVO/qrc_resources.cpp",
+  "file": "/home/claude/nexus/build/nexus_studio_autogen/GBFAFXFCVO/qrc_resources.cpp",
+  "output": "CMakeFiles/nexus_studio.dir/nexus_studio_autogen/GBFAFXFCVO/qrc_resources.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -Dnexus_example_star_EXPORTS -I/home/claude/nexus/build/plugins/example_star/nexus_example_star_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -fPIC -Wall -Wextra -Wno-unused-parameter -fPIC -o plugins/example_star/CMakeFiles/nexus_example_star.dir/nexus_example_star_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/plugins/example_star/nexus_example_star_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/plugins/example_star/nexus_example_star_autogen/mocs_compilation.cpp",
+  "output": "plugins/example_star/CMakeFiles/nexus_example_star.dir/nexus_example_star_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -Dnexus_example_star_EXPORTS -I/home/claude/nexus/build/plugins/example_star/nexus_example_star_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -fPIC -Wall -Wextra -Wno-unused-parameter -fPIC -o plugins/example_star/CMakeFiles/nexus_example_star.dir/StarPlugin.cpp.o -c /home/claude/nexus/plugins/example_star/StarPlugin.cpp",
+  "file": "/home/claude/nexus/plugins/example_star/StarPlugin.cpp",
+  "output": "plugins/example_star/CMakeFiles/nexus_example_star.dir/StarPlugin.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_viewtransform_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_viewtransform.dir/tst_viewtransform_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/tests/tst_viewtransform_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/tests/tst_viewtransform_autogen/mocs_compilation.cpp",
+  "output": "tests/CMakeFiles/tst_viewtransform.dir/tst_viewtransform_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_viewtransform_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_viewtransform.dir/tst_viewtransform.cpp.o -c /home/claude/nexus/tests/tst_viewtransform.cpp",
+  "file": "/home/claude/nexus/tests/tst_viewtransform.cpp",
+  "output": "tests/CMakeFiles/tst_viewtransform.dir/tst_viewtransform.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_document_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_document.dir/tst_document_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/tests/tst_document_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/tests/tst_document_autogen/mocs_compilation.cpp",
+  "output": "tests/CMakeFiles/tst_document.dir/tst_document_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_document_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_document.dir/tst_document.cpp.o -c /home/claude/nexus/tests/tst_document.cpp",
+  "file": "/home/claude/nexus/tests/tst_document.cpp",
+  "output": "tests/CMakeFiles/tst_document.dir/tst_document.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_drawing_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_drawing.dir/tst_drawing_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/tests/tst_drawing_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/tests/tst_drawing_autogen/mocs_compilation.cpp",
+  "output": "tests/CMakeFiles/tst_drawing.dir/tst_drawing_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_drawing_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_drawing.dir/tst_drawing.cpp.o -c /home/claude/nexus/tests/tst_drawing.cpp",
+  "file": "/home/claude/nexus/tests/tst_drawing.cpp",
+  "output": "tests/CMakeFiles/tst_drawing.dir/tst_drawing.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_project_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_project.dir/tst_project_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/tests/tst_project_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/tests/tst_project_autogen/mocs_compilation.cpp",
+  "output": "tests/CMakeFiles/tst_project.dir/tst_project_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_project_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_project.dir/tst_project.cpp.o -c /home/claude/nexus/tests/tst_project.cpp",
+  "file": "/home/claude/nexus/tests/tst_project.cpp",
+  "output": "tests/CMakeFiles/tst_project.dir/tst_project.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_export_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_export.dir/tst_export_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/tests/tst_export_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/tests/tst_export_autogen/mocs_compilation.cpp",
+  "output": "tests/CMakeFiles/tst_export.dir/tst_export_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_export_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_export.dir/tst_export.cpp.o -c /home/claude/nexus/tests/tst_export.cpp",
+  "file": "/home/claude/nexus/tests/tst_export.cpp",
+  "output": "tests/CMakeFiles/tst_export.dir/tst_export.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_filters_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_filters.dir/tst_filters_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/tests/tst_filters_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/tests/tst_filters_autogen/mocs_compilation.cpp",
+  "output": "tests/CMakeFiles/tst_filters.dir/tst_filters_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_filters_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_filters.dir/tst_filters.cpp.o -c /home/claude/nexus/tests/tst_filters.cpp",
+  "file": "/home/claude/nexus/tests/tst_filters.cpp",
+  "output": "tests/CMakeFiles/tst_filters.dir/tst_filters.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_paper_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_paper.dir/tst_paper_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/tests/tst_paper_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/tests/tst_paper_autogen/mocs_compilation.cpp",
+  "output": "tests/CMakeFiles/tst_paper.dir/tst_paper_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_paper_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_paper.dir/tst_paper.cpp.o -c /home/claude/nexus/tests/tst_paper.cpp",
+  "file": "/home/claude/nexus/tests/tst_paper.cpp",
+  "output": "tests/CMakeFiles/tst_paper.dir/tst_paper.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_SOURCE_DIR=\\\"/home/claude/nexus\\\" -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/tests/tst_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_ui.dir/tst_ui_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/tests/tst_ui_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/tests/tst_ui_autogen/mocs_compilation.cpp",
+  "output": "tests/CMakeFiles/tst_ui.dir/tst_ui_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_SOURCE_DIR=\\\"/home/claude/nexus\\\" -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/tests/tst_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_ui.dir/tst_ui.cpp.o -c /home/claude/nexus/tests/tst_ui.cpp",
+  "file": "/home/claude/nexus/tests/tst_ui.cpp",
+  "output": "tests/CMakeFiles/tst_ui.dir/tst_ui.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_TEST_PLUGIN=\\\"/home/claude/nexus/build/plugins/nexus_example_star.so\\\" -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_plugin_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_plugin.dir/tst_plugin_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/tests/tst_plugin_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/tests/tst_plugin_autogen/mocs_compilation.cpp",
+  "output": "tests/CMakeFiles/tst_plugin.dir/tst_plugin_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_TEST_PLUGIN=\\\"/home/claude/nexus/build/plugins/nexus_example_star.so\\\" -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_plugin_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_plugin.dir/tst_plugin.cpp.o -c /home/claude/nexus/tests/tst_plugin.cpp",
+  "file": "/home/claude/nexus/tests/tst_plugin.cpp",
+  "output": "tests/CMakeFiles/tst_plugin.dir/tst_plugin.cpp.o"
+}
+]
