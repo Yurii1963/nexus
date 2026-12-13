@@ -2,6 +2,8 @@ name: Windows build
 on:
   push:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: windows-2022
@@ -52,3 +54,11 @@ jobs:
         with:
           name: NexusStudio-Windows
           path: dist/NexusStudio-portable.zip
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: NEXUS Studio (последняя сборка)
+          body: "Портативная версия для Windows 10/11 x64. Распакуйте архив и запустите NexusStudio.exe."
+          files: dist/NexusStudio-portable.zip
+          make_latest: true
