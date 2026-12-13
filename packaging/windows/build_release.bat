@@ -12,6 +12,7 @@ for /f "usebackq tokens=*" %%i in (`"%VSWHERE%" -latest -products * -requires Mi
 if "%VSDIR%"=="" ( echo [ОШИБКА] Не найден Visual Studio C++ Build Tools. & exit /b 1 )
 call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
 
+set "PATH=%NEXUS_QT_DIR%\bin;%PATH%"
 cmake -S . -B build-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="%NEXUS_QT_DIR%" || exit /b 1
 cmake --build build-release || exit /b 1
 ctest --test-dir build-release --output-on-failure || exit /b 1
