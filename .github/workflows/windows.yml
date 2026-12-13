@@ -28,8 +28,19 @@ jobs:
       - name: Ninja
         run: choco install ninja -y
       - name: Build, test, package
-        shell: cmd
-        run: call packaging\windows\build_release.bat
+        shell: pwsh
+        run: |
+          cmd /c "packaging\windows\build_release.bat > build.log 2>&1"
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            $all = Get-Content build.log -Encoding Default
+            $hits = $all | Select-String -Pattern 'error|FAILED|Failed|\*\*\*Failed|ОШИБКА' | Select-Object -First 12
+            $tail = ($all | Select-Object -Last 8) -join "`n"
+            $msg = (($hits | ForEach-Object { $_.Line.Trim() }) -join "`n") + "`n--- tail ---`n" + $tail
+            $msg = $msg.Replace('%','%25').Replace("`r",'').Replace("`n",'%0A')
+            Write-Host "::error::$msg"
+            exit 1
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: NexusStudio-Windows
