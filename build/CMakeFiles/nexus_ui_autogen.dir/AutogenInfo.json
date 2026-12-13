@@ -219,6 +219,12 @@
 			null
 		],
 		[
+			"/home/claude/nexus/ui/dialogs/GameDialogs.h",
+			"Mu",
+			"ZB24L4LU7T/moc_GameDialogs.cpp",
+			null
+		],
+		[
 			"/home/claude/nexus/ui/dialogs/PaperImportDialog.h",
 			"Mu",
 			"ZB24L4LU7T/moc_PaperImportDialog.cpp",
@@ -354,6 +360,7 @@
 	[
 		[ "/home/claude/nexus/ui/canvas/CanvasWidget.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/dialogs/Dialogs.cpp", "Mu", null ],
+		[ "/home/claude/nexus/ui/dialogs/GameDialogs.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/dialogs/PaperImportDialog.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/dialogs/TextDialog.cpp", "Mu", null ],
 		[ "/home/claude/nexus/ui/main_window/MainWindow.cpp", "Mu", null ],

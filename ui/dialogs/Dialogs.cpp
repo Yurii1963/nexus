@@ -33,6 +33,8 @@ NewDocumentDialog::NewDocumentDialog(QWidget* parent) : QDialog(parent) {
     f->addRow(QStringLiteral("Высота"), h_);
     f->addRow(QStringLiteral("Кадров в секунду"), fps_);
     f->addRow(QStringLiteral("Фон"), bg_);
+    character_ = new QCheckBox(QStringLiteral("Заготовка персонажа: слои Тело, Тень, Одежда, Контур"));
+    f->addRow(character_);
     auto* bb = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
     f->addRow(bb);
     connect(bb, &QDialogButtonBox::accepted, this, &QDialog::accept);

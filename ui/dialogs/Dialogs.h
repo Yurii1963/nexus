@@ -23,9 +23,11 @@ public:
     int docHeight() const { return h_->value(); }
     int fps() const { return fps_->value(); }
     bool whiteBackground() const { return bg_->currentIndex() == 1; }
+    bool characterLayers() const { return character_->isChecked(); }
 private:
     QSpinBox *w_, *h_, *fps_;
     QComboBox *preset_, *bg_;
+    QCheckBox* character_;
 };
 
 /// Диалог фильтра с предпросмотром на холсте. OK — одна запись в истории, Отмена — ничего не меняется.

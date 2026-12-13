@@ -69,6 +69,15 @@ bool moveFrame(Document& doc, int from, int to);
 void setFrameDuration(Document& doc, int index, int ticks);
 void setFps(Document& doc, int fps);
 
+/// Задать клип анимации для кадров from..to (включительно); пустое имя снимает клип.
+void setClip(Document& doc, int from, int to, const QString& name, bool loop);
+/// Точка привязки спрайта (px). x < 0 — вернуть значение по умолчанию.
+void setPivot(Document& doc, double x, double y);
+/// Отразить пиксели слоя по горизонтали/вертикали (в текущем кадре или во всех).
+bool flipLayer(Document& doc, int layerId, bool horizontal, bool allFrames);
+/// Нарезать картинку-спрайт-лист на кадры (columns × rows) и добавить их в конец. Первый пустой кадр документа заменяется.
+int importSpriteSheet(Document& doc, const QImage& sheet, int columns, int rows, bool replaceEmptyFirst = true);
+
 void clearLayer(Document& doc, const QPainterPath& selection);
 /// Вставка готового изображения (импорт) новым слоем в текущем кадре.
 int addLayerWithImage(Document& doc, const QString& name, const QImage& img);

@@ -4,6 +4,7 @@
 #include <QTemporaryDir>
 #include "core/commands/Commands.h"
 #include "core/rendering/Compositor.h"
+#include "modules/game_export/GameExport.h"
 #include "ui/main_window/MainWindow.h"
 #include "ui/main_window/Theme.h"
 
@@ -255,6 +256,34 @@ private slots:
         QCOMPARE(qAlpha(px(d, 0, layer, 100, 50)), 255);            // пиксели слоя целы — маска обратима
         QVERIFY(edit::removeMask(*d, layer, false));
         QCOMPARE(qAlpha(compositor::renderFrame(d->data(), 0).convertToFormat(QImage::Format_ARGB32).pixel(100, 50)), 255);
+    }
+    void gameWorkflowFromTheMenus() {
+        w_->newDocument(32, 32, 10, false, true);                      // заготовка персонажа
+        Document* d = w_->document();
+        QCOMPARE(d->layerCount(), 4);
+        QCOMPARE(d->layerById(d->currentLayerId())->name, QString("Тело"));
+        w_->context().brush.size = 6; w_->context().brush.opacity = 100; w_->context().setForeground(Qt::red);
+        w_->selectTool("brush"); w_->canvas()->zoomFit();
+        strokeOnCanvas(w_->canvas(), {10, 16}, {20, 16});
+        w_->actionById("addframe")->trigger();
+        strokeOnCanvas(w_->canvas(), {10, 20}, {20, 20});
+        edit::setClip(*d, 0, 0, "idle", true); edit::setClip(*d, 1, 1, "run", true);
+        edit::setPivot(*d, 16, 30);
+        const QString out = tmp_.filePath("game");
+        gameexport::Options o; o.target = gameexport::Target::Godot; o.baseName = "hero";
+        QString err; QVERIFY2(gameexport::exportForGame(d->data(), out, o, &err), qPrintable(err));
+        QVERIFY(QFileInfo::exists(out + "/hero.tres") && QFileInfo::exists(out + "/hero.png"));
+        // проект с клипами и точкой привязки переживает сохранение
+        w_->saveToPath(tmp_.filePath("hero.nexus"));
+        QVERIFY(w_->waitForBackgroundTasks());
+        QVERIFY(w_->openPath(tmp_.filePath("hero.nexus")));
+        QVERIFY(w_->waitForBackgroundTasks());
+        QCOMPARE(w_->document()->frame(1).clip, QString("run"));
+        QCOMPARE(w_->document()->data().effectivePivot(), QPointF(16, 30));
+        w_->actionById("showpivot")->setChecked(true);
+        w_->canvas()->setPivotVisible(true);
+        QTest::qWait(20);
+        QVERIFY(w_->grab().save("/tmp/nexus_game.png"));
     }
     void screenshot() {
         w_->canvas()->zoomFit();

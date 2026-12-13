@@ -152,6 +152,9 @@ const QHash<QString, Draw>& table() {
         m["chevron_right"] = [](QPainter& p, const QColor& c, const QColor&) { setup(p, c); p.drawPolyline(QPolygonF({{9.5, 7}, {14.5, 12}, {9.5, 17}})); };
         m["text"] = [](QPainter& p, const QColor& c, const QColor&) {
             setup(p, c); p.drawLine(QPointF(5, 6), QPointF(19, 6)); p.drawLine(QPointF(12, 6), QPointF(12, 19)); p.drawLine(QPointF(9, 19), QPointF(15, 19)); };
+        m["film"] = [](QPainter& p, const QColor& c, const QColor& a) {
+            setup(p, c); p.drawRoundedRect(QRectF(3.5, 5.5, 17, 13), 1.5, 1.5); p.setPen(linePen(a));
+            for (double y : {9.0, 12.0, 15.0}) { p.drawLine(QPointF(6, y), QPointF(7.5, y)); p.drawLine(QPointF(16.5, y), QPointF(18, y)); } };
         m["app"] = [](QPainter& p, const QColor& c, const QColor& a) {
             p.setPen(Qt::NoPen); p.setBrush(a); p.drawRoundedRect(QRectF(2, 2, 20, 20), 5, 5); setup(p, Qt::white); p.setPen(linePen(Qt::white, 2.4));
             p.drawPolyline(QPolygonF({{8, 17}, {8, 7}, {16, 17}, {16, 7}})); (void)c; };

@@ -13,6 +13,7 @@
  mdp:/home/claude/nexus/core/plugin_system/ModuleManager.h
  mdp:/home/claude/nexus/core/rendering/Compositor.h
  mdp:/home/claude/nexus/modules/animation/Playback.h
+ mdp:/home/claude/nexus/modules/game_export/GameExport.h
  mdp:/home/claude/nexus/modules/import_export/Exporter.h
  mdp:/home/claude/nexus/modules/paper/PaperImport.h
  mdp:/home/claude/nexus/tests/tst_ui.cpp

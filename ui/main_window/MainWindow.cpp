@@ -27,6 +27,7 @@
 #include "core/project_format/ProjectIO.h"
 #include "modules/filters/Filters.h"
 #include "ui/dialogs/Dialogs.h"
+#include "ui/dialogs/GameDialogs.h"
 #include "ui/dialogs/TextDialog.h"
 #include "ui/panels/KeyframePanel.h"
 #include "ui/dialogs/PaperImportDialog.h"
@@ -124,6 +125,14 @@ void MainWindow::buildActions() {
     makeAction("exportseq", "Экспорт последовательности PNG…", "export", QKeySequence(), [this] { doExportPngSequence(); });
     makeAction("exportmp4", "Экспорт MP4 (нужен FFmpeg)…", "export", QKeySequence(), [this] { doExportMp4(); });
     makeAction("exportsheet", "Экспорт спрайт-листа…", "sheet", QKeySequence(), [this] { doExportSpriteSheet(); });
+    makeAction("gameexport", "Экспорт для игры (Unity, Godot, JSON)…", "sheet", K("Ctrl+Alt+E"), [this] { doGameExport(); });
+    makeAction("importsheet", "Импорт спрайт-листа (нарезать на кадры)…", "import", QKeySequence(), [this] { doImportSheet(); });
+    makeAction("clips", "Клипы анимации (idle, run, attack…)…", "film", QKeySequence(), [this] { doClips(); });
+    makeAction("pivot", "Точка привязки (pivot)…", "key", QKeySequence(), [this] { doPivot(); });
+    makeAction("showpivot", "Показывать точку привязки", "", QKeySequence(), [this] { canvas_->setPivotVisible(actions_["showpivot"]->isChecked()); }, true);
+    makeAction("flipx", "Отразить слой по горизонтали (все кадры)", "", QKeySequence(), [this] { doFlip(true, true); });
+    makeAction("flipy", "Отразить слой по вертикали (все кадры)", "", QKeySequence(), [this] { doFlip(false, true); });
+    makeAction("flipx1", "Отразить слой по горизонтали (текущий кадр)", "", QKeySequence(), [this] { doFlip(true, false); });
     makeAction("quit", "Выход", "", K("Ctrl+Q"), [this] { close(); });
 
     makeAction("clear", "Очистить слой / выделение", "trash", K::Delete, [this] { if (requireDocument()) edit::clearLayer(*doc_, ctx_.selection()); });
@@ -192,8 +201,9 @@ void MainWindow::buildMenus() {
     file->addSeparator();
     file->addAction(actions_["import"]);
     file->addAction(actions_["importpaper"]);
+    file->addAction(actions_["importsheet"]);
     auto* exp = file->addMenu(icon("export"), "Экспорт");
-    for (auto id : {"exportimg", "exportgif", "exportseq", "exportmp4", "exportsheet"}) exp->addAction(actions_[id]);
+    for (auto id : {"exportimg", "exportgif", "exportseq", "exportmp4", "exportsheet", "gameexport"}) exp->addAction(actions_[id]);
     connect(exp, &QMenu::aboutToShow, this, [this] {
         const bool ff = !exporter::findFfmpeg().isEmpty();
         actions_["exportmp4"]->setEnabled(ff);
@@ -219,7 +229,7 @@ void MainWindow::buildMenus() {
     view->addSeparator();
     for (auto id : {"rotl", "rotr", "rot0"}) view->addAction(actions_[id]);
     view->addSeparator();
-    for (auto id : {"grid", "gridsize", "pixelgrid", "border"}) view->addAction(actions_[id]);
+    for (auto id : {"grid", "gridsize", "pixelgrid", "border", "showpivot"}) view->addAction(actions_[id]);
     view->addSeparator();
     auto* panels = view->addMenu("Панели");
     for (QDockWidget* d : findChildren<QDockWidget*>()) panels->addAction(d->toggleViewAction());
@@ -227,6 +237,8 @@ void MainWindow::buildMenus() {
 
     auto* layer = mb->addMenu("&Слой");
     for (auto id : {"newlayer", "duplayer", "dellayer", "renamelayer", "layerup", "layerdown"}) layer->addAction(actions_[id]);
+    layer->addSeparator();
+    for (auto id : {"flipx", "flipy", "flipx1"}) layer->addAction(actions_[id]);
 
     auto* flt = mb->addMenu("Ф&ильтры");
     int idx = 0;
@@ -241,6 +253,8 @@ void MainWindow::buildMenus() {
     for (auto id : {"play", "stop", "prevframe", "nextframe"}) anim->addAction(actions_[id]);
     anim->addSeparator();
     for (auto id : {"addframe", "dupframe", "delframe", "frameleft", "frameright"}) anim->addAction(actions_[id]);
+    anim->addSeparator();
+    for (auto id : {"clips", "pivot", "importsheet", "gameexport"}) anim->addAction(actions_[id]);
 
     auto* pix = mb->addMenu("&Пиксель-арт");
     pix->addAction(actions_["pixelgrid"]);
@@ -300,7 +314,7 @@ void MainWindow::buildDocks() {
     tabifyDockWidget(dCol, dPre);
     tabifyDockWidget(dPre, dKey);
     dCol->raise();
-    resizeDocks({dOpt, dCol, dLay}, {200, 260, 260}, Qt::Vertical);
+    resizeDocks({dOpt, dCol, dLay}, {170, 220, 400}, Qt::Vertical);
     resizeDocks({dOpt}, {300}, Qt::Horizontal);
 }
 
@@ -412,9 +426,21 @@ void MainWindow::setDocument(std::unique_ptr<Document> d, const QString& path, b
     canvas_->zoomFit();
 }
 
-void MainWindow::newDocument(int w, int h, int fps, bool white) {
+void MainWindow::newDocument(int w, int h, int fps, bool white, bool characterLayers) {
     auto d = std::make_unique<Document>(w, h);
     d->setFps(fps);
+    if (characterLayers) {
+        // заготовка персонажа: база снизу, контур сверху; текущий слой — база
+        const int base = d->currentLayerId();
+        d->setLayerInfo([&] { LayerInfo l = *d->layerById(base); l.name = QStringLiteral("Тело"); return l; }());
+        int idx = 1;
+        for (const char* nm : {"Тень", "Одежда", "Контур"}) {
+            LayerInfo l; l.id = d->allocateLayerId(); l.name = QString::fromUtf8(nm);
+            if (idx == 1) l.blend = BlendMode::Multiply;
+            d->insertLayer(idx++, l);
+        }
+        d->setCurrentLayerId(base);
+    }
     if (white) d->celRef(0, d->currentLayerId()).fill(Qt::white);
     setDocument(std::move(d), QString(), false);
 }
@@ -433,7 +459,7 @@ void MainWindow::doNew() {
     if (!maybeSave()) return;
     NewDocumentDialog dlg(this);
     if (dlg.exec() != QDialog::Accepted) return;
-    newDocument(dlg.docWidth(), dlg.docHeight(), dlg.fps(), dlg.whiteBackground());
+    newDocument(dlg.docWidth(), dlg.docHeight(), dlg.fps(), dlg.whiteBackground(), dlg.characterLayers());
 }
 
 void MainWindow::doOpen() {
@@ -619,6 +645,58 @@ void MainWindow::doExportSpriteSheet() {
     const int cols = dlg.columns(), pad = dlg.padding();
     runTask("Создание спрайт-листа…", [snap, p, cols, pad](const exporter::Progress&, QString* err) { return exporter::exportSpriteSheet(snap, p, cols, pad, err); },
             [this, p] { statusBar()->showMessage("Спрайт-лист и .json сохранены: " + QDir::toNativeSeparators(p), 5000); });
+}
+
+void MainWindow::doGameExport() {
+    if (!requireDocument()) return;
+    pb_.pause();
+    GameExportDialog dlg(doc_->data(), baseName(), this);
+    if (dlg.exec() != QDialog::Accepted) return;
+    const QString dir = QFileDialog::getExistingDirectory(this, "Папка для файлов игры", lastDir_.isEmpty() ? QDir::homePath() : lastDir_);
+    if (dir.isEmpty()) return;
+    lastDir_ = dir;
+    const DocData snap = doc_->snapshot();
+    const auto opt = dlg.options();
+    auto files = std::make_shared<QStringList>();
+    runTask("Экспорт для игры…", [snap, dir, opt, files](const exporter::Progress&, QString* err) { return gameexport::exportForGame(snap, dir, opt, err, files.get()); },
+            [this, dir, files] {
+                QStringList names; for (const QString& f : *files) names << QFileInfo(f).fileName();
+                statusBar()->showMessage("Готово: " + names.join(", ") + " → " + QDir::toNativeSeparators(dir), 9000); });
+}
+
+void MainWindow::doImportSheet() {
+    if (!requireDocument()) return;
+    const QString p = QFileDialog::getOpenFileName(this, "Спрайт-лист (картинка с кадрами в сетке)", lastDir_, imageFilter());
+    if (p.isEmpty()) return;
+    QString err;
+    const QImage img = exporter::importImage(p, &err);
+    if (img.isNull()) { QMessageBox::critical(this, "Импорт спрайт-листа", err); return; }
+    lastDir_ = QFileInfo(p).absolutePath();
+    SliceDialog dlg(img, this);
+    if (dlg.exec() != QDialog::Accepted) return;
+    const int n = edit::importSpriteSheet(*doc_, img, dlg.columns(), dlg.rows());
+    statusBar()->showMessage(n ? QStringLiteral("Добавлено кадров: %1 (кадры вставлены по центру холста текущего слоя)").arg(n) : QStringLiteral("Нарезка не удалась"), 7000);
+}
+
+void MainWindow::doClips() {
+    if (!requireDocument()) return;
+    ClipsDialog dlg(doc_.get(), this);
+    dlg.exec();
+}
+
+void MainWindow::doPivot() {
+    if (!requireDocument()) return;
+    PivotDialog dlg(doc_->data(), this);
+    if (dlg.exec() != QDialog::Accepted) return;
+    if (dlg.isDefault()) edit::setPivot(*doc_, -1, -1); else edit::setPivot(*doc_, dlg.pivot().x(), dlg.pivot().y());
+    actions_["showpivot"]->setChecked(true);
+    canvas_->setPivotVisible(true);
+}
+
+void MainWindow::doFlip(bool horizontal, bool allFrames) {
+    if (!requireDocument()) return;
+    if (!edit::flipLayer(*doc_, doc_->currentLayerId(), horizontal, allFrames))
+        statusBar()->showMessage("Нечего отражать: слой пустой, заблокирован или это группа", 4000);
 }
 
 // ---------------------------------------------------------------- edit helpers

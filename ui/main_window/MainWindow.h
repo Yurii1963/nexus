@@ -39,7 +39,7 @@ public:
     QAction* actionById(const QString& id) const { return actions_.value(id); }
     Tool* toolById(const QString& id) const;
     void selectTool(const QString& id);
-    void newDocument(int w, int h, int fps, bool whiteBackground);
+    void newDocument(int w, int h, int fps, bool whiteBackground, bool characterLayers = false);
     bool openPath(const QString& path);          // .nexus или изображение
     void saveToPath(const QString& path);
     bool isModified() const;
@@ -79,6 +79,11 @@ private:
     bool doSaveAs();
     void doImport();
     void doImportPaper();
+    void doGameExport();
+    void doImportSheet();
+    void doClips();
+    void doPivot();
+    void doFlip(bool horizontal, bool allFrames);
     void doExportImage();
     void doExportGif();
     void doExportPngSequence();

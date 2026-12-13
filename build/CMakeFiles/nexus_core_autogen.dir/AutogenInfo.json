@@ -309,6 +309,12 @@
 			null
 		],
 		[
+			"/home/claude/nexus/modules/game_export/GameExport.h",
+			"Mu",
+			"BNBMEEO7KP/moc_GameExport.cpp",
+			null
+		],
+		[
 			"/home/claude/nexus/modules/import_export/Exporter.h",
 			"Mu",
 			"7TPHR2KVJN/moc_Exporter.cpp",
@@ -451,6 +457,7 @@
 		[ "/home/claude/nexus/modules/drawing/DrawingTools.cpp", "Mu", null ],
 		[ "/home/claude/nexus/modules/drawing/FloodFill.cpp", "Mu", null ],
 		[ "/home/claude/nexus/modules/filters/Filters.cpp", "Mu", null ],
+		[ "/home/claude/nexus/modules/game_export/GameExport.cpp", "Mu", null ],
 		[ "/home/claude/nexus/modules/import_export/Exporter.cpp", "Mu", null ],
 		[ "/home/claude/nexus/modules/import_export/GifWriter.cpp", "Mu", null ],
 		[ "/home/claude/nexus/modules/paper/PaperImport.cpp", "Mu", null ],

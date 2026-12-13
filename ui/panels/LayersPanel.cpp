@@ -77,6 +77,7 @@ LayersPanel::LayersPanel(EditorContext& ctx, QWidget* parent) : QWidget(parent),
     list_ = new QListWidget;
     list_->setSelectionMode(QAbstractItemView::SingleSelection);
     list_->setUniformItemSizes(true);
+    list_->setMinimumHeight(190);
     v->addWidget(list_, 1);
 
     auto* bar = new QHBoxLayout;

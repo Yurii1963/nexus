@@ -28,6 +28,7 @@ public:
     int gridStep() const { return gridStep_; }
     void setPixelGridVisible(bool v) { pixelGrid_ = v; update(); }
     bool pixelGridVisible() const { return pixelGrid_; }
+    void setPivotVisible(bool on) { pivot_ = on; update(); }
     void setBorderVisible(bool v) { border_ = v; update(); }
     bool borderVisible() const { return border_; }
     void setOnionSkin(bool on, int before, int after);
@@ -91,7 +92,8 @@ private:
     Qt::MouseButton toolButton_ = Qt::NoButton;
     QPointF lastMouse_, mousePos_;
     bool mouseInside_ = false;
-    QMetaObject::Connection cCel_, cLayers_, cProps_, cFrame_, cFrames_, cStack_, cKeys_;
+    bool pivot_ = false;
+    QMetaObject::Connection cCel_, cLayers_, cProps_, cFrame_, cFrames_, cStack_, cKeys_, cPivot_;
 };
 
 }  // namespace nexus::ui

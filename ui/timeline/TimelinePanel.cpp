@@ -174,7 +174,7 @@ void TimelinePanel::refreshThumbs() {
         const QImage s = img.scaled(72, 54, Qt::KeepAspectRatio, Qt::FastTransformation);
         p.drawImage((72 - s.width()) / 2, (54 - s.height()) / 2, s);
         list_->item(i)->setIcon(QIcon(pm));
-        list_->item(i)->setText(QStringLiteral("%1  ·  %2 т.").arg(i + 1).arg(d->frame(i).duration));
+        list_->item(i)->setText((d->frame(i).clip.isEmpty() ? QStringLiteral("%1  ·  %2 т.").arg(i + 1).arg(d->frame(i).duration) : QStringLiteral("%1  ·  %2 т.\n▸ %3").arg(i + 1).arg(d->frame(i).duration).arg(d->frame(i).clip)));
     }
 }
 
@@ -186,7 +186,7 @@ void TimelinePanel::syncControls() {
         duration_->setValue(d->frame(d->currentFrame()).duration);
         if (list_->currentRow() != d->currentFrame()) list_->setCurrentRow(d->currentFrame());
         for (int i = 0; i < list_->count() && i < d->frameCount(); ++i)
-            list_->item(i)->setText(QStringLiteral("%1  ·  %2 т.").arg(i + 1).arg(d->frame(i).duration));
+            list_->item(i)->setText((d->frame(i).clip.isEmpty() ? QStringLiteral("%1  ·  %2 т.").arg(i + 1).arg(d->frame(i).duration) : QStringLiteral("%1  ·  %2 т.\n▸ %3").arg(i + 1).arg(d->frame(i).duration).arg(d->frame(i).clip)));
         int total = 0;
         for (int i = 0; i < d->frameCount(); ++i) total += d->frame(i).duration;
         info_->setText(QStringLiteral("Кадр %1 / %2  ·  %3 с").arg(d->currentFrame() + 1).arg(d->frameCount()).arg(double(total) / d->fps(), 0, 'f', 2));

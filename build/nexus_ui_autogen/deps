@@ -14,12 +14,15 @@ nexus_ui_autogen/timestamp: \
 	/home/claude/nexus/core/plugin_system/ModuleManager.h \
 	/home/claude/nexus/modules/animation/Playback.h \
 	/home/claude/nexus/modules/filters/Filters.h \
+	/home/claude/nexus/modules/game_export/GameExport.h \
 	/home/claude/nexus/modules/import_export/Exporter.h \
 	/home/claude/nexus/modules/paper/PaperImport.h \
 	/home/claude/nexus/ui/canvas/CanvasWidget.cpp \
 	/home/claude/nexus/ui/canvas/CanvasWidget.h \
 	/home/claude/nexus/ui/dialogs/Dialogs.cpp \
 	/home/claude/nexus/ui/dialogs/Dialogs.h \
+	/home/claude/nexus/ui/dialogs/GameDialogs.cpp \
+	/home/claude/nexus/ui/dialogs/GameDialogs.h \
 	/home/claude/nexus/ui/dialogs/PaperImportDialog.cpp \
 	/home/claude/nexus/ui/dialogs/PaperImportDialog.h \
 	/home/claude/nexus/ui/dialogs/TextDialog.cpp \
@@ -514,6 +517,7 @@ nexus_ui_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSlider \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QSpinBox \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTabBar \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QTableWidget \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QToolButton \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/QWidget \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qabstractbutton.h \
@@ -546,6 +550,8 @@ nexus_ui_autogen/timestamp: \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qstyle.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qstyleoption.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtabbar.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtableview.h \
+	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtablewidget.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtabwidget.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtextedit.h \
 	/usr/include/x86_64-linux-gnu/qt6/QtWidgets/qtoolbutton.h \

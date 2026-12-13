@@ -47,7 +47,7 @@ void CanvasWidget::setTool(Tool* t) {
 }
 
 void CanvasWidget::onDocumentChanged() {
-    for (auto* c : {&cCel_, &cLayers_, &cProps_, &cFrame_, &cFrames_, &cStack_, &cKeys_}) disconnect(*c);
+    for (auto* c : {&cCel_, &cLayers_, &cProps_, &cFrame_, &cFrames_, &cStack_, &cKeys_, &cPivot_}) disconnect(*c);
     Document* d = ctx_.document();
     if (d) {
         view_.setImageSize(d->size());
@@ -56,6 +56,7 @@ void CanvasWidget::onDocumentChanged() {
         cProps_ = connect(d, &Document::layerPropertiesChanged, this, [this] { invalidateAll(); });
         cFrame_ = connect(d, &Document::currentFrameChanged, this, [this] { invalidateAll(); });
         cFrames_ = connect(d, &Document::framesChanged, this, [this] { invalidateAll(); });
+        cPivot_ = connect(d, &Document::pivotChanged, this, [this] { update(); });
         cKeys_ = connect(d, &Document::keysChanged, this, [this] { invalidateAll(); });
         lastUndoIndex_ = d->undoStack()->index();
         cStack_ = connect(d->undoStack(), &QUndoStack::indexChanged, this, [this](int i) {
@@ -201,6 +202,17 @@ void CanvasWidget::paintEvent(QPaintEvent* ev) {
         p.drawPath(path);
     }
 
+    if (pivot_ && ctx_.document()) {
+        const QPointF c = view_.toView(ctx_.document()->data().effectivePivot());
+        p.save();
+        p.setRenderHint(QPainter::Antialiasing, true);
+        p.setPen(QPen(QColor(0, 0, 0, 200), 3));
+        p.drawLine(c + QPointF(-10, 0), c + QPointF(10, 0)); p.drawLine(c + QPointF(0, -10), c + QPointF(0, 10));
+        p.setPen(QPen(QColor(255, 80, 200), 1.5));
+        p.drawLine(c + QPointF(-10, 0), c + QPointF(10, 0)); p.drawLine(c + QPointF(0, -10), c + QPointF(0, 10));
+        p.setBrush(Qt::NoBrush); p.drawEllipse(c, 5, 5);
+        p.restore();
+    }
     if (tool_) tool_->paintOverlay(p, view_);
 
     if (tool_ && tool_->showsBrushCursor() && mouseInside_ && !panning_ && inputEnabled_) {

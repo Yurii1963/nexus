@@ -109,6 +109,12 @@
 },
 {
   "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/game_export/GameExport.cpp.o -c /home/claude/nexus/modules/game_export/GameExport.cpp",
+  "file": "/home/claude/nexus/modules/game_export/GameExport.cpp",
+  "output": "CMakeFiles/nexus_core.dir/modules/game_export/GameExport.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
   "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -I/home/claude/nexus/build/nexus_core_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_core.dir/modules/import_export/Exporter.cpp.o -c /home/claude/nexus/modules/import_export/Exporter.cpp",
   "file": "/home/claude/nexus/modules/import_export/Exporter.cpp",
   "output": "CMakeFiles/nexus_core.dir/modules/import_export/Exporter.cpp.o"
@@ -184,6 +190,12 @@
   "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/ui/dialogs/Dialogs.cpp.o -c /home/claude/nexus/ui/dialogs/Dialogs.cpp",
   "file": "/home/claude/nexus/ui/dialogs/Dialogs.cpp",
   "output": "CMakeFiles/nexus_ui.dir/ui/dialogs/Dialogs.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/claude/nexus/build/nexus_ui_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtWidgets -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o CMakeFiles/nexus_ui.dir/ui/dialogs/GameDialogs.cpp.o -c /home/claude/nexus/ui/dialogs/GameDialogs.cpp",
+  "file": "/home/claude/nexus/ui/dialogs/GameDialogs.cpp",
+  "output": "CMakeFiles/nexus_ui.dir/ui/dialogs/GameDialogs.cpp.o"
 },
 {
   "directory": "/home/claude/nexus/build",
@@ -376,6 +388,18 @@
   "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_layers_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_layers.dir/tst_layers.cpp.o -c /home/claude/nexus/tests/tst_layers.cpp",
   "file": "/home/claude/nexus/tests/tst_layers.cpp",
   "output": "tests/CMakeFiles/tst_layers.dir/tst_layers.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_game_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_game.dir/tst_game_autogen/mocs_compilation.cpp.o -c /home/claude/nexus/build/tests/tst_game_autogen/mocs_compilation.cpp",
+  "file": "/home/claude/nexus/build/tests/tst_game_autogen/mocs_compilation.cpp",
+  "output": "tests/CMakeFiles/tst_game.dir/tst_game_autogen/mocs_compilation.cpp.o"
+},
+{
+  "directory": "/home/claude/nexus/build",
+  "command": "/usr/bin/c++ -DNEXUS_VERSION=\\\"1.0.0\\\" -DQT_CONCURRENT_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_TESTCASE_BUILDDIR=\\\"/home/claude/nexus/build/tests\\\" -DQT_TESTCASE_SOURCEDIR=\\\"/home/claude/nexus/tests\\\" -DQT_TESTLIB_LIB -I/home/claude/nexus/build/tests/tst_game_autogen/include -I/home/claude/nexus -isystem /usr/include/x86_64-linux-gnu/qt6/QtCore -isystem /usr/include/x86_64-linux-gnu/qt6 -isystem /usr/lib/x86_64-linux-gnu/qt6/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt6/QtGui -isystem /usr/include/x86_64-linux-gnu/qt6/QtConcurrent -isystem /usr/include/x86_64-linux-gnu/qt6/QtTest -g -std=c++20 -Wall -Wextra -Wno-unused-parameter -fPIC -o tests/CMakeFiles/tst_game.dir/tst_game.cpp.o -c /home/claude/nexus/tests/tst_game.cpp",
+  "file": "/home/claude/nexus/tests/tst_game.cpp",
+  "output": "tests/CMakeFiles/tst_game.dir/tst_game.cpp.o"
 },
 {
   "directory": "/home/claude/nexus/build",

@@ -18,6 +18,9 @@ struct DocData {
     int nextLayerId = 1;
     int currentFrame = 0;
     int currentLayerId = 0;
+    double pivotX = -1, pivotY = -1;   ///< точка привязки спрайта (px); < 0 — по умолчанию: низ по центру
+
+    QPointF effectivePivot() const { return QPointF(pivotX >= 0 ? pivotX : width / 2.0, pivotY >= 0 ? pivotY : double(height)); }
 };
 
 class Document : public QObject {
@@ -74,6 +77,8 @@ public:
     void moveFrame(int from, int to);
     void setFrameDuration(int index, int ticks);
     void setFps(int fps);
+    void setFrameClip(int index, const QString& clip, bool loop);
+    void setPivot(double x, double y);
     /// Поставить (k != nullptr) или убрать ключ анимации слоя на кадре.
     void setKey(int frame, int layerId, const Keyframe* k);
     void setKeys(int layerId, const QVector<QPair<bool, Keyframe>>& perFrame);
@@ -87,6 +92,7 @@ signals:
     void currentLayerChanged(int layerId);
     void editTargetChanged();
     void keysChanged();
+    void pivotChanged();
     void fpsChanged(int fps);
 
 private:

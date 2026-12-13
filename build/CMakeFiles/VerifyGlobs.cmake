@@ -51,6 +51,7 @@ set(OLD_GLOB
   "/home/claude/nexus/modules/drawing/DrawingTools.cpp"
   "/home/claude/nexus/modules/drawing/FloodFill.cpp"
   "/home/claude/nexus/modules/filters/Filters.cpp"
+  "/home/claude/nexus/modules/game_export/GameExport.cpp"
   "/home/claude/nexus/modules/import_export/Exporter.cpp"
   "/home/claude/nexus/modules/import_export/GifWriter.cpp"
   "/home/claude/nexus/modules/paper/PaperImport.cpp"
@@ -76,6 +77,7 @@ set(OLD_GLOB
   "/home/claude/nexus/modules/drawing/DrawingTools.h"
   "/home/claude/nexus/modules/drawing/FloodFill.h"
   "/home/claude/nexus/modules/filters/Filters.h"
+  "/home/claude/nexus/modules/game_export/GameExport.h"
   "/home/claude/nexus/modules/import_export/Exporter.h"
   "/home/claude/nexus/modules/import_export/GifWriter.h"
   "/home/claude/nexus/modules/paper/PaperImport.h"
@@ -97,6 +99,7 @@ file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/claude/nexus/ui/*.cpp")
 set(OLD_GLOB
   "/home/claude/nexus/ui/canvas/CanvasWidget.cpp"
   "/home/claude/nexus/ui/dialogs/Dialogs.cpp"
+  "/home/claude/nexus/ui/dialogs/GameDialogs.cpp"
   "/home/claude/nexus/ui/dialogs/PaperImportDialog.cpp"
   "/home/claude/nexus/ui/dialogs/TextDialog.cpp"
   "/home/claude/nexus/ui/main_window/MainWindow.cpp"
@@ -119,6 +122,7 @@ file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "/home/claude/nexus/ui/*.h")
 set(OLD_GLOB
   "/home/claude/nexus/ui/canvas/CanvasWidget.h"
   "/home/claude/nexus/ui/dialogs/Dialogs.h"
+  "/home/claude/nexus/ui/dialogs/GameDialogs.h"
   "/home/claude/nexus/ui/dialogs/PaperImportDialog.h"
   "/home/claude/nexus/ui/dialogs/TextDialog.h"
   "/home/claude/nexus/ui/main_window/MainWindow.h"

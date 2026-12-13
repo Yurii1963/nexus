@@ -38,6 +38,8 @@ nexus_core_autogen/timestamp: \
 	/home/claude/nexus/modules/drawing/FloodFill.h \
 	/home/claude/nexus/modules/filters/Filters.cpp \
 	/home/claude/nexus/modules/filters/Filters.h \
+	/home/claude/nexus/modules/game_export/GameExport.cpp \
+	/home/claude/nexus/modules/game_export/GameExport.h \
 	/home/claude/nexus/modules/import_export/Exporter.cpp \
 	/home/claude/nexus/modules/import_export/Exporter.h \
 	/home/claude/nexus/modules/import_export/GifWriter.cpp \

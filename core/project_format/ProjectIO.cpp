@@ -78,6 +78,7 @@ bool save(const QString& path, const DocData& d, QString* error) {
         }
         QJsonObject fo;
         fo["duration"] = f.duration;
+        if (!f.clip.isEmpty()) { fo["clip"] = f.clip; fo["clipLoop"] = f.clipLoop; }
         fo["cels"] = cels;
         QJsonArray keys;
         for (const LayerInfo& L : d.layers) {
@@ -115,6 +116,8 @@ bool save(const QString& path, const DocData& d, QString* error) {
     root["nextLayerId"] = d.nextLayerId;
     root["currentFrame"] = d.currentFrame;
     root["currentLayer"] = d.currentLayerId;
+    if (d.pivotX >= 0) root["pivotX"] = d.pivotX;
+    if (d.pivotY >= 0) root["pivotY"] = d.pivotY;
     root["layers"] = layers;
     root["frames"] = frames;
     root["blobBytes"] = double(blobs.size());
@@ -171,6 +174,8 @@ std::unique_ptr<Document> load(const QString& path, LoadReport* reportOut, QStri
     d.nextLayerId = qMax(1, root["nextLayerId"].toInt(1));
     d.currentFrame = root["currentFrame"].toInt();
     d.currentLayerId = root["currentLayer"].toInt();
+    d.pivotX = root["pivotX"].toDouble(-1);
+    d.pivotY = root["pivotY"].toDouble(-1);
 
     const QJsonArray layers = root["layers"].toArray();
     if (layers.isEmpty() || layers.size() > 1000) return fail(QStringLiteral("Файл проекта повреждён: некорректный список слоёв."));
@@ -220,6 +225,8 @@ std::unique_ptr<Document> load(const QString& path, LoadReport* reportOut, QStri
         const QJsonObject fo = fv.toObject();
         Frame fr;
         fr.duration = qBound(1, fo["duration"].toInt(1), 1000);
+        fr.clip = fo["clip"].toString();
+        fr.clipLoop = fo["clipLoop"].toBool(true);
         for (const QJsonValue& cv : fo["cels"].toArray()) {
             const QJsonObject co = cv.toObject();
             const int lid = co["layer"].toInt(-1);

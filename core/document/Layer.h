@@ -61,6 +61,8 @@ Keyframe evaluateKeys(const QMap<int, Keyframe>& keys, int frame);
 struct Frame {
     int duration = 1;
     QHash<int, QImage> cels;  // layerId -> ARGB32_Premultiplied; ключ -layerId — маска слоя
+    QString clip;               // имя клипа анимации (idle, run…); соседние кадры с одним именем образуют клип
+    bool clipLoop = true;       // клип зациклен
     QHash<int, Keyframe> keys;  // layerId -> ключ анимации на этом кадре (ключ «едет» вместе с кадром)
 };
 

@@ -368,6 +368,106 @@ void setFps(Document& doc, int fps) {
         [d, old] { d->setFps(old); }));
 }
 
+void setClip(Document& doc, int from, int to, const QString& name, bool loop) {
+    from = qBound(0, from, doc.frameCount() - 1);
+    to = qBound(from, to, doc.frameCount() - 1);
+    struct Old { QString clip; bool loop; };
+    auto olds = std::make_shared<QVector<Old>>();
+    for (int i = from; i <= to; ++i) olds->append({doc.frame(i).clip, doc.frame(i).clipLoop});
+    Document* d = &doc;
+    const QString n = name.trimmed();
+    doc.undoStack()->push(new FnCommand(
+        n.isEmpty() ? QStringLiteral("Снять клип") : QStringLiteral("Клип «%1»").arg(n),
+        [d, from, to, n, loop] { for (int i = from; i <= to; ++i) d->setFrameClip(i, n, loop); },
+        [d, from, olds] { for (int i = 0; i < olds->size(); ++i) d->setFrameClip(from + i, olds->at(i).clip, olds->at(i).loop); }));
+}
+
+void setPivot(Document& doc, double x, double y) {
+    const double ox = doc.data().pivotX, oy = doc.data().pivotY;
+    if (qFuzzyCompare(ox + 2, x + 2) && qFuzzyCompare(oy + 2, y + 2)) return;
+    Document* d = &doc;
+    doc.undoStack()->push(new FnCommand(
+        QStringLiteral("Точка привязки"),
+        [d, x, y] { d->setPivot(x, y); },
+        [d, ox, oy] { d->setPivot(ox, oy); }));
+}
+
+bool flipLayer(Document& doc, int layerId, bool horizontal, bool allFrames) {
+    const LayerInfo* L = doc.layerById(layerId);
+    if (!L || L->isGroup || L->locked) return false;
+    const int first = allFrames ? 0 : doc.currentFrame(), last = allFrames ? doc.frameCount() - 1 : doc.currentFrame();
+    bool any = false;
+    doc.undoStack()->beginMacro(horizontal ? QStringLiteral("Отразить слой по горизонтали") : QStringLiteral("Отразить слой по вертикали"));
+    for (int f = first; f <= last; ++f) {
+        const QImage src = doc.cel(f, layerId);
+        if (src.isNull()) continue;
+        CelEdit ed;
+        if (!ed.begin(&doc, f, layerId)) continue;
+        ed.image() = src.mirrored(horizontal, !horizontal);
+        ed.touch(doc.rect());
+        any |= ed.commit(QStringLiteral("Отразить"));
+    }
+    doc.undoStack()->endMacro();
+    if (!any) doc.undoStack()->undo();   // ничего не изменилось — пустая макрокоманда не нужна
+    return any;
+}
+
+int importSpriteSheet(Document& doc, const QImage& sheet, int columns, int rows, bool replaceEmptyFirst) {
+    if (sheet.isNull() || columns < 1 || rows < 1) return 0;
+    const int cw = sheet.width() / columns, ch = sheet.height() / rows;
+    if (cw < 1 || ch < 1) return 0;
+    const int layerId = doc.currentLayerId();
+    const LayerInfo* L = doc.layerById(layerId);
+    if (!L || L->isGroup) return 0;
+    const QImage src = sheet.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+    // каждый кадр листа кладём по центру холста (если больше холста — уменьшаем с сохранением пропорций)
+    QVector<QImage> cels;
+    for (int r = 0; r < rows; ++r)
+        for (int c = 0; c < columns; ++c) {
+            QImage cel(doc.size(), QImage::Format_ARGB32_Premultiplied);
+            cel.fill(Qt::transparent);
+            QImage piece = src.copy(c * cw, r * ch, cw, ch);
+            if (piece.width() > doc.width() || piece.height() > doc.height()) piece = piece.scaled(doc.size(), Qt::KeepAspectRatio, Qt::FastTransformation);
+            QPainter p(&cel);
+            p.drawImage((doc.width() - piece.width()) / 2, (doc.height() - piece.height()) / 2, piece);
+            cels.append(cel);
+        }
+    const bool replaceFirst = replaceEmptyFirst && doc.frameCount() == 1 && [&] {
+        for (auto it = doc.frame(0).cels.constBegin(); it != doc.frame(0).cels.constEnd(); ++it) {
+            const QImage& im = it.value();
+            if (im.isNull()) continue;
+            for (int y = 0; y < im.height(); ++y) {
+                const QRgb* row = reinterpret_cast<const QRgb*>(im.constScanLine(y));
+                for (int x = 0; x < im.width(); ++x) if (qAlpha(row[x])) return false;
+            }
+        }
+        return true;
+    }();
+    const int firstNew = replaceFirst ? 0 : doc.frameCount();
+    const int prevFrame = doc.currentFrame();
+    const int duration = doc.frame(doc.currentFrame()).duration;
+    Document* d = &doc;
+    auto oldFirst = std::make_shared<Frame>(doc.frame(0));
+    doc.undoStack()->push(new FnCommand(
+        QStringLiteral("Импорт спрайт-листа"),
+        [d, cels, layerId, replaceFirst, duration, firstNew] {
+            for (int i = 0; i < cels.size(); ++i) {
+                if (replaceFirst && i == 0) { d->setCel(0, layerId, cels[0]); continue; }
+                Frame f; f.duration = duration; f.cels.insert(layerId, cels[i]);
+                d->insertFrame(firstNew + i, f);
+            }
+            d->setCurrentFrame(firstNew);
+        },
+        [d, cels, replaceFirst, oldFirst, firstNew, prevFrame] {
+            for (int i = cels.size() - 1; i >= 0; --i) {
+                if (replaceFirst && i == 0) { d->insertFrame(1, *oldFirst); d->takeFrame(0); continue; }   // сначала вставляем, потом убираем — документ не бывает пустым
+                d->takeFrame(firstNew + i);
+            }
+            d->setCurrentFrame(qMin(prevFrame, d->frameCount() - 1));
+        }));
+    return cels.size();
+}
+
 void clearLayer(Document& doc, const QPainterPath& selection) {
     const int layerId = doc.paintTargetId();
     const int frame = doc.currentFrame();

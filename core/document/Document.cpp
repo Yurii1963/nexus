@@ -194,4 +194,16 @@ void Document::setKeys(int layerId, const QVector<QPair<bool, Keyframe>>& perFra
     emit keysChanged();
 }
 
+void Document::setFrameClip(int index, const QString& clip, bool loop) {
+    if (index < 0 || index >= d_.frames.size()) return;
+    d_.frames[index].clip = clip;
+    d_.frames[index].clipLoop = loop;
+    emit framesChanged();
+}
+
+void Document::setPivot(double x, double y) {
+    d_.pivotX = x; d_.pivotY = y;
+    emit pivotChanged();
+}
+
 }  // namespace nexus
