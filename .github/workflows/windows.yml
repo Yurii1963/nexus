@@ -11,18 +11,25 @@ jobs:
         with:
           python-version: '3.12'
       - uses: ilammy/msvc-dev-cmd@v1
-      - uses: jurplel/install-qt-action@v4
-        with:
-          version: '6.7.3'
-          arch: win64_msvc2022_64
-          cache: true
+      - name: Install Qt
+        shell: bash
+        run: |
+          python --version
+          python -m pip install aqtinstall 2>&1 | tail -3
+          if ! python -m aqt install-qt windows desktop 6.7.3 win64_msvc2019_64 -O C:/Qt > qt.log 2>&1; then
+            python - <<'PY'
+          import re
+          t=open('qt.log',encoding='utf-8',errors='replace').read()[-1500:]
+          print('::error::'+t.replace('%','%25').replace('\r','').replace('\n','%0A'))
+          PY
+            exit 1
+          fi
+          echo "NEXUS_QT_DIR=C:\\Qt\\6.7.3\\msvc2019_64" >> $GITHUB_ENV
       - name: Ninja
         run: choco install ninja -y
       - name: Build, test, package
         shell: cmd
-        run: |
-          set NEXUS_QT_DIR=%QT_ROOT_DIR%
-          call packaging\windows\build_release.bat
+        run: call packaging\windows\build_release.bat
       - uses: actions/upload-artifact@v4
         with:
           name: NexusStudio-Windows
