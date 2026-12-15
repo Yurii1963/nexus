@@ -28,10 +28,12 @@ public:
     bool has(const std::string& id) const { return scripts_.count(id) > 0; }
     bool start(const std::string& id);
     bool active() const { return active_; }
+    void skip() { active_ = false; }                                   // оборвать диалог (для отладки)
     /// accept — нажали «дальше», up/down — выбор варианта. Возвращает команду (например "end"), если диалог её выполнил.
     std::string update(float dt, bool accept, bool up, bool down);
     void draw(Image& frame) const;
     std::function<void(const Character&)> onBlip;                     // «голосовой звук» на каждую букву
+    std::function<void(const std::string&, int)> onLine;              // началась реплика (имя диалога, номер реплики) — сюда подключается озвучка
     std::function<void(const std::string&)> onFinished;               // диалог закончился (передаётся его имя)
     const std::string& currentId() const { return id_; }
 

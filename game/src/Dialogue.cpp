@@ -59,7 +59,12 @@ bool DialogueBox::start(const std::string& id) {
 void DialogueBox::showItem() {
     shown_ = 0; choice_ = 0; blipTimer_ = 0;
     text_.clear();
-    if (pos_ < cur_.size() && !cur_[pos_].isChoice && cur_[pos_].command.empty()) text_ = decodeUtf8(cur_[pos_].line.text);
+    if (pos_ < cur_.size() && !cur_[pos_].isChoice && cur_[pos_].command.empty()) {
+        text_ = decodeUtf8(cur_[pos_].line.text);
+        int n = 0;                                            // номер реплики считаем только по репликам (без команд и выборов)
+        for (std::size_t i = 0; i < pos_; ++i) if (!cur_[i].isChoice && cur_[i].command.empty()) ++n;
+        if (onLine) onLine(id_, n + 1);
+    }
 }
 
 std::string DialogueBox::update(float dt, bool accept, bool up, bool down) {

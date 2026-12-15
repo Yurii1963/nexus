@@ -53,6 +53,8 @@ struct Boss {
     float dir = -1;
     bool active = false;            // начинает драться, когда герой входит на арену
     Vec2 home;
+    bool aux_ = false;
+    int count = 0;
 };
 
 }  // namespace game

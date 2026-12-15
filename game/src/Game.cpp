@@ -13,6 +13,11 @@ Game::Game(Assets& a, AudioMixer& m) : assets(a), mixer(m), dialogue(a) {
     const std::string d = assets.readText("dialogs/dialogs.txt", &ok);
     if (ok) dialogue.load(d); else std::fprintf(stderr, "Не найден файл диалогов assets/dialogs/dialogs.txt\n");
     dialogue.onBlip = [this](const Character& c) { mixer.play(AudioClip::tone(c.blip, 0.035f, Wave::Square, 0.07f), 1.f); };
+    // Озвучка: если есть файл voice/<диалог>_<номер реплики>.wav — он играет вместе с репликой.
+    dialogue.onLine = [this](const std::string& id, int n) {
+        auto c = assets.sound("voice/" + id + "_" + std::to_string(n) + ".wav");
+        if (c) { if (voiceHandle) mixer.stop(voiceHandle); voiceHandle = mixer.play(c, 1.0f); }
+    };
     dialogue.onFinished = [this](const std::string&) {
         if (state != State::Dialogue) return;
         state = State::Playing;
@@ -86,6 +91,17 @@ void Game::toTitle() {
 }
 
 // ======================================================================= уровень
+void Game::debugTeleport(int tileX) {
+    if (hero == kNullEntity) return;
+    Transform2D& t = *world.get<Transform2D>(hero);
+    t.pos.x = float(tileX * kTile + 8);
+    for (int y = 0; y < level.height(); ++y) if (level.solid(tileX, y)) { t.pos.y = float(y * kTile); break; }
+    world.get<Player>(hero)->respawn = t.pos;
+    dialogue.skip();
+    state = State::Playing;
+    updateCamera(0, true);
+}
+
 void Game::setupBackground() {
     bg_.clear();
     const std::string biome = state == State::Title ? "village" : level.biome;
@@ -102,6 +118,7 @@ bool Game::startLevel(int index) {
     if (!ok || !parseLevel(text, def, &err)) { std::fprintf(stderr, "Уровень %d: %s\n", index + 1, ok ? err.c_str() : "файл не найден"); return false; }
     level = def; levelIndex = index;
     spawnLevel();
+    state = State::Playing;
     setupBackground();
     sparksInLevel = 0;
     for (const auto& r : level.rows) for (char c : r) if (c == 'c') ++sparksInLevel;
@@ -282,7 +299,8 @@ void Game::update(float dt, const Input& in) {
 }
 
 void Game::onCommand(const std::string& cmd) {
-    if (cmd == "end") { state = State::Ending; endingT = 0; saveGame(); }
+    if (cmd == "end") { /* просто конец разговора */ }
+    else if (cmd == "ending") { state = State::Ending; endingT = 0; saveGame(); }
     else if (cmd == "choice light") { save.choice = 1; }
     else if (cmd == "choice silence") { save.choice = 2; }
     else if (cmd == "heal") { healHero(99); }

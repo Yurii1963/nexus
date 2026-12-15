@@ -36,6 +36,7 @@ public:
     void saveGame() const;
     bool hasSave() const;
     void toTitle();
+    void debugTeleport(int tileX);                // только для проверки уровней (--x)
     bool wantsQuit = false;
 
     // ---- всё, что есть в игре, лежит в открытых полях: так проще читать и проверять тестами
@@ -117,6 +118,7 @@ private:
     Vec2 camTopLeft_;
     std::vector<Entity> hitThisSwing_;
     Entity boss_ = kNullEntity;
+    int voiceHandle = 0;                         // играющая сейчас озвучка реплики
 };
 
 }  // namespace game

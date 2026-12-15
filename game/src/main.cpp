@@ -9,11 +9,12 @@ using namespace game;
 
 int main(int argc, char** argv) {
     std::string shot, assetDir, script;
-    int frames = 0, startLevel = -1;
+    int frames = 0, startLevel = -1, teleport = -1;
     for (int i = 1; i < argc; ++i) {
         if (!std::strcmp(argv[i], "--shot") && i + 1 < argc) shot = argv[++i];
         else if (!std::strcmp(argv[i], "--frames") && i + 1 < argc) frames = std::atoi(argv[++i]);
         else if (!std::strcmp(argv[i], "--level") && i + 1 < argc) startLevel = std::atoi(argv[++i]) - 1;
+        else if (!std::strcmp(argv[i], "--x") && i + 1 < argc) teleport = std::atoi(argv[++i]);   // для проверки: поставить героя в колонку (плитки)
         else if (!std::strcmp(argv[i], "--assets") && i + 1 < argc) assetDir = argv[++i];
         else if (!std::strcmp(argv[i], "--auto")) script = "auto";
     }
@@ -30,6 +31,7 @@ int main(int argc, char** argv) {
 
     Game game(assets, mixer);
     if (startLevel >= 0 && !game.startLevel(startLevel)) return 1;
+    if (teleport >= 0) game.debugTeleport(teleport);
 
     AppConfig cfg;
     cfg.title = "Маяк на краю туману"; cfg.width = kViewW; cfg.height = kViewH; cfg.windowScale = 2;

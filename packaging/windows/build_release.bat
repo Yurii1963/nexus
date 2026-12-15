@@ -29,6 +29,12 @@ mkdir "%OUT%\NexusEngine"
 if exist build-release\engine\nexus_demo2d.exe copy build-release\engine\nexus_demo2d.exe "%OUT%\NexusEngine\" >nul
 if exist build-release\engine\nexus_demo3d.exe copy build-release\engine\nexus_demo3d.exe "%OUT%\NexusEngine\" >nul
 copy engine\README.md "%OUT%\NexusEngine\README.md" >nul
+
+rem ---- Игра "Маяк на краю тумана" (папка Game: exe + assets + README)
+mkdir "%OUT%\Game"
+if exist build-release\game\nexus_adventure.exe copy build-release\game\nexus_adventure.exe "%OUT%\Game\" >nul
+xcopy /E /I /Y /Q game\assets "%OUT%\Game\assets" >nul
+copy game\README.md "%OUT%\Game\README.md" >nul
 if exist build-release\plugins\nexus_example_star.dll copy build-release\plugins\nexus_example_star.dll "%OUT%\plugins\" >nul
 "%NEXUS_QT_DIR%\bin\windeployqt.exe" --release --no-translations --no-system-d3d-compiler --no-opengl-sw "%OUT%\NexusStudio.exe" || exit /b 1
 copy README.md "%OUT%\" >nul & xcopy /e /i /y LICENSES "%OUT%\LICENSES" >nul
