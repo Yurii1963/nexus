@@ -19,7 +19,7 @@
 Только движок: `cmake -S engine -B build-engine && cmake --build build-engine && ctest --test-dir build-engine`.
 
 Демо (в Windows-сборке лежат в папке `NexusEngine` рядом с редактором):
-- `nexus_demo2d` — платформер: ←/→ или A/D, Пробел — прыжок. `--sheet файл.json` подставляет вашего героя из NEXUS Studio.
+- `nexus_demo2d` — платформер: ←/→ або A/D — біг і поворот, Пробіл — стрибок, **Z або X — удар мечем** по слизнях. Герой уже вбудований (клипи idle, run, jump, fall, attack). `--sheet файл.json` підставляє вашого героя з NEXUS Studio: назвіть клипи так само, і гра сама їх використає.
 - `nexus_demo3d` — W/A/S/D, Пробел, ←/→ — камера. `--obj модель.obj` добавляет вашу модель.
 - Обоим можно дать `--shot файл.png [--frames N]`: без окна прогнать игру и сохранить кадр.
 
