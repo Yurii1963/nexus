@@ -1,14 +1,14 @@
-tst_viewtransform 10 0.00177307
-tst_document 10 0.00409185
-tst_drawing 10 0.00283254
-tst_project 10 0.00264755
-tst_export 10 0.0589172
-tst_filters 10 0.00207228
-tst_paper 10 0.0404147
-tst_ui 10 0.0652638
-tst_plugin 10 0.0342305
-tst_layers 8 0.00350077
-tst_game 4 0.00638789
-tst_ai 3 0.00906744
-tst_engine 1 0.0110449
+tst_viewtransform 11 0.0243157
+tst_document 11 0.0236907
+tst_drawing 11 0.016528
+tst_project 11 0.00447906
+tst_export 11 0.0789096
+tst_filters 11 0.012962
+tst_paper 11 0.0432395
+tst_ui 11 0.116956
+tst_plugin 11 0.0931986
+tst_layers 9 0.0190627
+tst_game 5 0.0226346
+tst_ai 4 0.0297287
+tst_engine 2 0.00900101
 ---

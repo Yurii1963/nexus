@@ -1,0 +1,193 @@
+{
+ "generator": "NEXUS Studio demo hero (original)",
+ "image": "hero_sheet.png",
+ "sheetWidth": 480,
+ "sheetHeight": 32,
+ "cellWidth": 32,
+ "cellHeight": 32,
+ "fps": 12,
+ "scale": 1,
+ "pixelsPerUnit": 32,
+ "pivot": {
+  "x": 16,
+  "y": 29
+ },
+ "pivotNormalized": {
+  "x": 0.5,
+  "y": 0.09375
+ },
+ "frames": [
+  {
+   "index": 0,
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 320,
+   "clip": "idle"
+  },
+  {
+   "index": 1,
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 320,
+   "clip": "idle"
+  },
+  {
+   "index": 2,
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 320,
+   "clip": "idle"
+  },
+  {
+   "index": 3,
+   "x": 96,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 120,
+   "clip": "idle"
+  },
+  {
+   "index": 4,
+   "x": 128,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 90,
+   "clip": "run"
+  },
+  {
+   "index": 5,
+   "x": 160,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 90,
+   "clip": "run"
+  },
+  {
+   "index": 6,
+   "x": 192,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 90,
+   "clip": "run"
+  },
+  {
+   "index": 7,
+   "x": 224,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 90,
+   "clip": "run"
+  },
+  {
+   "index": 8,
+   "x": 256,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 90,
+   "clip": "run"
+  },
+  {
+   "index": 9,
+   "x": 288,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 90,
+   "clip": "run"
+  },
+  {
+   "index": 10,
+   "x": 320,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 100,
+   "clip": "jump"
+  },
+  {
+   "index": 11,
+   "x": 352,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 100,
+   "clip": "fall"
+  },
+  {
+   "index": 12,
+   "x": 384,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 70,
+   "clip": "attack"
+  },
+  {
+   "index": 13,
+   "x": 416,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 90,
+   "clip": "attack"
+  },
+  {
+   "index": 14,
+   "x": 448,
+   "y": 0,
+   "w": 32,
+   "h": 32,
+   "durationMs": 120,
+   "clip": "attack"
+  }
+ ],
+ "clips": [
+  {
+   "name": "idle",
+   "from": 0,
+   "to": 3,
+   "loop": true,
+   "durationMs": 1080
+  },
+  {
+   "name": "run",
+   "from": 4,
+   "to": 9,
+   "loop": true,
+   "durationMs": 540
+  },
+  {
+   "name": "jump",
+   "from": 10,
+   "to": 10,
+   "loop": false,
+   "durationMs": 100
+  },
+  {
+   "name": "fall",
+   "from": 11,
+   "to": 11,
+   "loop": false,
+   "durationMs": 100
+  },
+  {
+   "name": "attack",
+   "from": 12,
+   "to": 14,
+   "loop": false,
+   "durationMs": 280
+  }
+ ]
+}

@@ -684,7 +684,7 @@ build CMakeFiles/nexus_core_autogen | ${cmake_ninja_workdir}CMakeFiles/nexus_cor
 #############################################
 # Phony custom command for CMakeFiles/nexus_ui_autogen_timestamp_deps
 
-build CMakeFiles/nexus_ui_autogen_timestamp_deps | ${cmake_ninja_workdir}CMakeFiles/nexus_ui_autogen_timestamp_deps: phony /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2 /usr/lib/qt6/libexec/moc libnexus_core.a || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build CMakeFiles/nexus_ui_autogen_timestamp_deps | ${cmake_ninja_workdir}CMakeFiles/nexus_ui_autogen_timestamp_deps: phony libnexus_core.a /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Widgets.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -854,7 +854,7 @@ build plugins/example_star/nexus_example_star_autogen/timestamp plugins/example_
 #############################################
 # Phony custom command for plugins/example_star/CMakeFiles/nexus_example_star_autogen_timestamp_deps
 
-build plugins/example_star/CMakeFiles/nexus_example_star_autogen_timestamp_deps | ${cmake_ninja_workdir}plugins/example_star/CMakeFiles/nexus_example_star_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build plugins/example_star/CMakeFiles/nexus_example_star_autogen_timestamp_deps | ${cmake_ninja_workdir}plugins/example_star/CMakeFiles/nexus_example_star_autogen_timestamp_deps: phony libnexus_core.a /usr/lib/qt6/libexec/moc || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -1716,7 +1716,7 @@ build tests/tst_plugin_autogen/timestamp tests/tst_plugin_autogen/mocs_compilati
 #############################################
 # Phony custom command for tests/CMakeFiles/tst_viewtransform_autogen_timestamp_deps
 
-build tests/CMakeFiles/tst_viewtransform_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_viewtransform_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build tests/CMakeFiles/tst_viewtransform_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_viewtransform_autogen_timestamp_deps: phony libnexus_core.a /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -1728,7 +1728,7 @@ build tests/CMakeFiles/tst_viewtransform_autogen | ${cmake_ninja_workdir}tests/C
 #############################################
 # Phony custom command for tests/CMakeFiles/tst_document_autogen_timestamp_deps
 
-build tests/CMakeFiles/tst_document_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_document_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build tests/CMakeFiles/tst_document_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_document_autogen_timestamp_deps: phony libnexus_core.a /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -1740,7 +1740,7 @@ build tests/CMakeFiles/tst_document_autogen | ${cmake_ninja_workdir}tests/CMakeF
 #############################################
 # Phony custom command for tests/CMakeFiles/tst_drawing_autogen_timestamp_deps
 
-build tests/CMakeFiles/tst_drawing_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_drawing_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build tests/CMakeFiles/tst_drawing_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_drawing_autogen_timestamp_deps: phony libnexus_core.a /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -1752,7 +1752,7 @@ build tests/CMakeFiles/tst_drawing_autogen | ${cmake_ninja_workdir}tests/CMakeFi
 #############################################
 # Phony custom command for tests/CMakeFiles/tst_project_autogen_timestamp_deps
 
-build tests/CMakeFiles/tst_project_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_project_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build tests/CMakeFiles/tst_project_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_project_autogen_timestamp_deps: phony libnexus_core.a /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -1764,7 +1764,7 @@ build tests/CMakeFiles/tst_project_autogen | ${cmake_ninja_workdir}tests/CMakeFi
 #############################################
 # Phony custom command for tests/CMakeFiles/tst_export_autogen_timestamp_deps
 
-build tests/CMakeFiles/tst_export_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_export_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build tests/CMakeFiles/tst_export_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_export_autogen_timestamp_deps: phony libnexus_core.a /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -1776,7 +1776,7 @@ build tests/CMakeFiles/tst_export_autogen | ${cmake_ninja_workdir}tests/CMakeFil
 #############################################
 # Phony custom command for tests/CMakeFiles/tst_filters_autogen_timestamp_deps
 
-build tests/CMakeFiles/tst_filters_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_filters_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build tests/CMakeFiles/tst_filters_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_filters_autogen_timestamp_deps: phony libnexus_core.a /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -1788,7 +1788,7 @@ build tests/CMakeFiles/tst_filters_autogen | ${cmake_ninja_workdir}tests/CMakeFi
 #############################################
 # Phony custom command for tests/CMakeFiles/tst_paper_autogen_timestamp_deps
 
-build tests/CMakeFiles/tst_paper_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_paper_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build tests/CMakeFiles/tst_paper_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_paper_autogen_timestamp_deps: phony libnexus_core.a /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -1800,7 +1800,7 @@ build tests/CMakeFiles/tst_paper_autogen | ${cmake_ninja_workdir}tests/CMakeFile
 #############################################
 # Phony custom command for tests/CMakeFiles/tst_layers_autogen_timestamp_deps
 
-build tests/CMakeFiles/tst_layers_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_layers_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build tests/CMakeFiles/tst_layers_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_layers_autogen_timestamp_deps: phony libnexus_core.a /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -1812,7 +1812,7 @@ build tests/CMakeFiles/tst_layers_autogen | ${cmake_ninja_workdir}tests/CMakeFil
 #############################################
 # Phony custom command for tests/CMakeFiles/tst_game_autogen_timestamp_deps
 
-build tests/CMakeFiles/tst_game_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_game_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build tests/CMakeFiles/tst_game_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_game_autogen_timestamp_deps: phony libnexus_core.a /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -1824,7 +1824,7 @@ build tests/CMakeFiles/tst_game_autogen | ${cmake_ninja_workdir}tests/CMakeFiles
 #############################################
 # Phony custom command for tests/CMakeFiles/tst_ai_autogen_timestamp_deps
 
-build tests/CMakeFiles/tst_ai_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_ai_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build tests/CMakeFiles/tst_ai_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_ai_autogen_timestamp_deps: phony libnexus_core.a /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -1848,7 +1848,7 @@ build tests/CMakeFiles/tst_ui_autogen | ${cmake_ninja_workdir}tests/CMakeFiles/t
 #############################################
 # Phony custom command for tests/CMakeFiles/tst_plugin_autogen_timestamp_deps
 
-build tests/CMakeFiles/tst_plugin_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_plugin_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc libnexus_core.a /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
+build tests/CMakeFiles/tst_plugin_autogen_timestamp_deps | ${cmake_ninja_workdir}tests/CMakeFiles/tst_plugin_autogen_timestamp_deps: phony libnexus_core.a /usr/lib/qt6/libexec/moc /usr/lib/x86_64-linux-gnu/libQt6Test.so.6.4.2 || libnexus_core.a nexus_core_autogen nexus_core_autogen_timestamp_deps
 
 
 #############################################
@@ -2238,7 +2238,7 @@ build engine/CMakeFiles/nexus_engine_autogen | ${cmake_ninja_workdir}engine/CMak
 #############################################
 # Phony custom command for engine/CMakeFiles/nexus_demo2d_autogen_timestamp_deps
 
-build engine/CMakeFiles/nexus_demo2d_autogen_timestamp_deps | ${cmake_ninja_workdir}engine/CMakeFiles/nexus_demo2d_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc engine/libnexus_engine.a || engine/libnexus_engine.a engine/nexus_engine_autogen engine/nexus_engine_autogen_timestamp_deps
+build engine/CMakeFiles/nexus_demo2d_autogen_timestamp_deps | ${cmake_ninja_workdir}engine/CMakeFiles/nexus_demo2d_autogen_timestamp_deps: phony engine/libnexus_engine.a /usr/lib/qt6/libexec/moc || engine/libnexus_engine.a engine/nexus_engine_autogen engine/nexus_engine_autogen_timestamp_deps
 
 
 #############################################
@@ -2250,7 +2250,7 @@ build engine/CMakeFiles/nexus_demo2d_autogen | ${cmake_ninja_workdir}engine/CMak
 #############################################
 # Phony custom command for engine/CMakeFiles/nexus_demo3d_autogen_timestamp_deps
 
-build engine/CMakeFiles/nexus_demo3d_autogen_timestamp_deps | ${cmake_ninja_workdir}engine/CMakeFiles/nexus_demo3d_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc engine/libnexus_engine.a || engine/libnexus_engine.a engine/nexus_engine_autogen engine/nexus_engine_autogen_timestamp_deps
+build engine/CMakeFiles/nexus_demo3d_autogen_timestamp_deps | ${cmake_ninja_workdir}engine/CMakeFiles/nexus_demo3d_autogen_timestamp_deps: phony engine/libnexus_engine.a /usr/lib/qt6/libexec/moc || engine/libnexus_engine.a engine/nexus_engine_autogen engine/nexus_engine_autogen_timestamp_deps
 
 
 #############################################
@@ -2262,7 +2262,7 @@ build engine/CMakeFiles/nexus_demo3d_autogen | ${cmake_ninja_workdir}engine/CMak
 #############################################
 # Phony custom command for engine/CMakeFiles/tst_engine_autogen_timestamp_deps
 
-build engine/CMakeFiles/tst_engine_autogen_timestamp_deps | ${cmake_ninja_workdir}engine/CMakeFiles/tst_engine_autogen_timestamp_deps: phony /usr/lib/qt6/libexec/moc engine/libnexus_engine.a || engine/libnexus_engine.a engine/nexus_engine_autogen engine/nexus_engine_autogen_timestamp_deps
+build engine/CMakeFiles/tst_engine_autogen_timestamp_deps | ${cmake_ninja_workdir}engine/CMakeFiles/tst_engine_autogen_timestamp_deps: phony engine/libnexus_engine.a /usr/lib/qt6/libexec/moc || engine/libnexus_engine.a engine/nexus_engine_autogen engine/nexus_engine_autogen_timestamp_deps
 
 
 #############################################

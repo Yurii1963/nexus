@@ -1,10 +1,10 @@
-Start testing: Dec 13 22:26 EET
+Start testing: Dec 15 12:03 EET
 ----------------------------------------------------------
 1/13 Testing: tst_viewtransform
 1/13 Test: tst_viewtransform
 Command: "/home/claude/nexus/build/tests/tst_viewtransform"
 Directory: /home/claude/nexus/build/tests
-"tst_viewtransform" start time: Dec 13 22:26 EET
+"tst_viewtransform" start time: Dec 15 12:03 EET
 Output:
 ----------------------------------------------------------
 ********* Start testing of TstViewTransform *********
@@ -35,13 +35,13 @@ PASS   : TstViewTransform::drawingCoordinatesIndependentOfWindowSize()
 PASS   : TstViewTransform::zoomIsClamped()
 PASS   : TstViewTransform::fitFitsRotatedImage()
 PASS   : TstViewTransform::cleanupTestCase()
-Totals: 26 passed, 0 failed, 0 skipped, 0 blacklisted, 1ms
+Totals: 26 passed, 0 failed, 0 skipped, 0 blacklisted, 47ms
 ********* Finished testing of TstViewTransform *********
 <end of output>
-Test time =   0.02 sec
+Test time =   0.27 sec
 ----------------------------------------------------------
 Test Passed.
-"tst_viewtransform" end time: Dec 13 22:26 EET
+"tst_viewtransform" end time: Dec 15 12:03 EET
 "tst_viewtransform" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -49,7 +49,7 @@ Test Passed.
 2/13 Test: tst_document
 Command: "/home/claude/nexus/build/tests/tst_document"
 Directory: /home/claude/nexus/build/tests
-"tst_document" start time: Dec 13 22:26 EET
+"tst_document" start time: Dec 15 12:03 EET
 Output:
 ----------------------------------------------------------
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
@@ -73,13 +73,13 @@ PASS   : TstDocument::compositorHonoursVisibilityAndOpacity()
 PASS   : TstDocument::clearLayerWithSelection()
 PASS   : TstDocument::importImageBecomesUndoableLayer()
 PASS   : TstDocument::cleanupTestCase()
-Totals: 18 passed, 0 failed, 0 skipped, 0 blacklisted, 3ms
+Totals: 18 passed, 0 failed, 0 skipped, 0 blacklisted, 7ms
 ********* Finished testing of TstDocument *********
 <end of output>
-Test time =   0.04 sec
+Test time =   0.26 sec
 ----------------------------------------------------------
 Test Passed.
-"tst_document" end time: Dec 13 22:26 EET
+"tst_document" end time: Dec 15 12:03 EET
 "tst_document" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -87,7 +87,7 @@ Test Passed.
 3/13 Test: tst_drawing
 Command: "/home/claude/nexus/build/tests/tst_drawing"
 Directory: /home/claude/nexus/build/tests
-"tst_drawing" start time: Dec 13 22:26 EET
+"tst_drawing" start time: Dec 15 12:03 EET
 Output:
 ----------------------------------------------------------
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
@@ -116,13 +116,13 @@ PASS   : TstDrawing::brushTipsAreGenerated()
 PASS   : TstDrawing::moduleManagerRegistersTools()
 PASS   : TstDrawing::untrustedPluginsAreNotLoaded()
 PASS   : TstDrawing::cleanupTestCase()
-Totals: 23 passed, 0 failed, 0 skipped, 0 blacklisted, 8ms
+Totals: 23 passed, 0 failed, 0 skipped, 0 blacklisted, 14ms
 ********* Finished testing of TstDrawing *********
 <end of output>
-Test time =   0.03 sec
+Test time =   0.18 sec
 ----------------------------------------------------------
 Test Passed.
-"tst_drawing" end time: Dec 13 22:26 EET
+"tst_drawing" end time: Dec 15 12:03 EET
 "tst_drawing" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -130,7 +130,7 @@ Test Passed.
 4/13 Test: tst_project
 Command: "/home/claude/nexus/build/tests/tst_project"
 Directory: /home/claude/nexus/build/tests
-"tst_project" start time: Dec 13 22:26 EET
+"tst_project" start time: Dec 15 12:03 EET
 Output:
 ----------------------------------------------------------
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
@@ -145,13 +145,13 @@ PASS   : TstProject::newerFormatVersionIsRefused()
 PASS   : TstProject::saveIsAtomicOverExistingFile()
 PASS   : TstProject::autosaveAndRecovery()
 PASS   : TstProject::cleanupTestCase()
-Totals: 9 passed, 0 failed, 0 skipped, 0 blacklisted, 9ms
+Totals: 9 passed, 0 failed, 0 skipped, 0 blacklisted, 21ms
 ********* Finished testing of TstProject *********
 <end of output>
-Test time =   0.03 sec
+Test time =   0.05 sec
 ----------------------------------------------------------
 Test Passed.
-"tst_project" end time: Dec 13 22:26 EET
+"tst_project" end time: Dec 15 12:03 EET
 "tst_project" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -159,7 +159,7 @@ Test Passed.
 5/13 Test: tst_export
 Command: "/home/claude/nexus/build/tests/tst_export"
 Directory: /home/claude/nexus/build/tests
-"tst_export" start time: Dec 13 22:26 EET
+"tst_export" start time: Dec 15 12:03 EET
 Output:
 ----------------------------------------------------------
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
@@ -177,13 +177,13 @@ PASS   : TstExport::spriteSheetLayout()
 PASS   : TstExport::mp4WhenFfmpegAvailable()
 PASS   : TstExport::playbackAdvancesByDuration()
 PASS   : TstExport::cleanupTestCase()
-Totals: 11 passed, 0 failed, 0 skipped, 0 blacklisted, 570ms
+Totals: 11 passed, 0 failed, 0 skipped, 0 blacklisted, 748ms
 ********* Finished testing of TstExport *********
 <end of output>
-Test time =   0.59 sec
+Test time =   0.87 sec
 ----------------------------------------------------------
 Test Passed.
-"tst_export" end time: Dec 13 22:26 EET
+"tst_export" end time: Dec 15 12:03 EET
 "tst_export" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -191,7 +191,7 @@ Test Passed.
 6/13 Test: tst_filters
 Command: "/home/claude/nexus/build/tests/tst_filters"
 Directory: /home/claude/nexus/build/tests
-"tst_filters" start time: Dec 13 22:26 EET
+"tst_filters" start time: Dec 15 12:03 EET
 Output:
 ----------------------------------------------------------
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
@@ -207,13 +207,13 @@ PASS   : TstFilters::transparentPixelsStayTransparent()
 PASS   : TstFilters::quantizeUsesOnlyPaletteColors()
 PASS   : TstFilters::applyToLayerRespectsSelectionAndUndo()
 PASS   : TstFilters::cleanupTestCase()
-Totals: 10 passed, 0 failed, 0 skipped, 0 blacklisted, 2ms
+Totals: 10 passed, 0 failed, 0 skipped, 0 blacklisted, 10ms
 ********* Finished testing of TstFilters *********
 <end of output>
-Test time =   0.02 sec
+Test time =   0.14 sec
 ----------------------------------------------------------
 Test Passed.
-"tst_filters" end time: Dec 13 22:26 EET
+"tst_filters" end time: Dec 15 12:03 EET
 "tst_filters" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -221,7 +221,7 @@ Test Passed.
 7/13 Test: tst_paper
 Command: "/home/claude/nexus/build/tests/tst_paper"
 Directory: /home/claude/nexus/build/tests
-"tst_paper" start time: Dec 13 22:26 EET
+"tst_paper" start time: Dec 15 12:03 EET
 Output:
 ----------------------------------------------------------
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
@@ -237,13 +237,13 @@ PASS   : TstPaper::paperDetectionAndPerspective()
 PASS   : TstPaper::noPaperOnPlainImageReturnsWholeFrame()
 PASS   : TstPaper::maxSizeLimitsResult()
 PASS   : TstPaper::cleanupTestCase()
-Totals: 10 passed, 0 failed, 0 skipped, 0 blacklisted, 391ms
+Totals: 10 passed, 0 failed, 0 skipped, 0 blacklisted, 457ms
 ********* Finished testing of TstPaper *********
 <end of output>
-Test time =   0.40 sec
+Test time =   0.48 sec
 ----------------------------------------------------------
 Test Passed.
-"tst_paper" end time: Dec 13 22:26 EET
+"tst_paper" end time: Dec 15 12:03 EET
 "tst_paper" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -251,7 +251,7 @@ Test Passed.
 8/13 Test: tst_layers
 Command: "/home/claude/nexus/build/tests/tst_layers"
 Directory: /home/claude/nexus/build/tests
-"tst_layers" start time: Dec 13 22:26 EET
+"tst_layers" start time: Dec 15 12:03 EET
 Output:
 ----------------------------------------------------------
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
@@ -268,13 +268,13 @@ PASS   : TstLayers::keysTravelWithFrames()
 PASS   : TstLayers::projectRoundTripKeepsGroupsMasksAndKeys()
 PASS   : TstLayers::brokenGroupReferenceIsRepaired()
 PASS   : TstLayers::cleanupTestCase()
-Totals: 11 passed, 0 failed, 0 skipped, 0 blacklisted, 5ms
+Totals: 11 passed, 0 failed, 0 skipped, 0 blacklisted, 6ms
 ********* Finished testing of TstLayers *********
 <end of output>
-Test time =   0.03 sec
+Test time =   0.17 sec
 ----------------------------------------------------------
 Test Passed.
-"tst_layers" end time: Dec 13 22:26 EET
+"tst_layers" end time: Dec 15 12:03 EET
 "tst_layers" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -282,7 +282,7 @@ Test Passed.
 9/13 Test: tst_game
 Command: "/home/claude/nexus/build/tests/tst_game"
 Directory: /home/claude/nexus/build/tests
-"tst_game" start time: Dec 13 22:26 EET
+"tst_game" start time: Dec 15 12:03 EET
 Output:
 ----------------------------------------------------------
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
@@ -297,13 +297,13 @@ PASS   : TstGame::unityFilesWritten()
 PASS   : TstGame::flipAndSliceImport()
 PASS   : TstGame::clipsAndPivotSurviveProjectSave()
 PASS   : TstGame::cleanupTestCase()
-Totals: 9 passed, 0 failed, 0 skipped, 0 blacklisted, 7ms
+Totals: 9 passed, 0 failed, 0 skipped, 0 blacklisted, 19ms
 ********* Finished testing of TstGame *********
 <end of output>
-Test time =   0.03 sec
+Test time =   0.11 sec
 ----------------------------------------------------------
 Test Passed.
-"tst_game" end time: Dec 13 22:26 EET
+"tst_game" end time: Dec 15 12:03 EET
 "tst_game" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -311,7 +311,7 @@ Test Passed.
 10/13 Test: tst_ai
 Command: "/home/claude/nexus/build/tests/tst_ai"
 Directory: /home/claude/nexus/build/tests
-"tst_ai" start time: Dec 13 22:26 EET
+"tst_ai" start time: Dec 15 12:03 EET
 Output:
 ----------------------------------------------------------
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
@@ -330,13 +330,13 @@ PASS   : TstAi::generateAgainstLocalServer()
 PASS   : TstAi::generateReportsServerErrors()
 PASS   : TstAi::generateRefusesBadInput()
 PASS   : TstAi::cleanupTestCase()
-Totals: 13 passed, 0 failed, 0 skipped, 0 blacklisted, 9ms
+Totals: 13 passed, 0 failed, 0 skipped, 0 blacklisted, 14ms
 ********* Finished testing of TstAi *********
 <end of output>
-Test time =   0.03 sec
+Test time =   0.12 sec
 ----------------------------------------------------------
 Test Passed.
-"tst_ai" end time: Dec 13 22:26 EET
+"tst_ai" end time: Dec 15 12:03 EET
 "tst_ai" time elapsed: 00:00:00
 ----------------------------------------------------------
 
@@ -344,7 +344,7 @@ Test Passed.
 11/13 Test: tst_ui
 Command: "/home/claude/nexus/build/tests/tst_ui"
 Directory: /home/claude/nexus/build/tests
-"tst_ui" start time: Dec 13 22:26 EET
+"tst_ui" start time: Dec 15 12:03 EET
 Output:
 ----------------------------------------------------------
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
@@ -370,8 +370,8 @@ QWARN  : TstUi::animationWorkflowFromSpec() This plugin does not support propaga
 PASS   : TstUi::animationWorkflowFromSpec()
 PASS   : TstUi::onionSkinToggles()
 QWARN  : TstUi::saveAndReopenProject() This plugin does not support propagateSizeHints()
-QWARN  : TstUi::saveAndReopenProject() QObject::moveToThread: Current thread (0x5644c50fd040) is not the object's thread (0x5644c70bd8d0).
-Cannot move to target thread (0x5644c50fd040)
+QWARN  : TstUi::saveAndReopenProject() QObject::moveToThread: Current thread (0x558ccffa9040) is not the object's thread (0x558cd1f6de30).
+Cannot move to target thread (0x558ccffa9040)
 
 QWARN  : TstUi::saveAndReopenProject() This plugin does not support propagateSizeHints()
 PASS   : TstUi::saveAndReopenProject()
@@ -389,28 +389,28 @@ QWARN  : TstUi::groupsAndMasksThroughTheUi() This plugin does not support propag
 PASS   : TstUi::groupsAndMasksThroughTheUi()
 PASS   : TstUi::aiColorizeFromTheMenu()
 QWARN  : TstUi::gameWorkflowFromTheMenus() This plugin does not support propagateSizeHints()
-QWARN  : TstUi::gameWorkflowFromTheMenus() QObject::moveToThread: Current thread (0x5644c50fd040) is not the object's thread (0x5644c70bd8d0).
-Cannot move to target thread (0x5644c50fd040)
+QWARN  : TstUi::gameWorkflowFromTheMenus() QObject::moveToThread: Current thread (0x558ccffa9040) is not the object's thread (0x558cd1f6de30).
+Cannot move to target thread (0x558ccffa9040)
 
 PASS   : TstUi::gameWorkflowFromTheMenus()
 PASS   : TstUi::screenshot()
 PASS   : TstUi::closeWithoutPromptWhenClean()
 PASS   : TstUi::cleanupTestCase()
-Totals: 19 passed, 0 failed, 0 skipped, 0 blacklisted, 622ms
+Totals: 19 passed, 0 failed, 0 skipped, 0 blacklisted, 799ms
 ********* Finished testing of TstUi *********
 <end of output>
-Test time =   0.65 sec
+Test time =   1.29 sec
 ----------------------------------------------------------
 Test Passed.
-"tst_ui" end time: Dec 13 22:26 EET
-"tst_ui" time elapsed: 00:00:00
+"tst_ui" end time: Dec 15 12:03 EET
+"tst_ui" time elapsed: 00:00:01
 ----------------------------------------------------------
 
 12/13 Testing: tst_plugin
 12/13 Test: tst_plugin
 Command: "/home/claude/nexus/build/tests/tst_plugin"
 Directory: /home/claude/nexus/build/tests
-"tst_plugin" start time: Dec 13 22:26 EET
+"tst_plugin" start time: Dec 15 12:03 EET
 Output:
 ----------------------------------------------------------
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
@@ -421,21 +421,21 @@ PASS   : TstPlugin::unsignedPluginIsNotLoadedWithoutPermission()
 PASS   : TstPlugin::trustedPluginLoadsAndRegistersTool()
 PASS   : TstPlugin::modifiedFileLosesTrust()
 PASS   : TstPlugin::cleanupTestCase()
-Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 318ms
+Totals: 5 passed, 0 failed, 0 skipped, 0 blacklisted, 880ms
 ********* Finished testing of TstPlugin *********
 <end of output>
-Test time =   0.34 sec
+Test time =   1.03 sec
 ----------------------------------------------------------
 Test Passed.
-"tst_plugin" end time: Dec 13 22:26 EET
-"tst_plugin" time elapsed: 00:00:00
+"tst_plugin" end time: Dec 15 12:03 EET
+"tst_plugin" time elapsed: 00:00:01
 ----------------------------------------------------------
 
 13/13 Testing: tst_engine
 13/13 Test: tst_engine
 Command: "/home/claude/nexus/build/engine/tst_engine"
 Directory: /home/claude/nexus/build/engine
-"tst_engine" start time: Dec 13 22:26 EET
+"tst_engine" start time: Dec 15 12:03 EET
 Output:
 ----------------------------------------------------------
 PASS ecs_basic
@@ -469,11 +469,11 @@ PASS app_headless_fixed_step
 
 Проверок: 2232, провалено: 0
 <end of output>
-Test time =   0.01 sec
+Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"tst_engine" end time: Dec 13 22:26 EET
+"tst_engine" end time: Dec 15 12:03 EET
 "tst_engine" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Dec 13 22:26 EET
+End testing: Dec 15 12:03 EET
