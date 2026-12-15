@@ -1,0 +1,41 @@
+{
+ "generator": "make_game_art.py",
+ "image": "villager.png",
+ "sheetWidth": 48,
+ "sheetHeight": 32,
+ "cellWidth": 24,
+ "cellHeight": 32,
+ "fps": 2,
+ "scale": 1,
+ "pixelsPerUnit": 24,
+ "pivot": {
+  "x": 12,
+  "y": 31
+ },
+ "frames": [
+  {
+   "index": 0,
+   "x": 0,
+   "y": 0,
+   "w": 24,
+   "h": 32,
+   "durationMs": 500
+  },
+  {
+   "index": 1,
+   "x": 24,
+   "y": 0,
+   "w": 24,
+   "h": 32,
+   "durationMs": 500
+  }
+ ],
+ "clips": [
+  {
+   "name": "idle",
+   "from": 0,
+   "to": 1,
+   "loop": true
+  }
+ ]
+}

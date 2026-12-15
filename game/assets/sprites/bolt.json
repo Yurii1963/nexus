@@ -1,0 +1,49 @@
+{
+ "generator": "make_game_art.py",
+ "image": "bolt.png",
+ "sheetWidth": 36,
+ "sheetHeight": 12,
+ "cellWidth": 12,
+ "cellHeight": 12,
+ "fps": 10,
+ "scale": 1,
+ "pixelsPerUnit": 12,
+ "pivot": {
+  "x": 6,
+  "y": 6
+ },
+ "frames": [
+  {
+   "index": 0,
+   "x": 0,
+   "y": 0,
+   "w": 12,
+   "h": 12,
+   "durationMs": 100
+  },
+  {
+   "index": 1,
+   "x": 12,
+   "y": 0,
+   "w": 12,
+   "h": 12,
+   "durationMs": 100
+  },
+  {
+   "index": 2,
+   "x": 24,
+   "y": 0,
+   "w": 12,
+   "h": 12,
+   "durationMs": 100
+  }
+ ],
+ "clips": [
+  {
+   "name": "idle",
+   "from": 0,
+   "to": 2,
+   "loop": true
+  }
+ ]
+}

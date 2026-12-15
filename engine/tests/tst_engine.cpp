@@ -7,6 +7,7 @@
 
 #include "nx/app.h"
 #include "nx/audio.h"
+#include "nx/draw.h"
 #include "nx/ecs.h"
 #include "nx/game2d.h"
 #include "nx/game3d.h"
@@ -370,6 +371,51 @@ TEST(audio_positional) {
     m.playAt(c, {0, 0}, {40, 0}, 50); std::vector<float> far(2); m.render(far.data(), 1);
     m.stopAll(); m.playAt(c, {0, 0}, {5, 0}, 50); std::vector<float> near(2); m.render(near.data(), 1);
     CHECK(near[0] + near[1] > far[0] + far[1]);                    // ближе — громче
+}
+
+// ================================================================= рисование и шрифт
+TEST(draw_fill_blit_and_clipping) {
+    Image im(8, 8, Color{0, 0, 0, 255});
+    fillRect(im, -5, -5, 10, 10, {255, 0, 0, 255});             // частично за границей — не падает
+    CHECK(im.get(0, 0).r == 255 && im.get(4, 4).r == 255 && im.get(5, 5).r == 0);
+    fillRect(im, 6, 6, 5, 5, {0, 255, 0, 128});                  // полупрозрачная заливка смешивается
+    CHECK(im.get(7, 7).g > 100 && im.get(7, 7).g < 140);
+    Image src(2, 2, Color{0, 0, 255, 255}); src.set(0, 0, {255, 255, 255, 255});
+    Image dst(6, 6, Color{0, 0, 0, 255});
+    blit(dst, src, {0, 0, 2, 2}, 1, 1, false, {255, 255, 255, 255}, 2);   // увеличение ×2
+    CHECK(dst.get(1, 1).r == 255 && dst.get(2, 2).r == 255 && dst.get(3, 1).b == 255 && dst.get(5, 5).b == 0);
+    Image fl(6, 6, Color{0, 0, 0, 255}); blit(fl, src, {0, 0, 2, 2}, 0, 0, true);
+    CHECK(fl.get(1, 0).r == 255 && fl.get(0, 0).b == 255);       // отражение
+    blit(dst, src, {0, 0, 99, 99}, -50, -50);                    // мусорные параметры безопасны
+    Image tile(4, 1, Color{0, 0, 0, 255}); tile.set(0, 0, {255, 0, 0, 255});
+    Image bg(10, 1); blitTiledX(bg, tile, 1, 0);
+    CHECK(bg.get(3, 0).r == 255 && bg.get(7, 0).r == 255 && bg.get(0, 0).r == 0);   // повтор со сдвигом
+}
+TEST(utf8_and_text_wrap) {
+    const std::string s = "Привіт, світе! \xD2\x91";
+    CHECK(encodeUtf8(decodeUtf8(s)) == s);
+    CHECK(decodeUtf8("\xFF").size() == 1 && decodeUtf8("\xD0").size() == 1);   // битый UTF-8 не роняет программу
+    BitmapFont f;
+    json::Value dummy;
+    Image atlas(8 * 16, 8 * 4, Color{255, 255, 255, 255});
+    CHECK(parseFont(R"({"cellW":8,"cellH":8,"columns":16,"chars":" abcdefghij?","advance":[3,6,6,6,6,6,6,6,6,6,6,6]})", atlas, f));
+    CHECK(measureText(f, "abc") == 18 && measureText(f, "a b") == 15);
+    const auto lines = wrapText(f, "aaa bbb ccc ddd", 24);                 // в 24 px влезает «aaa» (18) + пробел + «b…» не влезает
+    CHECK(lines.size() == 4 && lines[0] == "aaa" && lines[3] == "ddd");
+    CHECK(wrapText(f, "a\nb", 100).size() == 2);
+    CHECK(wrapText(f, "", 100).size() == 1);
+    CHECK(wrapText(f, "supercalifragilistic", 10).size() == 1);           // слишком длинное слово не зацикливает перенос
+    BitmapFont bad; CHECK(!parseFont(R"({"cellW":8,"cellH":8,"columns":16,"chars":"abc"})", Image(4, 4), bad));
+}
+TEST(real_font_draws_cyrillic) {
+    BitmapFont f; std::string err;
+    CHECK(loadFont(std::string(NX_TEST_DATA) + "/../../../game/assets/font/font.json", f, &err));
+    Image a(200, 20), b(200, 20);
+    drawText(a, f, 2, 2, "Привіт", {255, 255, 255, 255});
+    drawText(b, f, 2, 2, "??????", {255, 255, 255, 255});
+    int pa = 0; for (std::size_t i = 3; i < a.px.size(); i += 4) pa += a.px[i] > 0;
+    CHECK(pa > 40 && a.px != b.px);                                      // кириллица действительно нарисована, а не «?»
+    CHECK(measureText(f, "Привіт") > 20);
 }
 
 // ================================================================= цикл приложения

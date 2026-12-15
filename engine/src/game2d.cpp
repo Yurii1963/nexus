@@ -215,6 +215,7 @@ inline Color sample(const Image& im, const IRect& src, float u, float v, bool fl
 }  // namespace
 
 void renderScene2D(Registry& r, Image& frame, const Camera2D& cam) {
+    if (cam.clearFrame)
     for (std::size_t i = 0; i + 3 < frame.px.size(); i += 4) { frame.px[i] = cam.clear.r; frame.px[i + 1] = cam.clear.g; frame.px[i + 2] = cam.clear.b; frame.px[i + 3] = 255; }
     const float zoom = std::max(0.01f, cam.zoom);
     const float cx = frame.w * 0.5f, cy = frame.h * 0.5f;

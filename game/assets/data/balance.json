@@ -1,0 +1,10 @@
+{
+  "physics": { "gravity": 900 },
+  "hero": { "speed": 110, "jump": 340, "invuln": 1.4, "knockbackTime": 1.0, "attackCooldown": 0.12 },
+  "flash": { "cost": 25, "radius": 80, "stun": 2.5, "bossStun": 1.2, "regen": 5 },
+  "enemies": {
+    "slime": { "hp": 2, "damage": 1, "speed": 28 },
+    "bat":   { "hp": 1, "damage": 1, "speed": 105 },
+    "ghost": { "hp": 2, "damage": 1, "speed": 40, "shootInterval": 2.4, "boltSpeed": 85 }
+  }
+}

@@ -93,7 +93,7 @@ struct PhysicsWorld2D {
 
 void updateAnimators(Registry& r, float dt);
 
-struct Camera2D { Vec2 pos; float zoom = 1; Color clear{20, 22, 30, 255}; };
+struct Camera2D { Vec2 pos; float zoom = 1; Color clear{20, 22, 30, 255}; bool clearFrame = true; /* false — не стирать кадр (фон уже нарисован) */ };
 /// Рисует сцену в кадр: карты, затем спрайты по слоям. Камера смотрит в центр кадра.
 void renderScene2D(Registry& r, Image& frame, const Camera2D& cam);
 

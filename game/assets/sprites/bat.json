@@ -1,0 +1,57 @@
+{
+ "generator": "make_game_art.py",
+ "image": "bat.png",
+ "sheetWidth": 128,
+ "sheetHeight": 24,
+ "cellWidth": 32,
+ "cellHeight": 24,
+ "fps": 10,
+ "scale": 1,
+ "pixelsPerUnit": 32,
+ "pivot": {
+  "x": 16,
+  "y": 12
+ },
+ "frames": [
+  {
+   "index": 0,
+   "x": 0,
+   "y": 0,
+   "w": 32,
+   "h": 24,
+   "durationMs": 100
+  },
+  {
+   "index": 1,
+   "x": 32,
+   "y": 0,
+   "w": 32,
+   "h": 24,
+   "durationMs": 100
+  },
+  {
+   "index": 2,
+   "x": 64,
+   "y": 0,
+   "w": 32,
+   "h": 24,
+   "durationMs": 100
+  },
+  {
+   "index": 3,
+   "x": 96,
+   "y": 0,
+   "w": 32,
+   "h": 24,
+   "durationMs": 100
+  }
+ ],
+ "clips": [
+  {
+   "name": "fly",
+   "from": 0,
+   "to": 3,
+   "loop": true
+  }
+ ]
+}

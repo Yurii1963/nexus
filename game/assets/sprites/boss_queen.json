@@ -1,0 +1,57 @@
+{
+ "generator": "make_game_art.py",
+ "image": "boss_queen.png",
+ "sheetWidth": 256,
+ "sheetHeight": 64,
+ "cellWidth": 64,
+ "cellHeight": 64,
+ "fps": 5,
+ "scale": 1,
+ "pixelsPerUnit": 64,
+ "pivot": {
+  "x": 32,
+  "y": 63
+ },
+ "frames": [
+  {
+   "index": 0,
+   "x": 0,
+   "y": 0,
+   "w": 64,
+   "h": 64,
+   "durationMs": 200
+  },
+  {
+   "index": 1,
+   "x": 64,
+   "y": 0,
+   "w": 64,
+   "h": 64,
+   "durationMs": 200
+  },
+  {
+   "index": 2,
+   "x": 128,
+   "y": 0,
+   "w": 64,
+   "h": 64,
+   "durationMs": 200
+  },
+  {
+   "index": 3,
+   "x": 192,
+   "y": 0,
+   "w": 64,
+   "h": 64,
+   "durationMs": 200
+  }
+ ],
+ "clips": [
+  {
+   "name": "idle",
+   "from": 0,
+   "to": 3,
+   "loop": true
+  }
+ ]
+}

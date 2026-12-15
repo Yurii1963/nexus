@@ -1,0 +1,57 @@
+{
+ "generator": "make_game_art.py",
+ "image": "shard.png",
+ "sheetWidth": 96,
+ "sheetHeight": 24,
+ "cellWidth": 24,
+ "cellHeight": 24,
+ "fps": 6,
+ "scale": 1,
+ "pixelsPerUnit": 24,
+ "pivot": {
+  "x": 12,
+  "y": 12
+ },
+ "frames": [
+  {
+   "index": 0,
+   "x": 0,
+   "y": 0,
+   "w": 24,
+   "h": 24,
+   "durationMs": 166
+  },
+  {
+   "index": 1,
+   "x": 24,
+   "y": 0,
+   "w": 24,
+   "h": 24,
+   "durationMs": 166
+  },
+  {
+   "index": 2,
+   "x": 48,
+   "y": 0,
+   "w": 24,
+   "h": 24,
+   "durationMs": 166
+  },
+  {
+   "index": 3,
+   "x": 72,
+   "y": 0,
+   "w": 24,
+   "h": 24,
+   "durationMs": 166
+  }
+ ],
+ "clips": [
+  {
+   "name": "idle",
+   "from": 0,
+   "to": 3,
+   "loop": true
+  }
+ ]
+}
