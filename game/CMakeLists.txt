@@ -21,11 +21,17 @@ else()
 endif()
 
 add_executable(nexus_adventure ${GAME_MAIN})
+if(MSVC)
+    target_compile_options(nexus_adventure PRIVATE /utf-8)
+endif()
 target_link_libraries(nexus_adventure PRIVATE nexus_adventure_lib)
 
 add_executable(tst_game_levels tests/tst_game_levels.cpp)
 target_link_libraries(tst_game_levels PRIVATE nexus_adventure_lib)
 target_compile_definitions(tst_game_levels PRIVATE GAME_ASSETS_DIR="${CMAKE_CURRENT_SOURCE_DIR}/assets")
+if(MSVC)
+    target_compile_options(tst_game_levels PRIVATE /utf-8)
+endif()
 add_test(NAME tst_game_levels COMMAND tst_game_levels)
 
 # Дымовые тесты: игра без окна проходит автопилотом по каждому уровню (ловит падения и утечки логики)
